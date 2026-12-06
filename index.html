@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repère</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+/* VOICE a robotics research company talking to partners and investors: calm, exact, confident
+   IDEA one dynamical system read from physical events, shown on many white robots in a sky-blue studio
+   PICTURE rendered Franka scenes with glowing paths; a fleet line-up of humanoids, mobile bases, arms and a quadruped
+   COLOUR sky blue that drifts in hue as the page scrolls (--h), white robots, deep-sky bands; amber DEMAND, blue SEER, teal events, red callouts
+   TYPE Google Sans throughout
+   LAYOUT title over full-width footage; two-column heading rows; sticky challenge column; grids that stack under 820px */
+:root{--h:205;color-scheme:light;--bg:hsl(var(--h) 100% 98.6%);--ink:#0B1524;--mute:#55627A;--card:#FFFFFF;--line:hsl(var(--h) 40% 90%);--sky:hsl(var(--h) 92% 52%);--sky2:hsl(calc(var(--h) - 18) 88% 58%);--sky3:hsl(calc(var(--h) + 22) 90% 66%);--grad:linear-gradient(115deg,var(--sky2),var(--sky) 45%,var(--sky3));--deep:linear-gradient(160deg,hsl(var(--h) 78% 16%),hsl(calc(var(--h) + 14) 70% 9%));--amber:#B86A00;--blue:hsl(var(--h) 85% 42%);--teal:#0B9C8E;--red:#E5484D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Google Sans',system-ui,sans-serif;overflow-x:clip;transition:background-color .2s linear}
+h1,h2,h3{font-family:'Google Sans',system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,52px)}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.head2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:end;margin-bottom:clamp(24px,3vw,44px)}
+.head2 p{color:var(--mute);font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px}
+.k{font-size:13px;font-weight:500;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:820px){.head2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none;letter-spacing:-.01em}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.links a{color:var(--mute);text-decoration:none}.links a:hover{color:var(--ink)}
+.nav .btn{background:var(--ink);color:#fff;min-height:42px}
+</style>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 0v22M0 11h22" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="11" r="6" fill="none" stroke="hsl(205 92% 52%)" stroke-width="2"/></svg>Repère</a>
+<nav class="links" aria-label="Sections"><a href="#mission">Mission</a><a href="#challenge">Challenge</a><a href="#system">System</a><a href="#demonstrations">Demonstrations</a><a href="#how">How it works</a><a href="#market">Market</a><a href="#vision">Vision</a><a href="#roadmap">Roadmap</a><a href="#partners">Partners</a></nav>
+<a class="btn" href="#contact">Contact</a>
+</div></header>
+
+<style>
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,72px);background:radial-gradient(70% 90% at 85% -10%,hsl(calc(var(--h) - 10) 95% 80% / .55),transparent 60%),radial-gradient(60% 80% at 0% 0%,hsl(calc(var(--h) + 20) 95% 85% / .5),transparent 60%),var(--bg)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(28px,3vw,44px)}
+.hero h1{font-size:clamp(40px,6vw,80px);line-height:1.0;letter-spacing:-.035em}
+.hero .side p{color:var(--mute);font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.cta .g{background:var(--grad);color:#fff}
+.cta .o{border:1px solid var(--line);background:#fff}
+.film{position:relative;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 40px 120px -50px hsl(var(--h) 80% 45% / .45)}
+.film .slot{border-radius:0;aspect-ratio:21/9}
+.film .tl{position:absolute;left:28px;right:28px;bottom:24px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.bar{display:flex;gap:4px;height:8px}.bar i{border-radius:4px;background:hsl(var(--h) 30% 80%)}.bar i.c{background:var(--teal)}
+.film .tl span{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.film .slot{aspect-ratio:4/3}}
+</style>
+<section id="top" class="hero"><div class="wrap">
+<div class="top">
+<h1>An intelligent robotics system that <span class="gt">knows what it needs.</span></h1>
+<div class="side"><p>What data a robot still needs before training, and when a model should stop and think at deployment. Read from one signal: the physical events of a task.</p><div class="cta"><a class="btn g" href="#demonstrations">See demonstrations</a><a class="btn o" href="#contact">Work with us</a></div></div>
+</div>
+<div class="film">
+<figure class="slot" data-src="media/hero_overview.mp4" data-poster="media/visuals/hero.jpg" data-label="Overview film" data-controls="1"></figure>
+<div class="tl" aria-hidden="true"><div class="bar"><i style="flex:18"></i><i class="c" style="flex:6"></i><i style="flex:24"></i><i class="c" style="flex:6"></i><i style="flex:14"></i></div><span><span>Contacts split every task into segments</span><span>Simulation</span></span></div>
+</div>
+</div></section>
+
+<style>
+.slot{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:hsl(var(--h) 60% 94%);border-radius:20px}
+.slot video,.slot img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slot .ph{position:absolute;right:12px;top:12px;font-size:12px;color:#fff;background:rgba(11,21,36,.55);padding:3px 9px;border-radius:999px}
+.box{position:absolute;border:3px solid var(--red);border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.6);pointer-events:none}
+.box b{position:absolute;left:-3px;bottom:calc(100% + 6px);font:500 12px 'Google Sans',sans-serif;color:#fff;background:var(--red);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.tag{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#fff;padding:5px 12px;border-radius:999px;background:rgba(11,21,36,.6)}
+.tag i{width:8px;height:8px;border-radius:50%}
+</style>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.claim{overflow:hidden}
+.claim .slot{border-radius:0}
+.claim .txt{padding:26px;display:flex;flex-direction:column;gap:10px}
+.claim h3{font-size:25px;line-height:1.2}
+.claim p{color:var(--mute);font-size:15px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="mission" class="band"><div class="wrap">
+<div class="head2"><h2>Mission</h2><p style="color:var(--ink);font-size:20px">Replace trial and error with a prescription: the data a robot needs, and the moments it should think.</p></div>
+<div class="two">
+<article class="card claim"><figure class="slot" data-src="media/demand_failure_moment.mp4" data-poster="media/posters/fail.jpg" data-label="DEMAND failure moment" data-box="63,65,8,13,Dropped between contacts"></figure>
+<div class="txt"><span class="k" style="color:var(--amber)">Before training · DEMAND</span><h3>Most failures happen between contacts, not at them.</h3><p>74–95% of failed rollouts fail in free space. Demonstration density at each contact onset forecasts success before training.</p></div></article>
+<article class="card claim"><figure class="slot" data-src="media/seer_event_vs_clock.mp4" data-poster="media/posters/carry.jpg" data-label="SEER, clock vs events" data-box="62,41,15,21,No event, no planner call"></figure>
+<div class="txt"><span class="k" style="color:var(--blue)">At deployment · SEER</span><h3>Think when the world changes, not on a clock.</h3><p>With periodic replanning 98.8% of planner calls repeat the current subgoal. SEER calls the frozen planner only on events.</p></div></article>
+</div>
+</div></section>
+
+<style>
+.chal{background:var(--deep);color:#EAF4FF;position:relative;overflow:hidden}
+.chal::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 90% 0%,hsl(calc(var(--h) - 10) 95% 60% / .35),transparent 70%),radial-gradient(40% 50% at 0% 100%,hsl(calc(var(--h) + 25) 90% 65% / .25),transparent 70%);pointer-events:none}
+.chal .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:48px}
+.chal .lead{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;gap:18px}
+.chal .lead p{color:#B4C6DD;font-size:17px}
+.ncp{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.ncp div{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.ncp b{display:block;font-weight:500;font-size:17px}.ncp span{color:#B4C6DD;font-size:14px}
+.items{display:flex;flex-direction:column;gap:20px}
+.item{border-radius:24px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.item img{width:100%;height:100%;object-fit:cover;display:block;min-height:240px}
+.item .t{padding:26px;display:flex;flex-direction:column;gap:10px}
+.item .n{font-size:13px;color:#8FB6E8}
+.item h3{font-size:26px;line-height:1.15;color:#fff}
+.item p{color:#B4C6DD;font-size:15px}
+.item .fig{margin-top:auto;font-size:15px;color:#DCEBFF}.item .fig b{font-size:34px;font-weight:500;display:block;line-height:1.1}
+@media(max-width:980px){.chal .wrap{grid-template-columns:minmax(0,1fr)}.chal .lead{position:static}}
+@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="challenge" class="band chal"><div class="wrap">
+<div class="lead">
+<h2>Robots are not limited by data volume. They are limited by not knowing what to learn.</h2>
+<p>Every robot program buys data before it knows what that data will do, and runs large models on a clock instead of on what is happening. The cost grows with every new robot, task and scene.</p>
+<div class="ncp">
+<div><b>Necessary</b><span>Every robot team pays for data and compute this way today, and the bill grows with each embodiment.</span></div>
+<div><b>Promising</b><span>One signal, physical events, already cuts training rounds by 53% and planner calls by 5–11× in our papers.</span></div>
+<div><b>Difficult</b><span>It takes failure analysis across model families, simulation at scale and real robots, read as one system.</span></div>
+</div>
+</div>
+<div class="items" id="items"></div>
+</div></section>
+
+<style>
+.layers{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.layers::before{content:"";position:absolute;left:0;right:0;top:30px;height:2px;background:var(--grad);opacity:.7}
+.layer{position:relative;display:flex;flex-direction:column;gap:14px}
+.layer .n{width:60px;height:60px;border-radius:50%;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;display:grid;place-items:center;font-weight:500;font-size:20px}
+.layer .card{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1;position:relative;overflow:hidden}
+.layer .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+.layer b{font-weight:500;font-size:22px;line-height:1.15}
+.layer p{color:var(--mute);font-size:15px}
+.layer .when{margin-top:auto;font-size:13px;color:var(--mute)}
+.loopnote{margin-top:22px;display:flex;align-items:center;gap:12px;color:var(--mute)}
+.loopnote i{width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+@media(max-width:980px){.layers{grid-template-columns:repeat(2,minmax(0,1fr))}.layers::before{display:none}}
+@media(max-width:560px){.layers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="system" class="band"><div class="wrap">
+<div class="head2"><h2>One dynamical system, four layers.</h2><p>Robot, data and compute evolve together. Physical events update the state of the system, and the state decides the next data to collect and the next moment to think.</p></div>
+<div class="layers" id="layers"></div>
+<p class="loopnote"><i></i>Events flow back from deployment into the data plan, so every run makes the next one cheaper.</p>
+</div></section>
+
+<style>
+.reel{background:var(--deep);color:#EAF4FF}
+.reel .head2 p{color:#B4C6DD}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{font:500 14px 'Google Sans',sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#DCEBFF;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:#0B1524;border-color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2 figcaption{color:#EAF4FF;margin-top:12px;font-size:16px}
+.grid2 figcaption small{display:block;color:#8FA6C2;font-size:13px}
+@media(max-width:1000px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="demonstrations" class="band reel"><div class="wrap">
+<div class="head2"><h2>Demonstrations</h2><p>Selected examples on many robots, successes and failures. Every clip is simulated, and its boxes and segments come from the simulator.</p></div>
+<div class="chips" role="group" aria-label="Filter demonstrations" id="chips"></div>
+<div class="grid2" id="reel"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.step{padding:0 0 20px;display:flex;flex-direction:column;gap:10px;overflow:hidden;grid-column:span 2}
+.step:nth-child(-n+2){grid-column:span 3}
+.step>*:not(.vis){margin-inline:20px}
+.step .vis{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:6px}
+.step b{font-weight:500;font-size:19px}
+.step p{color:var(--mute);font-size:14px}
+@media(max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step,.step:nth-child(-n+2){grid-column:auto}}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="how" class="band"><div class="wrap">
+<div class="head2"><h2>How it works</h2><p>Two components decide what data to collect before training. Three decide when a frozen model acts, remembers and stops.</p></div>
+<div class="steps">
+<div class="card step"><img class="vis" src="media/visuals/1_segments.jpg" alt="Arm trajectory coloured by contact and free-space segments"><span class="k" style="color:var(--amber)">DEMAND</span><b>Split at contacts</b><p>The robot’s own contacts cut each task into segments.</p></div>
+<div class="card step"><img class="vis" src="media/visuals/2_familiarity.jpg" alt="Demonstration trajectories, dense near contacts and sparse between them"><span class="k" style="color:var(--amber)">DEMAND</span><b>Forecast the data</b><p>Familiarity at each segment onset predicts success and the data a target needs.</p></div>
+<div class="card step"><img class="vis" src="media/visuals/3_events.jpg" alt="Planner calls at events instead of every clock tick"><span class="k" style="color:var(--blue)">SEER</span><b>Think on events</b><p>A state estimate calls the planner when a goal predicate changes, not every second.</p></div>
+<div class="card step"><img class="vis" src="media/visuals/4_memory.jpg" alt="Memory lines written at each confirmed event"><span class="k" style="color:var(--blue)">SEER</span><b>Remember as text</b><p>Each confirmed event becomes one line of memory the planner reads.</p></div>
+<div class="card step"><img class="vis" src="media/visuals/5_safety.jpg" alt="Action chunk filtered around a keep-out zone"><span class="k" style="color:var(--blue)">SEER</span><b>Check every action</b><p>Constraints added at runtime filter each action chunk, with a calibrated margin.</p></div>
+</div>
+</div></section>
+
+<style>
+.gains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gain{padding:24px;display:flex;flex-direction:column;gap:10px}
+.gain .n{font-weight:500;font-size:clamp(36px,3.6vw,52px);line-height:1.05;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gain b{font-weight:500}
+.gain p{color:var(--mute);font-size:14px}
+@media(max-width:980px){.gains{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gains{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="impact" class="band" style="padding-top:0"><div class="wrap">
+<div class="head2"><h2>What a prescription buys.</h2><p>Measured in our two papers, in simulation, across imitation learners, vision-language-action models and frozen foundation models.</p></div>
+<div class="gains" id="gains"></div>
+</div></section>
+
+<style>
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.prices .row{display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:18px;padding:18px 22px;border-bottom:1px solid var(--line);font-size:15px}
+.prices .row:last-child{border-bottom:0}
+.prices .row span:first-child{color:var(--mute)}
+sup{color:var(--blue);font-size:11px;margin-left:2px}
+.size{padding:24px;display:flex;flex-direction:column;gap:16px}
+.srow{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.srow .t{height:22px;border-radius:6px;background:hsl(var(--h) 40% 94%)}
+.srow .f{height:22px;border-radius:6px;background:var(--grad)}
+.srow span:last-child{text-align:right;font-weight:500;white-space:nowrap}
+.refs{margin:22px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;font-size:13px;color:var(--mute)}
+@media(max-width:820px){.mk,.refs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="market" class="band" style="padding-top:0"><div class="wrap">
+<div class="head2"><h2>Robot data is sold by the hour. Teams need capability.</h2><p>Today every price measures the input. None measures the capability the data delivers, so the buyer carries the risk that it does not move the target.</p></div>
+<div class="mk">
+<div class="card prices" id="prices"></div>
+<div class="card size">
+<div style="color:var(--mute);font-size:15px">Robot training-data market<sup>[3]</sup></div>
+<div id="sizes" style="display:flex;flex-direction:column;gap:14px"></div>
+<p style="color:var(--mute);font-size:15px">The wider robotics market is about $50B in 2025 and $111B by 2030<sup>[5]</sup>. Data scaling studies find that diversity of scenes and objects matters more than raw count<sup>[6]</sup>.</p>
+</div>
+</div>
+<ol class="refs">
+<li>Silicon Valley Robotics Center, State of Robotics 2026, March 2026.</li>
+<li>Silicon Valley Robotics Center, How Much Does Robot Data Collection Cost in 2026?</li>
+<li>Silicon Valley Robotics Center, The Future of the Robot Data Market, 2026.</li>
+<li>Shaip, Robot Training Data Strategy, 2026.</li>
+<li>ABI Research, Global Robotics Market Outlook, 3Q 2025.</li>
+<li>Lin et al., Data Scaling Laws in Imitation Learning for Robotic Manipulation, ICLR 2025.</li>
+</ol>
+</div></section>
+
+<style>
+.vision{background:linear-gradient(180deg,var(--bg),hsl(var(--h) 90% 94%) 40%,var(--bg))}
+.fleet{border-radius:30px;overflow:hidden;background:#F6FAFF;border:1px solid var(--line)}
+.fleet img{display:block;width:100%;height:auto}
+.fleet .cap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0 24px 22px;font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:700px){.fleet .cap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="vision" class="band vision"><div class="wrap">
+<div class="head2"><h2>Every robot, the same events.</h2><p>Humanoids, mobile manipulators, arms and legged robots touch, carry and move through the world in different bodies. The events that decide what they need to learn are the same.</p></div>
+<div class="fleet"><img src="media/visuals/fleet.jpg" alt="White robots in a row: two humanoids, a wheeled dual-arm robot, a mobile arm, a quadruped and an industrial arm"><div class="cap"><span>Humanoid</span><span>Wheeled dual-arm</span><span>Mobile arm</span><span>Humanoid</span><span>Quadruped</span><span>Arm</span></div></div>
+</div></section>
+
+<style>
+.road{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px}
+.core{position:relative;overflow:hidden;border-radius:24px;background:var(--deep);color:#EAF4FF;padding:26px;display:flex;flex-direction:column;gap:18px}
+.core .st{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.core .st span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;border:1.5px solid}
+.core .st small{display:block;color:#B4C6DD;font-size:13px;line-height:1.5}
+.lanes{overflow-x:auto}
+.lanes .g{display:grid;grid-template-columns:190px repeat(4,minmax(150px,1fr));min-width:820px}
+.lanes .g>*{padding:12px;border-bottom:1px solid var(--line)}
+.lanes .hd{font-size:13px;font-weight:500;padding:16px 12px}
+.lanes .rt{padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.lanes .rt b{font-weight:500;font-size:17px}.lanes .rt small{color:var(--mute);font-size:13px}
+.pill{display:inline-block;font-size:13px;line-height:1.45;padding:8px 10px;border-radius:10px;border:1px solid}
+@media(max-width:980px){.road{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="roadmap" class="band" style="padding-top:0"><div class="wrap">
+<div class="head2"><h2>Roadmap: several routes, one core.</h2><p>Each route develops on its own timeline. All of them close the same loop, so progress on one makes the others cheaper.</p></div>
+<div class="road">
+<div class="core"><span class="k" style="color:#9CC8FF">The core</span><b style="font-weight:500;font-size:26px;line-height:1.15">One dynamical system</b><div id="loop" style="display:flex;flex-direction:column;gap:16px"></div><span style="margin-top:auto;font-size:13px;color:#B4C6DD">Then back to 1, with a better state.</span></div>
+<div class="card lanes"><div class="g" id="lanes"></div></div>
+</div>
+</div></section>
+
+<style>
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.role{padding:24px;display:flex;flex-direction:column;gap:10px}
+.role b{font-weight:500;font-size:21px;line-height:1.2}
+.role p{color:var(--mute);font-size:15px}
+@media(max-width:980px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.roles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="partners" class="band" style="padding-top:0"><div class="wrap">
+<div class="head2"><h2>Team and partners</h2><p style="color:var(--ink)"><b style="font-weight:500">Jiaqian Zhu</b>, founder and lead author of DEMAND and SEER. Each layer of the system is built with partners who already do that part best.</p></div>
+<div class="roles" id="roles"></div>
+</div></section>
+
+<style>
+.contact{position:relative;overflow:hidden;background:var(--deep);color:#EAF4FF;padding-bottom:36px}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 85% 0%,hsl(calc(var(--h) - 10) 95% 60% / .35),transparent 70%);pointer-events:none}
+.contact .row{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
+.contact .btn{background:var(--grad);color:#fff;min-height:52px;padding:0 26px}
+.foot{position:relative;margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#8FA6C2}
+</style>
+<section id="contact" class="band contact"><div class="wrap">
+<div class="row"><div style="display:flex;flex-direction:column;gap:14px;max-width:680px"><h2>Work on this with us.</h2><p style="color:#B4C6DD;font-size:17px">Robot learning labs, teams training foundation policies, simulation and compute partners.</p></div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><a class="btn" href="#contact">Email the founder</a><span style="font-size:14px;color:#B4C6DD">the founder</span></div></div>
+<div class="foot"><span>Repère · founded by Jiaqian Zhu</span><span>DEMAND (preprint) · SEER (under review) · Clips are simulated. Numbers come from the papers.</span></div>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const CHAL=[
+ ["01","Data is bought blind.","Collection is priced by the hour and by the episode. Nobody can say in advance which data will move a target capability, so teams collect, train, test and repeat.","$118","per hour of collected data, priced by input","media/visuals/2_familiarity.jpg"],
+ ["02","Failures hide between contacts.","Policies fail in the free-space stretches between contacts, where demonstrations are thin. More data spread evenly barely reaches them.","74–95%","of failed rollouts fail between contacts","media/posters/fail.jpg"],
+ ["03","Large models think on a clock.","Frozen foundation models are re-queried every second. Most calls repeat what they already know, and subgoals switch before the world has changed.","98.8%","of periodic planner calls repeat the subgoal","media/visuals/3_events.jpg"],
+ ["04","Every new robot resets the bill.","Each embodiment, task and scene needs its own data. A plan is only worth having if it transfers, and ours ranks new task families far better than data size.","0.79 vs 0.28","forecast against data size, on new task families","media/visuals/fleet.jpg"]];
+const LAYERS=[
+ ["1","Research","var(--ink)","Robot learning","Data, imitation and reinforcement learning, studied across policy families and benchmarks.","Now"],
+ ["2","Refinement layer","var(--amber)","Diagnose and prescribe","DEMAND finds the gaps between contacts and prescribes the data and training that close them, on the stacks teams already run.","Now"],
+ ["3","Runtime","var(--blue)","Think on events","SEER lets frozen foundation models replan only when the scene changes, remember progress and respect new constraints.","Now"],
+ ["4","Compute","var(--teal)","Efficient inference","Cheaper signal processing and inference, from the hardware up, for the models that generate and use robot data.","Later"]];
+const DEMOS=[
+ {b:"Arms",src:"media/demos/robomimic_square_success.mp4",poster:"media/posters/grasp.jpg",box:"51,58,14.5,22,Contact: grasp",cap:"Put the square nut on the peg",sub:"Franka arm · robomimic · own policy",ok:1},
+ {b:"Arms",src:"media/demos/robomimic_square_failure.mp4",poster:"media/posters/fail.jpg",box:"63,65,8,13,Dropped between contacts",cap:"Put the square nut on the peg",sub:"Franka arm · fails between contacts",ok:0},
+ {b:"Bimanual",src:"media/demos/aloha_insertion.mp4",poster:"media/posters/aloha.jpg",box:"",cap:"Insert the peg into the socket",sub:"ALOHA, two arms · ACT",ok:1},
+ {b:"Humanoids",src:"media/demos/humanoid_seer.mp4",poster:"media/posters/g1.jpg",box:"",cap:"Pick the box from the table",sub:"Humanoid · SEER",ok:1},
+ {b:"Mobile",src:"media/demos/robocasa_success.mp4",poster:"media/posters/tidybot.jpg",box:"",cap:"Kitchen task",sub:"Mobile manipulator · RoboCasa",ok:1},
+ {b:"Humanoids",src:"media/demos/humanoid_wheeled.mp4",poster:"media/posters/rby1.jpg",box:"",cap:"Hand the cup over",sub:"Wheeled dual-arm robot",ok:1},
+ {b:"Arms",src:"media/demos/seer_libero_seer.mp4",poster:"media/posters/carry.jpg",box:"62,41,15,21,Planner called on event",cap:"Task chain, replanning on events",sub:"Franka arm · LIBERO · SEER",ok:1},
+ {b:"Arms",src:"media/demos/ur5e_sort.mp4",poster:"media/posters/ur5e.jpg",box:"",cap:"Sort the parts",sub:"Industrial arm",ok:1},
+ {b:"Humanoids",src:"media/demos/humanoid_apollo.mp4",poster:"media/posters/apollo.jpg",box:"",cap:"Clear the table",sub:"Humanoid",ok:0}];
+const PRICES=[["Per hour of data","$118 fully loaded in March 2026, from about $340 in early 2024","[1]"],["Operator labour","$25–50 per hour for a trained operator, 30–60 usable demonstrations per hour","[2]"],["Throughput","5–50 episodes per operator-hour, depending on the task","[4]"],["Quality loss","Filtering discards 20–30% of collected episodes","[2]"]];
+const SIZES=[["2025","$0.5B",6],["2028","$2.4B",30],["2030","$8B",100]];
+const GAINS=[["53%","Fewer training rounds","Starting collection at the forecast reaches the same targets with a similar number of demonstrations."],["100","Demonstrations to plan","A pilot pool of 100 ranks datasets of up to 800 as well as the full data."],["+6.8","Points from the same data","At 200 demonstrations, weighting the frames before contacts: 41.1% against 34.3%."],["5–11×","Fewer planner calls","Frozen models think only on events, and success on LIBERO chains rises from 11.0% to 21.5%."]];
+const LOOP=[["1","State","What the robot can do, and what data and compute it has.","#9CC8FF"],["2","Events","Contacts and changes of state, read from every run.","#5EE0CF"],["3","Decisions","The data to collect next, and the moments to think.","#FFD08A"],["4","Update","Training and deployment move the state forward.","#C7B8FF"]];
+const COLS=[["Done","var(--teal)","#E6F7F4","#BDE7DF"],["Now","var(--amber)","#FFF3DF","#F1D7A4"],["Next","var(--blue)","#E8F3FF","#BFDCFB"],["Later","var(--mute)","#F2F5F9","#DDE3EB"]];
+const LANES=[
+ ["Robot learning","Research layer",["Most failures happen between contacts","Across policy families and harder benchmarks","Data and reinforcement learning, prescribed together","One recipe across embodiments"]],
+ ["Data refinement","Refinement layer",["A success forecast before training","Prescriptions checked on new tasks","First partners, real-robot data","Data valued by the capability it delivers"]],
+ ["Event runtime","Runtime layer",["Frozen models that think on events","More planners and policies","Real-robot deployment","A runtime layer teams can adopt"]],
+ ["Efficient compute","Compute layer",["","","Co-design with compute partners","Cheaper inference from the hardware up"]],
+ ["Beyond robots","Same principle",["","","Agents and reasoning models: tool calls and checks as events","Every learned system"]]];
+const ROLES=[["Research layer","var(--ink)","Robot learning labs","Groups working on imitation and reinforcement learning and foundation policies, to test prescriptions on new tasks."],["Runtime layer","var(--blue)","Real-robot teams","Teams running arms and humanoids, to validate on real hardware and real data."],["Refinement layer","var(--amber)","Simulation and data partners","Simulator builders and data collection providers, so data is bought for the capability it delivers."],["Compute layer","var(--teal)","Compute partners","GPU clouds and data centers for large-scale training, evaluation and inference."],["Compute layer","var(--teal)","Hardware and chip designers","To bring down the cost of signal processing and inference, from the hardware up."],["Go to market","hsl(265 70% 55%)","Product and ecosystem partners","Platforms and communities that bring prescriptions to the teams who need them."]];
+$("items").innerHTML=CHAL.map(c=>`<article class="item"><img src="${c[5]}" alt=""${c[5].includes("fleet")?' style="object-fit:contain;background:#F6FAFF;padding:12px"':""}><div class="t"><span class="n">Challenge ${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><div class="fig"><b class="gt">${esc(c[3])}</b>${esc(c[4])}</div></div></article>`).join("");
+$("layers").innerHTML=LAYERS.map(l=>`<div class="layer"><span class="n" style="color:${l[2]}">${l[0]}</span><div class="card"><span class="k" style="color:${l[2]}">${esc(l[1])}</span><b>${esc(l[3])}</b><p>${esc(l[4])}</p><span class="when">${l[5]}</span></div></div>`).join("");
+$("prices").innerHTML=PRICES.map(r=>`<div class="row"><span>${esc(r[0])}</span><span>${esc(r[1])}<sup>${r[2]}</sup></span></div>`).join("");
+$("sizes").innerHTML=SIZES.map(r=>`<div class="srow"><span>${r[0]}</span><div class="t"><div class="f" style="width:${r[2]}%"></div></div><span>${r[1]}</span></div>`).join("");
+$("gains").innerHTML=GAINS.map(g=>`<div class="card gain"><div class="n">${esc(g[0])}</div><b>${esc(g[1])}</b><p>${esc(g[2])}</p></div>`).join("");
+$("loop").innerHTML=LOOP.map(o=>`<div class="st"><span style="color:${o[3]};border-color:${o[3]}">${o[0]}</span><div><b style="font-weight:500;font-size:15px">${o[1]}</b><small>${esc(o[2])}</small></div></div>`).join("");
+$("lanes").innerHTML=`<span class="hd" style="color:var(--mute);font-weight:400">Route</span>`+COLS.map(c=>`<span class="hd" style="color:${c[1]}">${c[0]}</span>`).join("")+LANES.map(l=>`<div class="rt"><b>${esc(l[0])}</b><small>${esc(l[1])}</small></div>`+l[2].map((x,i)=>`<div>${x?`<span class="pill" style="background:${COLS[i][2]};border-color:${COLS[i][3]}">${esc(x)}</span>`:""}</div>`).join("")).join("");
+$("roles").innerHTML=ROLES.map(r=>`<div class="card role"><span class="k" style="color:${r[1]}">${esc(r[0])}</span><b>${esc(r[2])}</b><p>${esc(r[3])}</p></div>`).join("");
+const boxHTML=b=>{if(!b)return"";const [l,t,w,h,...lab]=b.split(",");const right=+l>55;return `<span class="box" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><b style="${right?"left:auto;right:-3px":""}">${esc(lab.join(","))}</b></span>`};
+const tile=d=>`<figure style="margin:0"><div class="slot" data-src="${esc(d.src)}" data-poster="${esc(d.poster)}" data-box="${esc(d.box)}" data-label="${esc(d.sub)}"><span class="tag"><i style="background:${d.ok?"#5EE0CF":"#FF6B6B"}"></i>${d.ok?"Success":"Failure"}</span></div><figcaption>${esc(d.cap)}<small>${esc(d.sub)}</small></figcaption></figure>`;
+const cats=["All",...new Set(DEMOS.map(d=>d.b))];let cur="All";
+const chips=$("chips"),reel=$("reel");
+chips.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+const drawReel=()=>{reel.innerHTML=DEMOS.filter(d=>cur==="All"||d.b===cur).map(tile).join("");hydrate(reel)};
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;for(const x of chips.children)x.setAttribute("aria-pressed",x.dataset.c===cur);drawReel()});
+function fallback(f){
+ if(f.dataset.done)return;f.dataset.done="1";
+ if(f.dataset.poster){const i=document.createElement("img");i.className="poster";i.alt="";i.src=f.dataset.poster;f.prepend(i);f.insertAdjacentHTML("beforeend",boxHTML(f.dataset.box)+`<span class="ph">Preview still</span>`)}
+ else{const fig=f.closest("#reel figure");if(fig)fig.remove()}
+}
+function hydrate(root){
+ for(const f of root.querySelectorAll(".slot[data-src]")){
+  if(f.querySelector("video")||f.dataset.done)continue;
+  const v=document.createElement("video");
+  v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";
+  if(f.dataset.controls)v.controls=true;else v.autoplay=true;
+  if(f.dataset.poster)v.poster=f.dataset.poster;
+  v.setAttribute("aria-label",f.dataset.label||"video");
+  const small=document.createElement("source");small.src=f.dataset.src.replace(/\.mp4$/,"_720.mp4");small.type="video/mp4";small.media="(max-width: 700px)";
+  const full=document.createElement("source");full.src=f.dataset.src;full.type="video/mp4";
+  full.addEventListener("error",()=>{v.remove();fallback(f)});
+  v.append(small,full);f.prepend(v);
+  if(!f.dataset.controls){const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+ }
+}
+drawReel();hydrate(document);
+/* the sky drifts from azure to cyan as the page scrolls */
+const root=document.documentElement;
+const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ticking=false;
+const tint=()=>{ticking=false;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);const p=Math.min(1,Math.max(0,scrollY/max));root.style.setProperty("--h",(212-24*p).toFixed(1))};
+if(!still){addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(tint)}},{passive:true});tint()}
+}
+</script>
+</body>
+</html>
