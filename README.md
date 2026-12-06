@@ -18,3 +18,7 @@ To add a clip to the Robots gallery, put `name.mp4` and `name.jpg` in `media/gal
 `data/market.json` holds every number in the Market section, each with its source, link and date. `market/market.js` renders it, with `market/snapshot.js` as the fallback copy. After editing the JSON, rebuild the fallback:
 
     python3 tools/apply_market.py . --snapshot-only
+
+## Brand
+
+`brand/` holds the Repère Robotics logos. Files ending in `_dark` are the same marks recoloured for the dark site (ink to warm white, navy and burgundy lightened for contrast). Favicons and the social image are linked in the page head.
