@@ -4,335 +4,311 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repère</title>
+<meta name="description" content="Repère builds one balanced dynamical system for learned machines. We start with robots.">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE a robotics research company talking to partners and investors: calm, exact, confident
-   IDEA one dynamical system read from physical events, shown on many white robots in a sky-blue studio
-   PICTURE rendered Franka scenes with glowing paths; a fleet line-up of humanoids, mobile bases, arms and a quadruped
-   COLOUR sky blue that drifts in hue as the page scrolls (--h), white robots, deep-sky bands; amber DEMAND, blue SEER, teal events, red callouts
-   TYPE Google Sans throughout
-   LAYOUT title over full-width footage; two-column heading rows; sticky challenge column; grids that stack under 820px */
-:root{--h:205;color-scheme:light;--bg:hsl(var(--h) 100% 98.6%);--ink:#0B1524;--mute:#55627A;--card:#FFFFFF;--line:hsl(var(--h) 40% 90%);--sky:hsl(var(--h) 92% 52%);--sky2:hsl(calc(var(--h) - 18) 88% 58%);--sky3:hsl(calc(var(--h) + 22) 90% 66%);--grad:linear-gradient(115deg,var(--sky2),var(--sky) 45%,var(--sky3));--deep:linear-gradient(160deg,hsl(var(--h) 78% 16%),hsl(calc(var(--h) + 14) 70% 9%));--amber:#B86A00;--blue:hsl(var(--h) 85% 42%);--teal:#0B9C8E;--red:#E5484D}
+/* VOICE   a company that is precise about what it has shown and clear about where it is going
+   IDEA    a dark studio: white robots under one light, every claim placed where it belongs on the roadmap
+   PICTURE simulated robots on black, quoted task instructions under each clip, a single moving loop for the roadmap
+   COLOUR  black and near-black bands, white type, one blue accent, three data colours used only in figures
+   TYPE    Google Sans only, two weights, one scale: display 72, h2 44, h3 20, lead 19, body 16, small 14, label 12
+   LAYOUT  every section opens the same way: label and heading left, lead right, content on a 12-column grid */
+:root{color-scheme:dark;
+--bg:#000;--bg2:#08090B;--card:#0F1013;--card2:#15171B;--line:#1E2026;--line2:#2A2D34;
+--ink:#F3F4F6;--soft:#B4B9C2;--mute:#8A909B;--dim:#5E6470;
+--acc:#4C7DFF;--acc2:#7FA2FF;--amber:#F2A93B;--blue:#5B8CFF;--teal:#2CC6A9;--red:#FF5B5F;--violet:#9A86FF;
+--r:14px;--rl:22px;
+--fs-display:clamp(42px,5.4vw,72px);--fs-h2:clamp(30px,3.3vw,44px);--fs-h3:20px;--fs-lead:19px;--fs-body:16px;--fs-small:14px;--fs-label:12px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Google Sans',system-ui,sans-serif;overflow-x:clip;transition:background-color .2s linear}
-h1,h2,h3{font-family:'Google Sans',system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.06;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4vw,52px)}
-p{margin:0}a{color:inherit}
-.wrap{max-width:1320px;margin:0 auto;padding-inline:max(5vw,16px)}
-.band{padding-block:clamp(56px,8vw,112px)}
-.head2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:end;margin-bottom:clamp(24px,3vw,44px)}
-.head2 p{color:var(--mute);font-size:17px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px}
-.k{font-size:13px;font-weight:500;letter-spacing:.01em}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-@media(max-width:820px){.head2{grid-template-columns:minmax(0,1fr)}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.6 'Google Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:var(--fs-display);line-height:1.02;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
+h2{font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
+h3{font-size:var(--fs-h3);line-height:1.3;letter-spacing:-.01em;font-weight:500}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(5vw,20px)}
+.band{padding-block:clamp(72px,9vw,128px);border-top:1px solid var(--line)}
+.band.alt{background:var(--bg2)}
+.label{display:block;font-size:var(--fs-label);line-height:1.4;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+.lead{font-size:var(--fs-lead);line-height:1.55;color:var(--soft)}
+.small{font-size:var(--fs-small);color:var(--mute)}
+.sh{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.sh .lead{max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px/1 'Google Sans',sans-serif;text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:transparent;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--soft)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.p:hover{background:#3A6BF0}
+.btn svg{width:16px;height:16px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;backdrop-filter:blur(6px)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(255,91,95,.18)}
+.media{position:relative;border-radius:var(--r);overflow:hidden;background:#050506;border:1px solid var(--line)}
+.media video,.media img{width:100%;height:100%;object-fit:cover}
+.media .badge{position:absolute;left:14px;top:14px}
+@media(max-width:860px){.sh{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;min-height:66px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none;letter-spacing:-.01em}
-.links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
-.links a{color:var(--mute);text-decoration:none}.links a:hover{color:var(--ink)}
-.nav .btn{background:var(--ink);color:#fff;min-height:42px}
-@media(max-width:700px){.nav .wrap{flex-wrap:nowrap;min-height:58px;gap:12px}.nav .links{order:3;position:absolute;left:0;right:0;top:58px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 20px 10px;gap:18px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);white-space:nowrap;font-size:14px}.nav .links::-webkit-scrollbar{display:none}.nav .links a{flex:0 0 auto}.nav .btn{min-height:38px;padding-inline:16px}}
+.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:20px;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+.brand svg{width:22px;height:22px}
+.links{display:flex;gap:4px}
+.links a{font-size:15px;color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px}
+.links a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 18px}
+@media(max-width:980px){.links{display:none}}
 </style>
 <header class="nav"><div class="wrap">
-<a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 0v22M0 11h22" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="11" r="6" fill="none" stroke="hsl(205 92% 52%)" stroke-width="2"/></svg>Repère</a>
-<nav class="links" aria-label="Sections"><a href="#mission">Mission</a><a href="#challenge">Challenge</a><a href="#roadmap">Roadmap</a><a href="#step1">Step 1</a><a href="#market">Market</a><a href="#vision">Vision</a><a href="#partners">Team</a></nav>
-<a class="btn" href="#contact">Contact</a>
+<a class="brand" href="#top" aria-label="Repère home"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 0v22M0 11h22" stroke="#F3F4F6" stroke-width="1.6"/><circle cx="11" cy="11" r="6" fill="none" stroke="#4C7DFF" stroke-width="1.8"/></svg>Repère</a>
+<nav class="links" aria-label="Sections"><a href="#mission">Mission</a><a href="#robots">Robots</a><a href="#roadmap">Roadmap</a><a href="#research">Research</a><a href="#market">Market</a><a href="#team">Team</a></nav>
+<a class="btn p" href="#contact">Work with us</a>
 </div></header>
 
 <style>
-.hero{padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,72px);background:radial-gradient(70% 90% at 85% -10%,hsl(calc(var(--h) - 10) 95% 80% / .55),transparent 60%),radial-gradient(60% 80% at 0% 0%,hsl(calc(var(--h) + 20) 95% 85% / .5),transparent 60%),var(--bg)}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(28px,3vw,44px)}
-.hero h1{font-size:clamp(40px,6vw,80px);line-height:1.0;letter-spacing:-.035em}
-.hero .side p{color:var(--mute);font-size:18px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.cta .g{background:var(--grad);color:#fff}
-.cta .o{border:1px solid var(--line);background:#fff}
-.film{position:relative;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 40px 120px -50px hsl(var(--h) 80% 45% / .45)}
-.film .slot{border-radius:0;aspect-ratio:21/9}
-.film .tl{position:absolute;left:28px;right:28px;bottom:24px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.bar{display:flex;gap:4px;height:8px}.bar i{border-radius:4px;background:hsl(var(--h) 30% 80%)}.bar i.c{background:var(--teal)}
-.film .tl span{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
-@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.film .slot{aspect-ratio:4/3}}
+.hero{padding:clamp(64px,9vw,120px) 0 0}
+.hero .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:end}
+.hero .side{display:flex;flex-direction:column;gap:28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .film{margin-top:clamp(48px,6vw,72px);aspect-ratio:16/8}
+.hero .cap{display:flex;justify-content:space-between;gap:16px;padding:14px 2px 0;color:var(--mute);font-size:var(--fs-small)}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}.hero .film{aspect-ratio:16/10}}
 </style>
 <section id="top" class="hero"><div class="wrap">
 <div class="top">
-<h1>Learning machines that <span class="gt">know what they need.</span></h1>
-<div class="side"><p>Repère builds one balanced dynamical system for learned machines. It reads what is happening, decides which data and compute come next, and grows capability in step with them. We start with robots.</p><div class="cta"><a class="btn g" href="#roadmap">See the roadmap</a><a class="btn o" href="#contact">Work with us</a></div></div>
+<div><span class="label">Repère</span><h1>Learning machines that know what they need.</h1></div>
+<div class="side"><p class="lead">We build one balanced dynamical system for learned machines. It reads what is happening, decides which data and compute come next, and grows capability in step with them. We start with robots.</p>
+<div class="cta"><a class="btn p" href="#roadmap">See the roadmap</a><a class="btn" href="#robots">Watch the robots</a></div></div>
 </div>
-<div class="film">
-<figure class="slot" data-src="media/hero_overview.mp4" data-poster="media/visuals/hero.jpg" data-label="Overview film" data-controls="1"></figure>
-<div class="tl" aria-hidden="true"><div class="bar"><i style="flex:18"></i><i class="c" style="flex:6"></i><i style="flex:24"></i><i class="c" style="flex:6"></i><i style="flex:14"></i></div><span><span>Step 1 result · contacts split every task into segments</span><span>Simulation</span></span></div>
-</div>
+<div class="media film"><video id="herov" muted loop playsinline autoplay preload="metadata" poster="media/gallery/2_aloha.jpg" src="media/gallery/2_aloha.mp4" aria-label="ALOHA, two arms, putting a block in a bowl, in simulation"></video><span class="badge"><i></i>Simulation</span></div>
+<div class="cap"><span>“Put the block in the bowl.” ALOHA, two arms</span><span>All clips on this page are simulated</span></div>
 </div></section>
 
 <style>
-.slot{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:hsl(var(--h) 60% 94%);border-radius:20px}
-.slot video,.slot img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.slot .ph{position:absolute;right:12px;top:12px;font-size:12px;color:#fff;background:rgba(11,21,36,.55);padding:3px 9px;border-radius:999px}
-.box{position:absolute;border:3px solid var(--red);border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.6);pointer-events:none}
-.box b{position:absolute;left:-3px;bottom:calc(100% + 6px);font:500 12px 'Google Sans',sans-serif;color:#fff;background:var(--red);padding:3px 8px;border-radius:4px;white-space:nowrap}
-.tag{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#fff;padding:5px 12px;border-radius:999px;background:rgba(11,21,36,.6)}
-.tag i{width:8px;height:8px;border-radius:50%}
-</style>
-
-<style>
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.claim{overflow:hidden}
-.claim .slot{border-radius:0}
-.claim .txt{padding:26px;display:flex;flex-direction:column;gap:10px}
-.claim h3{font-size:25px;line-height:1.2}
-.claim p{color:var(--mute);font-size:15px}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style>
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.s3{position:relative;padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;overflow:hidden}
-.s3::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
-.s3 .n{font-size:13px;font-weight:500;color:hsl(var(--h) 75% 42%)}
-.s3 b{font-weight:500;font-size:20px;line-height:1.2}
-.s3 p{color:var(--mute);font-size:15px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.s3{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line)}
+.s3 .row{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:var(--fs-small)}
+.s3 .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line2);color:var(--ink)}
+.s3 p{color:var(--mute)}
 @media(max-width:900px){.steps3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="mission" class="band"><div class="wrap">
-<div class="head2"><h2>Mission</h2><p style="color:var(--ink);font-size:20px">Replace trial and error with a system that knows what it needs. Data, compute and decisions should grow together, as one balanced dynamical system, for robots first and then for every learned system.</p></div>
-<div class="steps3" style="margin-top:0">
-<div class="s3"><span class="n">01</span><b>A framework, not a data vendor</b><p>Diagnose how data relates to capability, then prescribe the recipe and refine. The data comes second.</p></div>
-<div class="s3"><span class="n">02</span><b>A new representation for physical AI</b><p>State, events and memory in one form that perception, planning and action share, unlike today’s stacks of separate models.</p></div>
-<div class="s3"><span class="n">03</span><b>Every learned system, in balance</b><p>The same loop for language models and agents, so data, compute and decisions grow as one dynamical system. Agents, assistants and design tools become products of it, across everyday life.</p></div>
+<div class="sh"><div><span class="label">Mission</span><h2>Replace trial and error with a system that knows what it needs.</h2></div><p class="lead">Data, compute and decisions should grow together, as one balanced dynamical system. Robots first, then every learned system.</p></div>
+<div class="steps3">
+<article class="s3"><div class="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4 18h16M7 18V9M12 18V5M17 18v-6"/></svg></span><span>01</span></div><h3>A framework, not a data vendor</h3><p>Diagnose how data relates to capability, then prescribe the recipe and refine. The data comes second.</p></article>
+<article class="s3"><div class="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9l7.4-3.8M8.3 13.1l7.4 3.8"/></svg></span><span>02</span></div><h3>A new representation for physical AI</h3><p>State, events and memory in one form that perception, planning and action share, unlike today’s stacks of separate models.</p></article>
+<article class="s3"><div class="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3l-9 9"/><path d="M15 3h6v6"/></svg></span><span>03</span></div><h3>Every learned system, in balance</h3><p>The same loop for language models and agents. Agents, assistants and design tools become products of it, across everyday life.</p></article>
 </div>
 </div></section>
 
 <style>
-.chal{background:var(--deep);color:#EAF4FF;position:relative;overflow:hidden}
-.chal::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 90% 0%,hsl(calc(var(--h) - 10) 95% 60% / .35),transparent 70%),radial-gradient(40% 50% at 0% 100%,hsl(calc(var(--h) + 25) 90% 65% / .25),transparent 70%);pointer-events:none}
-.chal .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:48px}
-.chal .lead{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;gap:18px}
-.chal .lead p{color:#B4C6DD;font-size:17px}
-.ncp{display:flex;flex-direction:column;gap:12px;margin-top:10px}
-.ncp div{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-.ncp b{display:block;font-weight:500;font-size:17px}.ncp span{color:#B4C6DD;font-size:14px}
-.items{display:flex;flex-direction:column;gap:20px}
-.item{border-radius:24px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.item img{width:100%;height:100%;object-fit:cover;display:block;min-height:240px}
-.item .t{padding:26px;display:flex;flex-direction:column;gap:10px}
-.item .n{font-size:13px;color:#8FB6E8}
-.item h3{font-size:26px;line-height:1.15;color:#fff}
-.item p{color:#B4C6DD;font-size:15px}
-.item .fig{margin-top:auto;font-size:15px;color:#DCEBFF}.item .fig b{font-size:34px;font-weight:500;display:block;line-height:1.1}
-@media(max-width:980px){.chal .wrap{grid-template-columns:minmax(0,1fr)}.chal .lead{position:static}}
-@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr)}}
+.chal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.chal .lead-col{position:sticky;top:104px;display:flex;flex-direction:column;gap:28px}
+.ncp{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ncp div{background:var(--card);padding:18px 20px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}
+.ncp b{font-weight:500}
+.ncp span{color:var(--mute);font-size:var(--fs-small)}
+.items{display:flex;flex-direction:column;gap:16px}
+.item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-radius:var(--rl);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.item img{width:100%;height:100%;object-fit:cover;min-height:220px}
+.item .t{padding:26px;display:flex;flex-direction:column;gap:12px}
+.item .n{font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.item p{color:var(--mute);font-size:15px}
+.item .fig{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;color:var(--mute);font-size:var(--fs-small)}
+.item .fig b{font-size:30px;font-weight:500;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:980px){.chal{grid-template-columns:minmax(0,1fr)}.chal .lead-col{position:static}}
+@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr)}.item img{aspect-ratio:16/10;min-height:0}}
 </style>
-<section id="challenge" class="band chal"><div class="wrap">
-<div class="lead">
-<h2>Robots are not limited by data volume. They are limited by not knowing what to learn.</h2>
-<p>Every robot program buys data before it knows what that data will do, and runs large models on a clock instead of on what is happening. The cost grows with every new robot, task and scene.</p>
-<div class="ncp">
-<div><b>Necessary</b><span>Every robot team pays for data and compute this way today, and the bill grows with each embodiment.</span></div>
-<div><b>Promising</b><span>One signal, physical events, already cuts training rounds by 53% and planner calls by 5–11× in our Step 1 results.</span></div>
-<div><b>Difficult</b><span>It takes failure analysis across model families, simulation at scale and real robots, read as one system.</span></div>
-</div>
+<section id="challenge" class="band alt"><div class="wrap chal">
+<div class="lead-col"><div><span class="label">The challenge</span><h2>Robots are not limited by data volume. They are limited by not knowing what to learn.</h2></div>
+<p class="lead">Every robot program buys data before it knows what that data will do, and runs large models on a clock instead of on what is happening. The cost grows with every new robot, task and scene.</p>
+<div class="ncp"><div><b>Necessary</b><span>Every robot team pays for data and compute this way today, and the bill grows with each embodiment.</span></div><div><b>Promising</b><span>One signal, physical events, already cuts training rounds by 53% and planner calls by 5–11× in our Step 1 results.</span></div><div><b>Difficult</b><span>It takes failure analysis across model families, simulation at scale and real robots, read as one system.</span></div></div>
 </div>
 <div class="items" id="items"></div>
 </div></section>
 
 <style>
-.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
-.st3{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:24px;background:#fff;border:1px solid var(--line);overflow:hidden}
-.st3::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
-.st3.now{box-shadow:0 18px 40px -28px hsl(var(--h) 60% 30% / .55)}
-.st3 .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.st3 .num{font-size:13px;font-weight:500;color:var(--c)}
-.st3 .stag{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--t);color:var(--c)}
-.st3 h3{font-size:24px;line-height:1.15}
-.st3 .goal{font-size:15px;color:var(--ink)}
-.st3 h4{margin:4px 0 0;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.st3 ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-.st3 li{position:relative;padding-left:16px;font-size:14px;color:var(--mute);line-height:1.5}
-.st3 li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--c)}
-.st3 .sfoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-.st3 .sfoot b{color:var(--ink);font-weight:500}
-.arrowline{position:relative;height:28px;margin:-6px 0 14px}
-.arrowline svg{width:100%;height:100%;overflow:visible}
-.arrowline .flow{fill:none;stroke:url(#alg);stroke-width:3;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
-.rsub{font-size:15px;color:var(--mute);margin:8px 0 14px}
-@media(max-width:980px){.plan{grid-template-columns:minmax(0,1fr)}.arrowline{display:none}}
-.rmap{position:relative;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center;padding:clamp(22px,3vw,40px);border-radius:30px;background:#fff;border:1px solid var(--line);color:var(--ink);overflow:hidden}
-.rmap::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 14% 50%,hsl(var(--h) 95% 70% / .18),transparent 70%);pointer-events:none}
-.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
-.wires .base{fill:none;stroke:hsl(var(--h) 40% 90%);stroke-width:2}
-.wires .flow{fill:none;stroke-width:2.5;stroke-dasharray:3 11;stroke-linecap:round;animation:flow 1.4s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-28}}
-.ringbox{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;align-items:center}
-.ring{width:100%;max-width:360px;height:auto;overflow:visible}
-.ring .arc{fill:none;stroke-width:3;stroke-linecap:round}
-.ring .arcflow{fill:none;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round;animation:flow 1.2s linear infinite;opacity:.9}
-.ring text{font-family:'Google Sans',sans-serif;fill:var(--ink)}
-.ringcap{font-size:13px;color:var(--mute);text-align:center;max-width:300px}
-.routes{position:relative;z-index:1;display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));column-gap:14px;row-gap:18px;align-items:center}
-.routes .hd{font-size:13px;font-weight:500;color:var(--ink);padding-bottom:4px;display:flex;flex-direction:column;gap:1px}
-.routes .hd small{font-weight:400;color:var(--mute);font-size:12px}
-.routes .hd.now{color:var(--amber)}
-.routes>*:not(.nowband){position:relative;z-index:1}
-.nowband{position:absolute;z-index:0;top:-14px;bottom:-14px;border-radius:16px;background:linear-gradient(180deg,#FFF6E6,#FFFBF3);border:1px solid #F6E2BC;pointer-events:none}
-.rname{display:flex;flex-direction:column;gap:2px;background:#fff;padding:8px 12px;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 16px -12px hsl(var(--h) 60% 30% / .4)}
-.rname b{font-weight:500;font-size:15px;line-height:1.25}
-.rname small{font-size:12px;color:var(--mute)}
-.ms{position:relative;font-size:13px;line-height:1.4;padding:9px 11px 9px 24px;border-radius:12px;background:#F7FBFF;border:1px solid var(--line);color:var(--ink)}
-.ms::before{content:"";position:absolute;left:10px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--c)}
-.ms.gap{visibility:hidden}
-@media(max-width:1060px){.routes{grid-template-columns:130px repeat(4,minmax(0,1fr))}.ms{font-size:12px}}
-@media(max-width:900px){
- .rmap{grid-template-columns:minmax(0,1fr);gap:26px}
- .wires,.nowband,.routes .hd{display:none}
- .routes{grid-template-columns:minmax(0,1fr);row-gap:22px}
- .route{display:flex;flex-direction:column;gap:8px;position:relative;padding-left:18px}
- .route::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(180deg,var(--c) 0 4px,transparent 4px 14px);background-size:2px 28px;animation:vflow 1.2s linear infinite;opacity:.8}
- @keyframes vflow{to{background-position:0 28px}}
- .ms.gap{display:none}
- .ms::after{content:attr(data-col);position:absolute;right:10px;top:9px;font-size:11px;color:var(--mute)}
- .ms{padding-right:56px}
-}
-@media(min-width:901px){.route{display:contents}}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:24px}
+.cats button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 16px;color:var(--mute);border-right:1px solid var(--line);font-size:var(--fs-small);transition:color .2s,background .2s}
+.cats button:last-child{border-right:0}
+.cats button .ic{width:30px;height:30px;stroke-width:1.3}
+.cats button:hover{color:var(--ink)}
+.cats button[aria-pressed="true"]{color:var(--ink);background:var(--card2)}
+.cats button[disabled]{cursor:default;opacity:.45}
+.cats small{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.clip{display:flex;flex-direction:column;gap:14px}
+.clip .media{aspect-ratio:16/10}
+.clip blockquote{margin:0;text-align:center;font-size:var(--fs-lead);line-height:1.4;color:var(--soft)}
+.clip .meta{text-align:center;font-size:13px;color:var(--dim);margin-top:-6px}
+.clip[hidden]{display:none}
+@media(max-width:860px){.gal{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cats button:nth-child(3){border-right:0}.cats button:nth-child(-n+3){border-bottom:1px solid var(--line)}}
 </style>
-<section id="roadmap" class="band"><div class="wrap">
-<div class="head2"><h2>Roadmap: three steps, one core.</h2><p>We start where the problem is sharpest, robot learning, and grow outward. Step 1 diagnoses how data maps to capability and refines it. Step 2 builds a new representation for physical AI. Step 3 carries the same loop to every learned system.</p></div>
-<div class="arrowline" aria-hidden="true"><svg viewBox="0 0 1000 28" preserveAspectRatio="none"><defs><linearGradient id="alg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#D98A00"/><stop offset=".5" stop-color="#3B82F6"/><stop offset="1" stop-color="#7357E6"/></linearGradient><marker id="alh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7357E6"/></marker></defs><path class="flow" d="M10,14 L985,14" marker-end="url(#alh)"/></svg></div>
+<section id="robots" class="band"><div class="wrap">
+<div class="sh"><div><span class="label">Every robot, the same events</span><h2>One system across bodies.</h2></div><p class="lead">Arms, two-armed stations, humanoids, mobile manipulators and drones touch, carry and move through the world in different ways. The events that decide what they need to learn are the same.</p></div>
+<div class="cats" id="cats" role="group" aria-label="Filter by robot type"></div>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.st3{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line);overflow:hidden}
+.st3::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c)}
+.st3 .hdr{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-small);color:var(--mute)}
+.st3 .stag{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c)}
+.st3 .goal{color:var(--soft)}
+.st3 h4{font-size:var(--fs-label);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.st3 ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.st3 li{position:relative;padding-left:16px;font-size:var(--fs-small);color:var(--mute);line-height:1.55}
+.st3 li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--c)}
+.st3 .sfoot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.st3 .sfoot b{color:var(--ink);font-weight:500}
+.rmap{position:relative;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:center;padding:clamp(22px,3vw,40px);border-radius:var(--rl);background:var(--card);border:1px solid var(--line);overflow:hidden}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.wires .base{fill:none;stroke:var(--line2);stroke-width:1.5}
+.wires .flow{fill:none;stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.ringbox{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;align-items:center}
+.ring{width:100%;max-width:340px;height:auto;overflow:visible}
+.ring .arcflow{fill:none;stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round;animation:flow 1.2s linear infinite}
+.ring text{font-family:'Google Sans',sans-serif;fill:var(--ink)}
+.ringcap{font-size:13px;color:var(--mute);text-align:center;max-width:280px}
+.routes{position:relative;z-index:1;display:grid;grid-template-columns:140px repeat(4,minmax(0,1fr));column-gap:12px;row-gap:16px;align-items:center}
+.routes>*:not(.nowband){position:relative;z-index:1}
+.routes .hd{font-size:13px;font-weight:500;color:var(--ink);display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
+.routes .hd small{font-weight:400;color:var(--dim);font-size:12px}
+.routes .hd.now{color:var(--amber)}
+.nowband{position:absolute;z-index:0;top:-12px;bottom:-12px;border-radius:14px;background:rgba(242,169,59,.06);border:1px solid rgba(242,169,59,.22);pointer-events:none}
+.route{display:contents}
+.rname{display:flex;flex-direction:column;gap:2px;background:var(--card2);padding:9px 12px;border-radius:10px;border:1px solid var(--line2)}
+.rname b{font-weight:500;font-size:14px;line-height:1.3}
+.rname small{font-size:12px;color:var(--dim)}
+.ms{position:relative;font-size:12.5px;line-height:1.45;padding:9px 10px 9px 22px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);color:var(--soft)}
+.ms::before{content:"";position:absolute;left:9px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.ms.gap{visibility:hidden}
+@media(max-width:980px){.plan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.rmap{grid-template-columns:minmax(0,1fr)}.wires,.nowband,.routes .hd{display:none}.routes{grid-template-columns:minmax(0,1fr)}.route{display:flex;flex-direction:column;gap:8px;position:relative;padding-left:18px}.route::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(180deg,var(--c) 0 4px,transparent 4px 14px);background-size:2px 28px;animation:vflow 1.2s linear infinite;opacity:.8}@keyframes vflow{to{background-position:0 28px}}.ms.gap{display:none}.ms{padding-right:56px}.ms::after{content:attr(data-col);position:absolute;right:10px;top:9px;font-size:11px;color:var(--dim)}}
+</style>
+<section id="roadmap" class="band alt"><div class="wrap">
+<div class="sh"><div><span class="label">Roadmap</span><h2>Three steps, one core.</h2></div><p class="lead">We start where the problem is sharpest, robot learning, and grow outward. Every step feeds the same loop, so progress on one makes the others cheaper.</p></div>
 <div class="plan">
-<article class="st3 now" style="--c:#C47A00;--t:#FFF3DF"><div class="hdr"><span class="num">Step 1</span><span class="stag">Now</span></div><h3>Diagnose and refine</h3>
+<article class="st3" style="--c:var(--amber)"><div class="hdr"><span>Step 1</span><span class="stag">Now</span></div><h3>Diagnose and refine</h3>
 <p class="goal">Know, before spending, which data and compute will move a target capability.</p>
 <h4>We build</h4><ul><li>A diagnosis of how data relates to capability, stage by stage</li><li>Recipes that prescribe the data to collect and how to train on it</li><li>Refinement loops that check each prescription on new tasks</li><li>An event runtime so frozen models think only when the world changes</li></ul>
 <h4>Products</h4><ul><li>Capability diagnosis for robot teams</li><li>Data and training recipes</li><li>Event runtime for planners and policies</li></ul>
 <p class="sfoot"><b>First results</b> DEMAND and SEER, two papers, in simulation. <b>Next</b> real-robot validation with partners.</p></article>
-<article class="st3" style="--c:#1D5FD6;--t:#E8F3FF"><div class="hdr"><span class="num">Step 2</span><span class="stag">Next</span></div><h3>A new representation for physical AI</h3>
+<article class="st3" style="--c:var(--blue)"><div class="hdr"><span>Step 2</span><span class="stag">Next</span></div><h3>A new representation for physical AI</h3>
 <p class="goal">One form of state, events and memory that perception, planning and action all share.</p>
 <h4>We build</h4><ul><li>A state written as events, not as raw frames on a clock</li><li>Memory that grows one confirmed event at a time</li><li>Interfaces that plug into the policies and foundation models teams already run</li></ul>
 <h4>Products</h4><ul><li>A representation layer and SDK for robot teams</li><li>Integration with existing robot stacks</li></ul>
 <p class="sfoot"><b>Why different</b> today’s stacks chain separate models that each see raw frames on a fixed clock.</p></article>
-<article class="st3" style="--c:#7357E6;--t:#F0ECFF"><div class="hdr"><span class="num">Step 3</span><span class="stag">Later</span></div><h3>Every learned system, in balance</h3>
+<article class="st3" style="--c:var(--violet)"><div class="hdr"><span>Step 3</span><span class="stag">Later</span></div><h3>Every learned system, in balance</h3>
 <p class="goal">Carry the same loop to language models and agents, so data, compute and decisions grow as one dynamical system.</p>
 <h4>We build</h4><ul><li>Events for agents: tool calls, checks and user turns</li><li>A runtime that spends compute on events, for any model</li><li>Data diagnosis for any learned system</li></ul>
 <h4>Products</h4><ul><li>Agents and assistants built on the same core</li><li>Design systems and creative tools</li><li>Everyday use at home, at work, in learning and in health</li></ul>
 <p class="sfoot"><b>Principle</b> spend data and compute where the state changes, in every system.</p></article>
 </div>
-<p class="rsub">Every step grows from one core. Each route below runs on its own timeline and feeds the same loop.</p>
 <div class="rmap" id="rmap">
 <svg class="wires" id="wires" aria-hidden="true"></svg>
 <div class="ringbox"><svg class="ring" id="ring" viewBox="-56 -34 472 428" role="img" aria-label="The core loop: state, events, decisions, update, and back to state"></svg><p class="ringcap">State, events, decisions, update. Then back to state, a little better each turn.</p></div>
 <div class="routes" id="routes"></div>
 </div>
 </div></section>
-<style>
-.s1{background:linear-gradient(180deg,var(--bg),hsl(var(--h) 90% 96%))}
-.s1 .chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:#FFF3DF;color:var(--amber);border:1px solid #F1D7A4;margin-bottom:14px}
-</style>
-<section id="step1" class="band s1"><div class="wrap">
-<div class="head2"><div><span class="chip">Step 1 · now</span><h2>Diagnose and refine: first results.</h2></div><p>Step 1 links data to capability and prescribes what to collect and when to think. Its first two results are our papers, DEMAND and SEER, measured in simulation. They are the start of the roadmap, not the whole of it.</p></div>
-<div class="two">
-<article class="card claim"><figure class="slot" data-src="media/demand_failure_moment.mp4" data-poster="media/posters/fail.jpg" data-label="DEMAND failure moment" data-box="63,65,8,13,Dropped between contacts"></figure>
-<div class="txt"><span class="k" style="color:var(--amber)">Before training · DEMAND</span><h3>Most failures happen between contacts, not at them.</h3><p>74–95% of failed rollouts fail in free space. Demonstration density at each contact onset forecasts success before training.</p></div></article>
-<article class="card claim"><figure class="slot" data-src="media/seer_event_vs_clock.mp4" data-poster="media/posters/carry.jpg" data-label="SEER, clock vs events" data-box="62,41,15,21,No event, no planner call"></figure>
-<div class="txt"><span class="k" style="color:var(--blue)">At deployment · SEER</span><h3>Think when the world changes, not on a clock.</h3><p>With periodic replanning 98.8% of planner calls repeat the current subgoal. SEER calls the frozen planner only on events.</p></div></article>
-</div>
-</div></section>
 
 <style>
-.howp{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
-.howlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.howlist button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;width:100%;padding:16px 18px;border-radius:18px;cursor:pointer;border:1px solid transparent;transition:background .25s,border-color .25s}
-.howlist button:hover{background:hsl(var(--h) 90% 96%)}
-.howlist button[aria-selected="true"]{background:#fff;border-color:var(--line);box-shadow:0 14px 34px -24px hsl(var(--h) 60% 35% / .5)}
-.howlist .n{grid-row:span 3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:500;border:1.5px solid var(--line);color:var(--mute);transition:all .25s}
-.howlist button[aria-selected="true"] .n{border-color:transparent;background:var(--grad);color:#fff}
-.howlist .k{display:flex;gap:8px;align-items:center}
-.howlist .k small{color:var(--mute);font-weight:400;font-size:13px}
-.howlist b{font-weight:500;font-size:19px;line-height:1.25}
-.howlist p{color:var(--mute);font-size:14px;display:none}
+.pubs{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(56px,7vw,88px)}
+.pub{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px;padding:18px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line)}
+.pub .media{aspect-ratio:16/10}
+.pub .t{display:flex;flex-direction:column;gap:12px;padding:8px 8px 8px 0}
+.pub .m{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);font-size:12px;color:var(--soft)}
+.chip.am{border-color:rgba(242,169,59,.5);color:var(--amber)}
+.chip.bl{border-color:rgba(91,140,255,.5);color:var(--blue)}
+.pub h3{font-size:24px;line-height:1.25}
+.pub p{color:var(--mute)}
+.pub .k{display:flex;gap:28px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.pub .k div{display:flex;flex-direction:column;gap:2px}
+.pub .k b{font-size:28px;font-weight:500;letter-spacing:-.02em}
+.pub .k span{font-size:13px;color:var(--mute)}
+.howp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:start}
+.howlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.howlist button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 14px;width:100%;padding:16px 18px;border-radius:var(--r);cursor:pointer;border:1px solid transparent;transition:background .25s,border-color .25s}
+.howlist button:hover{background:var(--card)}
+.howlist button[aria-selected="true"]{background:var(--card);border-color:var(--line2)}
+.howlist .n{grid-row:span 3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:1px solid var(--line2);color:var(--mute)}
+.howlist button[aria-selected="true"] .n{background:var(--ink);color:#000;border-color:var(--ink)}
+.howlist .k{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:10px}
+.howlist .k small{color:var(--dim);font-weight:400;letter-spacing:.02em;text-transform:none;font-size:12px}
+.howlist b{font-weight:500;font-size:17px;line-height:1.3}
+.howlist p{display:none;color:var(--mute);font-size:var(--fs-small)}
 .howlist button[aria-selected="true"] p{display:block}
-.howlist .bar{grid-column:2;height:3px;border-radius:3px;background:hsl(var(--h) 50% 92%);overflow:hidden;margin-top:8px;display:none}
+.howlist .bar{grid-column:2;height:2px;border-radius:2px;background:var(--line2);overflow:hidden;margin-top:8px;display:none}
 .howlist button[aria-selected="true"] .bar{display:block}
-.howlist .bar i{display:block;height:100%;width:0;background:var(--grad)}
-.stage{position:relative;border-radius:26px;overflow:hidden;background:#EAF4FF;border:1px solid var(--line);aspect-ratio:16/10}
-.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.stage .tag{position:absolute;left:16px;top:16px;font-size:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--mute);backdrop-filter:blur(6px)}
-.stage .play{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:16px;cursor:pointer;display:grid;place-items:center}
-@media(max-width:900px){.howp{grid-template-columns:minmax(0,1fr)}.stage{order:-1}.howlist button{padding:14px}}
-</style>
-<section id="how" class="band"><div class="wrap">
-<div class="head2"><h2>Step 1, how it works</h2><p>Two components decide what data to collect before training. Three decide when a frozen model acts, remembers and stops. Each one runs on a different robot.</p></div>
-<div class="howp">
-<ol class="howlist" id="howlist" role="tablist" aria-label="Components"></ol>
-<div class="stage" id="stage"><video id="howv" muted playsinline preload="metadata" aria-label="Simulated demonstration of the selected component"></video><span class="tag" id="howtag"></span><button class="play" id="howplay" type="button" aria-label="Pause">&#10074;&#10074;</button></div>
-</div>
-</div></section>
-
-<style>
-.reel{background:var(--deep);color:#EAF4FF}
-.reel .head2 p{color:#B4C6DD}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.chips button{font:500 14px 'Google Sans',sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#DCEBFF;cursor:pointer}
-.chips button[aria-pressed=true]{background:#fff;color:#0B1524;border-color:#fff}
-.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.grid2 figcaption{color:#EAF4FF;margin-top:12px;font-size:16px}
-.grid2 figcaption small{display:block;color:#8FA6C2;font-size:13px}
-@media(max-width:1000px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="demonstrations" class="band reel"><div class="wrap">
-<div class="head2"><h2>Step 1 demonstrations</h2><p>Selected examples on many robots, successes and failures. Every clip is simulated, and its boxes and segments come from the simulator.</p></div>
-<div class="chips" role="group" aria-label="Filter demonstrations" id="chips"></div>
-<div class="grid2" id="reel"></div>
-</div></section>
-
-<style>
-.gains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.gain{padding:24px;display:flex;flex-direction:column;gap:10px}
-.gain .n{font-weight:500;font-size:clamp(36px,3.6vw,52px);line-height:1.05;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.howlist .bar i{display:block;height:100%;width:0;background:var(--ink)}
+.stage{aspect-ratio:16/10}
+.stage .play{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;font-size:14px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.gains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;margin-top:clamp(56px,7vw,88px)}
+.gain{background:var(--card);padding:26px;display:flex;flex-direction:column;gap:10px}
+.gain .n{font-size:clamp(34px,3.4vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.03em;white-space:nowrap}
 .gain b{font-weight:500}
-.gain p{color:var(--mute);font-size:14px}
+.gain p{color:var(--mute);font-size:var(--fs-small)}
+.sub{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+.sub h3{font-size:24px}
 @media(max-width:980px){.gains{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.pub{grid-template-columns:minmax(0,1fr)}.howp{grid-template-columns:minmax(0,1fr)}.stage{order:-1}}
 @media(max-width:520px){.gains{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="impact" class="band" style="padding-top:0"><div class="wrap">
-<div class="head2"><h2>What Step 1 already shows.</h2><p>Measured in our two papers, in simulation, across imitation learners, vision-language-action models and frozen foundation models.</p></div>
+<section id="research" class="band"><div class="wrap">
+<div class="sh"><div><span class="label">Research · Step 1</span><h2>Diagnose and refine: first results.</h2></div><p class="lead">Step 1 links data to capability and prescribes what to collect and when to think. Its first two results are our papers, measured in simulation. They are the start of the roadmap, not the whole of it.</p></div>
+<div class="pubs">
+<article class="pub"><div class="media"><img src="media/how/1_segments.jpg" alt="An arm whose path is split into segments at each contact"></div><div class="t">
+<div class="m"><span class="chip am">Before training</span><span>Preprint</span></div>
+<h3>DEMAND · Most failures happen between contacts, not at them.</h3>
+<p>The robot’s own contacts split each task into segments. Familiarity at each segment onset forecasts success and the data a target needs, before any training.</p>
+<div class="k"><div><b>74–95%</b><span>of failures fall between contacts</span></div><div><b>53%</b><span>fewer training rounds</span></div></div></div></article>
+<article class="pub"><div class="media"><img src="media/how/3_events.jpg" alt="A humanoid pushes a box while a timeline marks planner calls at events"></div><div class="t">
+<div class="m"><span class="chip bl">At deployment</span><span>Under review</span></div>
+<h3>SEER · Think when the world changes, not on a clock.</h3>
+<p>A state estimate calls a frozen planner only when a goal predicate changes, writes each confirmed event to text memory and filters every action chunk against constraints added at runtime.</p>
+<div class="k"><div><b>98.8%</b><span>of periodic calls repeat the subgoal</span></div><div><b>5–11×</b><span>fewer planner calls</span></div></div></div></article>
+</div>
+<div class="sub"><div><span class="label">How it works</span><h3>Five components, five robots.</h3></div><p class="small">Each clip is simulated. Overlays show what the component reads.</p></div>
+<div class="howp">
+<ol class="howlist" id="howlist" role="tablist" aria-label="Components"></ol>
+<div class="media stage" id="stage"><video id="howv" muted playsinline preload="metadata" aria-label="Simulated demonstration of the selected component"></video><span class="badge"><i></i><span id="howtag">Simulation</span></span><button class="play" id="howplay" type="button" aria-label="Pause">&#10074;&#10074;</button></div>
+</div>
 <div class="gains" id="gains"></div>
 </div></section>
 
 <style>
-.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.prices .row{display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:18px;padding:18px 22px;border-bottom:1px solid var(--line);font-size:15px}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.prices{border-radius:var(--rl);background:var(--card);border:1px solid var(--line);overflow:hidden}
+.prices .row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:18px;padding:18px 22px;border-bottom:1px solid var(--line);font-size:15px}
 .prices .row:last-child{border-bottom:0}
 .prices .row span:first-child{color:var(--mute)}
-sup{color:var(--blue);font-size:11px;margin-left:2px}
-.size{padding:24px;display:flex;flex-direction:column;gap:16px}
-.srow{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
-.srow .t{height:22px;border-radius:6px;background:hsl(var(--h) 40% 94%)}
-.srow .f{height:22px;border-radius:6px;background:var(--grad)}
+sup{color:var(--acc2);font-size:11px;margin-left:2px}
+.size{padding:24px;display:flex;flex-direction:column;gap:18px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:48px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:15px}
+.srow .t{height:10px;border-radius:5px;background:var(--line)}
+.srow .f{height:10px;border-radius:5px;background:var(--acc)}
 .srow span:last-child{text-align:right;font-weight:500;white-space:nowrap}
-.refs{margin:22px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;font-size:13px;color:var(--mute)}
+.refs{margin:28px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 32px;font-size:13px;color:var(--dim)}
 @media(max-width:820px){.mk,.refs{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="market" class="band" style="padding-top:0"><div class="wrap">
-<div class="head2"><h2>Robot data is sold by the hour. Teams need capability.</h2><p>Today every price measures the input. None measures the capability the data delivers, so the buyer carries the risk that it does not move the target.</p></div>
+<section id="market" class="band alt"><div class="wrap">
+<div class="sh"><div><span class="label">Market</span><h2>Robot data is sold by the hour. Teams need capability.</h2></div><p class="lead">Today every price measures the input. None measures the capability the data delivers, so the buyer carries the risk that it does not move the target.</p></div>
 <div class="mk">
-<div class="card prices" id="prices"></div>
-<div class="card size">
-<div style="color:var(--mute);font-size:15px">Robot training-data market<sup>[3]</sup></div>
-<div id="sizes" style="display:flex;flex-direction:column;gap:14px"></div>
-<p style="color:var(--mute);font-size:15px">The wider robotics market is about $50B in 2025 and $111B by 2030<sup>[5]</sup>. Data scaling studies find that diversity of scenes and objects matters more than raw count<sup>[6]</sup>.</p>
-</div>
+<div class="prices" id="prices"></div>
+<div class="size"><span class="small">Robot training-data market<sup>[3]</sup></span><div id="sizes" style="display:flex;flex-direction:column;gap:16px"></div><p class="small">The wider robotics market is about $50B in 2025 and $111B by 2030<sup>[5]</sup>. Data scaling studies find that diversity of scenes and objects matters more than raw count<sup>[6]</sup>.</p></div>
 </div>
 <ol class="refs">
 <li>Silicon Valley Robotics Center, State of Robotics 2026, March 2026.</li>
@@ -345,92 +321,77 @@ sup{color:var(--blue);font-size:11px;margin-left:2px}
 </div></section>
 
 <style>
-.vision{background:linear-gradient(180deg,var(--bg),hsl(var(--h) 90% 94%) 40%,var(--bg))}
-.slider{position:relative}
-.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0;scrollbar-width:none;min-width:0}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 min(880px,86%);scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:30px;overflow:hidden;background:#fff;border:1px solid var(--line)}
-.slide .pic{background:#F6FAFF;display:flex;align-items:center;justify-content:center;min-height:0}
-.slide .pic img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
-.slide .txt{padding:40px 38px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
-.slide .kind{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--h) 70% 42%)}
-.slide h3{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.15;font-weight:500}
-.slide .ev{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
-.slide .ev li{font-size:14px;padding:7px 13px;border-radius:999px;background:hsl(var(--h) 90% 96%);border:1px solid hsl(var(--h) 70% 88%);color:var(--ink)}
-.slide .model{font-size:13px;color:var(--mute)}
-.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
-.dots{display:flex;gap:8px;flex-wrap:wrap}
-.dots button{width:9px;height:9px;padding:0;border-radius:999px;border:0;background:hsl(var(--h) 40% 80%);cursor:pointer;transition:width .3s,background .3s}
-.dots button[aria-current="true"]{width:28px;background:hsl(var(--h) 75% 45%)}
-.arrows{display:flex;gap:10px}
-.arrows button{width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
-.arrows button:hover{background:hsl(var(--h) 90% 96%);transform:translateY(-1px)}
-.arrows button:disabled{opacity:.35;cursor:default;transform:none}
-@media(max-width:700px){.slide{flex-basis:88%;grid-template-columns:minmax(0,1fr)}.slide .txt{padding:22px 22px 26px}.arrows button{width:42px;height:42px}}
-</style>
-<section id="vision" class="band vision"><div class="wrap">
-<div class="head2"><h2>Every robot, the same events.</h2><p>Humanoids, mobile manipulators, arms and legged robots touch, carry and move through the world in different bodies. The events that decide what they need to learn are the same.</p></div>
-<div class="slider" aria-roledescription="carousel" aria-label="Robot bodies">
-<div class="track" id="track" tabindex="0"></div>
-<div class="sl-bar"><div class="dots" id="dots" role="tablist" aria-label="Choose a robot"></div><div class="arrows"><button type="button" id="prev" aria-label="Previous robot">&#8592;</button><button type="button" id="next" aria-label="Next robot">&#8594;</button></div></div>
-</div>
-</div></section>
-
-<style>
+.founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:24px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line);margin-bottom:16px}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line2);font-size:20px;font-weight:500}
+.founder p{color:var(--mute)}
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.role{padding:24px;display:flex;flex-direction:column;gap:10px}
-.role b{font-weight:500;font-size:21px;line-height:1.2}
+.role{padding:24px;display:flex;flex-direction:column;gap:10px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line)}
+.role .k{font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 .role p{color:var(--mute);font-size:15px}
 @media(max-width:980px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.roles{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="partners" class="band" style="padding-top:0"><div class="wrap">
-<div class="head2"><h2>Team and partners</h2><p style="color:var(--ink)"><b style="font-weight:500">Jiaqian Zhu</b>, founder and lead author of DEMAND and SEER. Each layer of the system is built with partners who already do that part best.</p></div>
+<section id="team" class="band"><div class="wrap">
+<div class="sh"><div><span class="label">Team and partners</span><h2>Built with the people who already do each part best.</h2></div><p class="lead">Each layer of the system is built with partners. We are looking for collaborators in every layer.</p></div>
+<div class="founder"><span class="av">JZ</span><div><h3>Jiaqian Zhu</h3><p>Founder. Lead author of DEMAND and SEER.</p></div></div>
 <div class="roles" id="roles"></div>
 </div></section>
 
 <style>
-.contact{position:relative;overflow:hidden;background:var(--deep);color:#EAF4FF;padding-bottom:36px}
-.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 85% 0%,hsl(calc(var(--h) - 10) 95% 60% / .35),transparent 70%);pointer-events:none}
-.contact .row{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
-.contact .btn{background:var(--grad);color:#fff;min-height:52px;padding:0 26px}
-.foot{position:relative;margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#8FA6C2}
+.contact{padding-block:clamp(80px,10vw,140px);border-top:1px solid var(--line);background:radial-gradient(60% 80% at 80% 0%,rgba(76,125,255,.16),transparent 70%),var(--bg)}
+.contact .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+.contact .side{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+footer{border-top:1px solid var(--line);padding:48px 0 40px;font-size:var(--fs-small);color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:28px}
+footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:10px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:var(--ink)}
+footer .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+@media(max-width:760px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap>div:first-child{grid-column:1/-1}}
 </style>
-<section id="contact" class="band contact"><div class="wrap">
-<div class="row"><div style="display:flex;flex-direction:column;gap:14px;max-width:680px"><h2>Work on this with us.</h2><p style="color:#B4C6DD;font-size:17px">Robot learning labs, teams training foundation policies, simulation and compute partners.</p></div>
-<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><a class="btn" href="#contact">Email the founder</a><span style="font-size:14px;color:#B4C6DD">the founder</span></div></div>
-<div class="foot"><span>Repère · founded by Jiaqian Zhu</span><span>DEMAND (preprint) · SEER (under review) · Clips are simulated. Numbers come from the papers.</span></div>
+<section id="contact" class="contact"><div class="wrap row">
+<div style="max-width:680px;display:flex;flex-direction:column;gap:16px"><span class="label">Contact</span><h2>Work on this with us.</h2><p class="lead">Robot learning labs, teams training foundation policies, simulation, data and compute partners.</p></div>
+<div class="side"><a class="btn p" href="#contact">Email the founder</a><span class="small">the founder</span></div>
 </div></section>
+<footer><div class="wrap">
+<div><b>Repère</b>Learning machines that know what they need.</div>
+<div><b>Company</b><a href="#mission">Mission</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a></div>
+<div><b>Research</b><a href="#research">Step 1 results</a><a href="#robots">Robots</a><a href="#market">Market</a></div>
+<div><b>Contact</b><a href="#contact">Email</a></div>
+<div class="c"><span>Repère · founded by Jiaqian Zhu</span><span>DEMAND (preprint) · SEER (under review) · Clips are simulated. Numbers come from the papers.</span></div>
+</div></footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ICON={
+ arm:'<path d="M4 20h9"/><path d="M8.5 20v-2.5"/><circle cx="8.5" cy="15.5" r="2"/><path d="M10 14l4.2-4.6"/><circle cx="15.3" cy="8.2" r="1.7"/><path d="M16.8 8.9l2.7 1.6"/><path d="M19.5 10.5l1.5-1.4M19.5 10.5l.6 2"/>',
+ bi:'<path d="M3 20h18"/><path d="M12 20v-3"/><path d="M12 17l-4.5-4.5L5 8"/><path d="M12 17l4.5-4.5L19 8"/><path d="M5 8l-1.4-1.2M5 8l1.6-.9M19 8l1.4-1.2M19 8l-1.6-.9"/><circle cx="12" cy="17" r="1.2"/>',
+ hum:'<circle cx="12" cy="4.6" r="2.1"/><path d="M9 8.6h6l.8 6.2H8.2z"/><path d="M9 8.9L6.3 13M15 8.9l2.7 4.1"/><path d="M10.2 14.8l-.7 6.2M13.8 14.8l.7 6.2"/>',
+ mob:'<rect x="4" y="14" width="16" height="4.5" rx="1.4"/><circle cx="7.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/><path d="M9 14V6"/><path d="M9 7h5.5l2.5 3"/><path d="M17 10l1.4-.8M17 10l.3 1.6"/>',
+ drone:'<rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><path d="M9.5 9.5L6 6M14.5 9.5L18 6M9.5 14.5L6 18M14.5 14.5L18 18"/><ellipse cx="6" cy="6" rx="2.6" ry="1"/><ellipse cx="18" cy="6" rx="2.6" ry="1"/><ellipse cx="6" cy="18" rx="2.6" ry="1"/><ellipse cx="18" cy="18" rx="2.6" ry="1"/>',
+ agent:'<rect x="3.5" y="4.5" width="17" height="12" rx="3"/><path d="M8 20l2.5-3.5"/><circle cx="8.5" cy="10.5" r="1"/><circle cx="12" cy="10.5" r="1"/><circle cx="15.5" cy="10.5" r="1"/>'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const CATS=[["arm","Arms"],["bi","Bimanual"],["hum","Humanoids"],["mob","Mobile"],["drone","Drones"],["agent","Agents"]];
+const GAL=[
+ {c:"arm",f:"1_ur5e",q:"Move the part from the cell to the tray.",r:"UR5e arm"},
+ {c:"bi",f:"2_aloha",q:"Put the block in the bowl.",r:"ALOHA, two arms"},
+ {c:"hum",f:"3_g1",q:"Push the box onto the mark.",r:"Unitree G1 humanoid"},
+ {c:"mob",f:"4_rby1",q:"Set the cup down on the tray.",r:"RB-Y1 wheeled dual-arm"},
+ {c:"mob",f:"5_tidybot",q:"Move the block and keep clear of the vase.",r:"TidyBot mobile arm"},
+ {c:"drone",f:"6_drone",q:"Fly through both gates, then land.",r:"Skydio X2 drone"}];
 const CHAL=[
- ["01","Data is bought blind.","Collection is priced by the hour and by the episode. Nobody can say in advance which data will move a target capability, so teams collect, train, test and repeat.","$118","per hour of collected data, priced by input","media/visuals/2_familiarity.jpg"],
- ["02","Failures hide between contacts.","Policies fail in the free-space stretches between contacts, where demonstrations are thin. More data spread evenly barely reaches them.","74–95%","of failed rollouts fail between contacts","media/posters/fail.jpg"],
- ["03","Large models think on a clock.","Frozen foundation models are re-queried every second. Most calls repeat what they already know, and subgoals switch before the world has changed.","98.8%","of periodic planner calls repeat the subgoal","media/visuals/3_events.jpg"],
- ["04","Every new robot resets the bill.","Each embodiment, task and scene needs its own data. A plan is only worth having if it transfers, and ours ranks new task families far better than data size.","0.79 vs 0.28","forecast against data size, on new task families","media/visuals/fleet.jpg"]];
-const LAYERS=[
- ["1","Research","var(--ink)","Robot learning","Data, imitation and reinforcement learning, studied across policy families and benchmarks.","Now"],
- ["2","Refinement layer","var(--amber)","Diagnose and prescribe","DEMAND finds the gaps between contacts and prescribes the data and training that close them, on the stacks teams already run.","Now"],
- ["3","Runtime","var(--blue)","Think on events","SEER lets frozen foundation models replan only when the scene changes, remember progress and respect new constraints.","Now"],
- ["4","Compute","var(--teal)","Efficient inference","Cheaper signal processing and inference, from the hardware up, for the models that generate and use robot data.","Later"]];
-const DEMOS=[
- {b:"Arms",src:"media/demos/robomimic_square_success.mp4",poster:"media/posters/grasp.jpg",box:"51,58,14.5,22,Contact: grasp",cap:"Put the square nut on the peg",sub:"Franka arm · robomimic · own policy",ok:1},
- {b:"Arms",src:"media/demos/robomimic_square_failure.mp4",poster:"media/posters/fail.jpg",box:"63,65,8,13,Dropped between contacts",cap:"Put the square nut on the peg",sub:"Franka arm · fails between contacts",ok:0},
- {b:"Bimanual",src:"media/demos/aloha_insertion.mp4",poster:"media/posters/aloha.jpg",box:"",cap:"Insert the peg into the socket",sub:"ALOHA, two arms · ACT",ok:1},
- {b:"Humanoids",src:"media/demos/humanoid_seer.mp4",poster:"media/posters/g1.jpg",box:"",cap:"Pick the box from the table",sub:"Humanoid · SEER",ok:1},
- {b:"Mobile",src:"media/demos/robocasa_success.mp4",poster:"media/posters/tidybot.jpg",box:"",cap:"Kitchen task",sub:"Mobile manipulator · RoboCasa",ok:1},
- {b:"Humanoids",src:"media/demos/humanoid_wheeled.mp4",poster:"media/posters/rby1.jpg",box:"",cap:"Hand the cup over",sub:"Wheeled dual-arm robot",ok:1},
- {b:"Arms",src:"media/demos/seer_libero_seer.mp4",poster:"media/posters/carry.jpg",box:"62,41,15,21,Planner called on event",cap:"Task chain, replanning on events",sub:"Franka arm · LIBERO · SEER",ok:1},
- {b:"Arms",src:"media/demos/ur5e_sort.mp4",poster:"media/posters/ur5e.jpg",box:"",cap:"Sort the parts",sub:"Industrial arm",ok:1},
- {b:"Humanoids",src:"media/demos/humanoid_apollo.mp4",poster:"media/posters/apollo.jpg",box:"",cap:"Clear the table",sub:"Humanoid",ok:0}];
+ ["01","Data is bought blind.","Collection is priced by the hour and by the episode. Nobody can say in advance which data will move a target capability, so teams collect, train, test and repeat.","$118","per hour of collected data, priced by input","media/how/2_familiarity.jpg"],
+ ["02","Failures hide between contacts.","Policies fail in the free-space stretches between contacts, where demonstrations are thin. More data spread evenly barely reaches them.","74–95%","of failed rollouts fail between contacts","media/how/1_segments.jpg"],
+ ["03","Large models think on a clock.","Frozen foundation models are re-queried every second. Most calls repeat what they already know, and subgoals switch before the world has changed.","98.8%","of periodic planner calls repeat the subgoal","media/how/3_events.jpg"],
+ ["04","Every new robot resets the bill.","Each embodiment, task and scene needs its own data. A plan is only worth having if it transfers, and ours ranks new task families far better than data size.","0.79 vs 0.28","forecast against data size, on new task families","media/gallery/4_rby1.jpg"]];
 const PRICES=[["Per hour of data","$118 fully loaded in March 2026, from about $340 in early 2024","[1]"],["Operator labour","$25–50 per hour for a trained operator, 30–60 usable demonstrations per hour","[2]"],["Throughput","5–50 episodes per operator-hour, depending on the task","[4]"],["Quality loss","Filtering discards 20–30% of collected episodes","[2]"]];
 const SIZES=[["2025","$0.5B",6],["2028","$2.4B",30],["2030","$8B",100]];
 const GAINS=[["53%","Fewer training rounds","Starting collection at the forecast reaches the same targets with a similar number of demonstrations."],["100","Demonstrations to plan","A pilot pool of 100 ranks datasets of up to 800 as well as the full data."],["+6.8","Points from the same data","At 200 demonstrations, weighting the frames before contacts: 41.1% against 34.3%."],["5–11×","Fewer planner calls","Frozen models think only on events, and success on LIBERO chains rises from 11.0% to 21.5%."]];
-const LOOP=[["1","State","What the system can do, and what data and compute it has.","#3B82F6"],["2","Events","Contacts and changes of state, read from every run.","#0B9C8E"],["3","Decisions","The data to collect next, and the moments to think.","#D98A00"],["4","Update","Training and deployment move the state forward.","#7357E6"]];
+const ROLES=[["Research layer","var(--soft)","Robot learning labs","Groups working on imitation and reinforcement learning and foundation policies, to test prescriptions on new tasks."],["Runtime layer","var(--blue)","Real-robot teams","Teams running arms and humanoids, to validate on real hardware and real data."],["Refinement layer","var(--amber)","Simulation and data partners","Simulator builders and data collection providers, so data is bought for the capability it delivers."],["Compute layer","var(--teal)","Compute partners","GPU clouds and data centers for large-scale training, evaluation and inference."],["Compute layer","var(--teal)","Hardware and chip designers","To bring down the cost of signal processing and inference, from the hardware up."],["Go to market","var(--violet)","Product and ecosystem partners","Platforms and communities that bring prescriptions to the teams who need them."]];
+const LOOP=[["1","State","#5B8CFF"],["2","Events","#2CC6A9"],["3","Decisions","#F2A93B"],["4","Update","#9A86FF"]];
 const COLS=[["Done","Our papers","Done"],["Step 1 · now","Diagnose and refine","Step 1"],["Step 2","A new representation","Step 2"],["Step 3","Every learned system","Step 3"]];
 const LANES=[
  ["Robot learning","Research layer",["Most failures happen between contacts","How data maps to capability, across policy families","Robot state written as events, not frames","One recipe across embodiments"]],
@@ -438,87 +399,24 @@ const LANES=[
  ["Event runtime","Runtime layer",["Frozen models that think on events","Real-robot deployment with partners","One representation that links perception, memory and action","A runtime any learned system can adopt"]],
  ["Efficient compute","Compute layer",["","Co-design with compute partners","Inference that runs on events","Cheaper inference from the hardware up"]],
  ["LLM systems and agents","Same principle",["","","Tool calls and checks read as events","Agents, assistants and design tools as one balanced system"]]];
-const ROLES=[["Research layer","var(--ink)","Robot learning labs","Groups working on imitation and reinforcement learning and foundation policies, to test prescriptions on new tasks."],["Runtime layer","var(--blue)","Real-robot teams","Teams running arms and humanoids, to validate on real hardware and real data."],["Refinement layer","var(--amber)","Simulation and data partners","Simulator builders and data collection providers, so data is bought for the capability it delivers."],["Compute layer","var(--teal)","Compute partners","GPU clouds and data centers for large-scale training, evaluation and inference."],["Compute layer","var(--teal)","Hardware and chip designers","To bring down the cost of signal processing and inference, from the hardware up."],["Go to market","hsl(265 70% 55%)","Product and ecosystem partners","Platforms and communities that bring prescriptions to the teams who need them."]];
-$("items").innerHTML=CHAL.map(c=>`<article class="item"><img src="${c[5]}" alt=""${c[5].includes("fleet")?' style="object-fit:contain;background:#F6FAFF;padding:12px"':""}><div class="t"><span class="n">Challenge ${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><div class="fig"><b class="gt">${esc(c[3])}</b>${esc(c[4])}</div></div></article>`).join("");
-$("prices").innerHTML=PRICES.map(r=>`<div class="row"><span>${esc(r[0])}</span><span>${esc(r[1])}<sup>${r[2]}</sup></span></div>`).join("");
-$("sizes").innerHTML=SIZES.map(r=>`<div class="srow"><span>${r[0]}</span><div class="t"><div class="f" style="width:${r[2]}%"></div></div><span>${r[1]}</span></div>`).join("");
-$("gains").innerHTML=GAINS.map(g=>`<div class="card gain"><div class="n">${esc(g[0])}</div><b>${esc(g[1])}</b><p>${esc(g[2])}</p></div>`).join("");
-/* roadmap: core loop and routes as moving arrows */
-{
-const NS="http://www.w3.org/2000/svg";
-const ring=$("ring"),wires=$("wires"),rmap=$("rmap"),routes=$("routes");
-const RC=["#3B82F6","#D98A00","#1D5FD6","#0B9C8E","#7357E6"];
-const cx=180,cy=180,R=128;
-const pt=a=>[cx+R*Math.cos(a*Math.PI/180),cy+R*Math.sin(a*Math.PI/180)];
-const NODE=[[-90,LOOP[0]],[0,LOOP[1]],[90,LOOP[2]],[180,LOOP[3]]];
-let g=`<defs>${LOOP.map((o,i)=>`<marker id="rh${i}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${o[3]}"/></marker>`).join("")}<radialGradient id="rglow"><stop offset="0" stop-color="#3B82F6" stop-opacity=".9"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></radialGradient></defs>`;
-g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="hsl(205 80% 94%)" stroke-width="16"/>`;
-NODE.forEach(([a,o],i)=>{const a0=a+15,a1=a+75,[x0,y0]=pt(a0),[x1,y1]=pt(a1);const d=`M${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 0,1 ${x1.toFixed(1)},${y1.toFixed(1)}`;
- g+=`<path class="arc" d="${d}" stroke="${o[3]}" stroke-opacity=".35" marker-end="url(#rh${i})"/><path class="arcflow" d="${d}" stroke="${o[3]}"/>`});
-g+=`<circle r="11" fill="url(#rglow)"><animateMotion dur="7s" repeatCount="indefinite" path="M${cx},${cy-R} A${R},${R} 0 1,1 ${cx-0.01},${cy-R}"/></circle>`;
-const LBL={"-90":[0,-36,"middle"],"0":[-34,5,"end"],"90":[0,46,"middle"],"180":[-32,5,"end"]};
-NODE.forEach(([a,o])=>{const [x,y]=pt(a),l=LBL[String(a)];
- g+=`<circle cx="${x}" cy="${y}" r="21" fill="#fff" stroke="${o[3]}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="500" fill="${o[3]}">${o[0]}</text><text x="${x+l[0]}" y="${y+l[1]}" text-anchor="${l[2]}" font-size="16" font-weight="500">${o[1]}</text>`});
-g+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="14" fill="#55627A">One dynamical</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="14" fill="#55627A">system</text>`;
-ring.innerHTML=g;
-if(still)ring.querySelectorAll("animateMotion").forEach(e=>e.remove());
-routes.innerHTML=`<span class="hd"></span>`+COLS.map((c,i)=>`<span class="hd${i===1?" now":""}">${c[0]}<small>${c[1]}</small></span>`).join("")+
- LANES.map((l,r)=>`<div class="route" style="--c:${RC[r]}"><div class="rname" data-r="${r}"><b>${esc(l[0])}</b><small>${esc(l[1])}</small></div>${l[2].map((x,i)=>`<span class="ms${x?"":" gap"}" data-col="${COLS[i][2]}">${esc(x||"")}</span>`).join("")}</div>`).join("");
-const band=document.createElement("div");band.className="nowband";routes.prepend(band);
-const draw=()=>{
- const small=matchMedia("(max-width:900px)").matches;
- if(small){wires.innerHTML="";return}
- const B=rmap.getBoundingClientRect(),rr=ring.getBoundingClientRect(),sc=rr.width/472;
- const ccx=rr.left-B.left+(cx+56)*sc,ccy=rr.top-B.top+(cy+34)*sc,RR=R*sc;
- const hd=routes.querySelectorAll(".hd")[2].getBoundingClientRect(),RB=routes.getBoundingClientRect();
- band.style.left=(hd.left-RB.left-8)+"px";band.style.width=(hd.width+16)+"px";
- let h=`<defs>${RC.map((c,i)=>`<marker id="wa${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}</defs>`;
- routes.querySelectorAll(".rname").forEach((el,i)=>{
-  const e=el.getBoundingClientRect(),y=e.top-B.top+e.height/2,ex=e.left-B.left,end=RB.right-B.left+18;
-  const ang=(-56+28*i)*Math.PI/180,sx=ccx+RR+21*sc*Math.cos(ang)*1.15,sy=ccy+21*sc*Math.sin(ang)*1.15,mx=sx+(ex-sx)*.5;
-  const d=`M${sx.toFixed(1)},${sy.toFixed(1)} C${mx.toFixed(1)},${sy.toFixed(1)} ${(ex-30).toFixed(1)},${y.toFixed(1)} ${ex.toFixed(1)},${y.toFixed(1)} L${end.toFixed(1)},${y.toFixed(1)}`;
-  h+=`<path class="base" d="${d}"/><path class="flow" d="${d}" stroke="${RC[i]}" marker-end="url(#wa${i})" style="animation-delay:${-i*.3}s"/>`;
-  if(!still)h+=`<circle r="4.5" fill="${RC[i]}"><animateMotion dur="${4+i*.4}s" begin="${-i*.8}s" repeatCount="indefinite" path="${d}"/></circle><circle r="11" fill="${RC[i]}" opacity=".18"><animateMotion dur="${4+i*.4}s" begin="${-i*.8}s" repeatCount="indefinite" path="${d}"/></circle>`;
- });
- wires.innerHTML=h;
-};
-new ResizeObserver(()=>requestAnimationFrame(draw)).observe(rmap);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
-}
-$("roles").innerHTML=ROLES.map(r=>`<div class="card role"><span class="k" style="color:${r[1]}">${esc(r[0])}</span><b>${esc(r[2])}</b><p>${esc(r[3])}</p></div>`).join("");
-const boxHTML=b=>{if(!b)return"";const [l,t,w,h,...lab]=b.split(",");const right=+l>55;return `<span class="box" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><b style="${right?"left:auto;right:-3px":""}">${esc(lab.join(","))}</b></span>`};
-const tile=d=>`<figure style="margin:0"><div class="slot" data-src="${esc(d.src)}" data-poster="${esc(d.poster)}" data-box="${esc(d.box)}" data-label="${esc(d.sub)}"><span class="tag"><i style="background:${d.ok?"#5EE0CF":"#FF6B6B"}"></i>${d.ok?"Success":"Failure"}</span></div><figcaption>${esc(d.cap)}<small>${esc(d.sub)}</small></figcaption></figure>`;
-const cats=["All",...new Set(DEMOS.map(d=>d.b))];let cur="All";
-const chips=$("chips"),reel=$("reel");
-chips.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-const drawReel=()=>{reel.innerHTML=DEMOS.filter(d=>cur==="All"||d.b===cur).map(tile).join("");hydrate(reel)};
-chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;for(const x of chips.children)x.setAttribute("aria-pressed",x.dataset.c===cur);drawReel()});
-function fallback(f){
- if(f.dataset.done)return;f.dataset.done="1";
- if(f.dataset.poster){const i=document.createElement("img");i.className="poster";i.alt="";i.src=f.dataset.poster;f.prepend(i);f.insertAdjacentHTML("beforeend",boxHTML(f.dataset.box)+`<span class="ph">Preview still</span>`)}
- else{const fig=f.closest("#reel figure");if(fig)fig.remove()}
-}
-function hydrate(root){
- for(const f of root.querySelectorAll(".slot[data-src]")){
-  if(f.querySelector("video")||f.dataset.done)continue;
-  const v=document.createElement("video");
-  v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";
-  if(f.dataset.controls)v.controls=true;else v.autoplay=true;
-  if(f.dataset.poster)v.poster=f.dataset.poster;
-  v.setAttribute("aria-label",f.dataset.label||"video");
-  const small=document.createElement("source");small.src=f.dataset.src.replace(/\.mp4$/,"_720.mp4");small.type="video/mp4";small.media="(max-width: 700px)";
-  const full=document.createElement("source");full.src=f.dataset.src;full.type="video/mp4";
-  full.addEventListener("error",()=>{v.remove();fallback(f)});
-  v.append(small,full);f.prepend(v);
-  if(!f.dataset.controls){const p=v.play();if(p&&p.catch)p.catch(()=>{})}
- }
-}
-drawReel();hydrate(document);
-/* the sky drifts from azure to cyan as the page scrolls */
-const root=document.documentElement;
-let ticking=false;
-const tint=()=>{ticking=false;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);const p=Math.min(1,Math.max(0,scrollY/max));root.style.setProperty("--h",(212-24*p).toFixed(1))};
-if(!still){addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(tint)}},{passive:true});tint()}
+const RC=["#5B8CFF","#F2A93B","#7FA2FF","#2CC6A9","#9A86FF"];
+
+$("items").innerHTML=CHAL.map(c=>`<article class="item"><img src="${c[5]}" alt="" loading="lazy"><div class="t"><span class="n">Challenge ${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><div class="fig"><b>${esc(c[3])}</b>${esc(c[4])}</div></div></article>`).join("");
+$("prices").innerHTML=PRICES.map(p=>`<div class="row"><span>${p[0]}</span><span>${esc(p[1])}<sup>${p[2]}</sup></span></div>`).join("");
+$("sizes").innerHTML=SIZES.map(s=>`<div class="srow"><span class="small">${s[0]}</span><div class="t"><div class="f" style="width:${s[2]}%"></div></div><span>${s[1]}</span></div>`).join("");
+$("gains").innerHTML=GAINS.map(g=>`<div class="gain"><div class="n">${g[0]}</div><b>${esc(g[1])}</b><p>${esc(g[2])}</p></div>`).join("");
+$("roles").innerHTML=ROLES.map(r=>`<div class="role"><span class="k" style="color:${r[1]}">${r[0]}</span><h3>${esc(r[2])}</h3><p>${esc(r[3])}</p></div>`).join("");
+
+/* gallery: plays only what is on screen */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.3});
+$("gal").innerHTML=GAL.map(g=>`<figure class="clip" data-c="${g.c}" style="margin:0"><div class="media"><video muted loop playsinline preload="none" poster="media/gallery/${g.f}.jpg" src="media/gallery/${g.f}.mp4" aria-label="${esc(g.r)}, in simulation"></video><span class="badge"><i></i>Simulation</span></div><blockquote>“${esc(g.q.replace(/\.$/,""))}”</blockquote><figcaption class="meta">${esc(g.r)}</figcaption></figure>`).join("");
+document.querySelectorAll("#gal video,#herov").forEach(v=>io.observe(v));
+let cat="";
+$("cats").innerHTML=CATS.map(([k,n])=>k==="agent"?`<button type="button" disabled title="Step 3 on the roadmap">${ic(k)}<span>${n}</span><small>Step 3</small></button>`:`<button type="button" data-k="${k}" aria-pressed="false">${ic(k)}<span>${n}</span></button>`).join("");
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;cat=cat===b.dataset.k?"":b.dataset.k;
+ document.querySelectorAll("#cats button[data-k]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===cat?"true":"false"));
+ document.querySelectorAll("#gal .clip").forEach(c=>{c.hidden=!!cat&&c.dataset.c!==cat})});
+
 /* how it works player */
 {
 const HOW=[
@@ -530,46 +428,58 @@ const HOW=[
 const list=$("howlist"),v=$("howv"),tag=$("howtag"),pb=$("howplay");
 list.innerHTML=HOW.map((h,i)=>`<li><button type="button" role="tab" aria-selected="false" data-i="${i}"><span class="n">${i+1}</span><span class="k" style="color:${h[0]==="DEMAND"?"var(--amber)":"var(--blue)"}">${h[0]}<small>${esc(h[3])}</small></span><b>${esc(h[1])}</b><p>${esc(h[2])}</p><span class="bar"><i></i></span></button></li>`).join("");
 const btns=[...list.querySelectorAll("button")];
-let cur=-1,inView=false,userPaused=false;
+let cur=-1,inView=false,userPaused=still;
 const sel=(i,play)=>{cur=i;btns.forEach((b,k)=>{b.setAttribute("aria-selected",k===i?"true":"false");b.querySelector(".bar i").style.width="0"});
  const h=HOW[i];v.poster=`media/how/${h[4]}.jpg`;v.src=`media/how/${h[4]}.mp4`;tag.textContent=`Simulation · ${h[3]}`;
- if(play&&inView&&!userPaused&&!still){const p=v.play();if(p&&p.catch)p.catch(()=>{})}};
+ if(play&&inView&&!userPaused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}};
 btns.forEach((b,i)=>b.onclick=()=>{userPaused=false;sel(i,true);pb.innerHTML="&#10074;&#10074;";pb.setAttribute("aria-label","Pause")});
 list.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();sel((cur+1)%HOW.length,true);btns[cur].focus()}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();sel((cur+HOW.length-1)%HOW.length,true);btns[cur].focus()}});
 v.addEventListener("ended",()=>sel((cur+1)%HOW.length,true));
 v.addEventListener("timeupdate",()=>{if(v.duration)btns[cur].querySelector(".bar i").style.width=(100*v.currentTime/v.duration).toFixed(1)+"%"});
 pb.onclick=()=>{if(v.paused){userPaused=false;v.play();pb.innerHTML="&#10074;&#10074;";pb.setAttribute("aria-label","Pause")}else{userPaused=true;v.pause();pb.innerHTML="&#9654;";pb.setAttribute("aria-label","Play")}};
-if(still){pb.innerHTML="&#9654;";pb.setAttribute("aria-label","Play");userPaused=true}
-new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView&&!userPaused&&!still){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.35}).observe($("stage"));
+if(still){pb.innerHTML="&#9654;";pb.setAttribute("aria-label","Play")}
+new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView&&!userPaused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.35}).observe($("stage"));
 sel(0,false);
 }
-/* vision slider */
+
+/* roadmap: core loop and routes as moving arrows */
 {
-const BOTS=[
- ["apollo","Humanoid","Walks, reaches and hands things over.",["Hand contacts","Foot contacts","Handovers"],"Apptronik Apollo"],
- ["rby1","Wheeled dual-arm","Two arms on a rolling base.",["Two-hand grasps","Base stops","Handovers"],"Rainbow Robotics RB-Y1"],
- ["tidybot","Mobile arm","One arm that drives to the work.",["Grasps","Drawer and door contacts","Arrival at goal"],"Stanford TidyBot"],
- ["g1","Compact humanoid","Light enough to fall and get up.",["Grasps","Steps","Balance recovery"],"Unitree G1"],
- ["go2","Quadruped","Carries sensors over rough ground.",["Foot contacts","Terrain changes","Obstacles"],"Unitree Go2"],
- ["ur5e","Industrial arm","Fixed in place, fast and precise.",["Grasps","Insertions","Part placements"],"Universal Robots UR5e"]];
-const track=$("track"),dots=$("dots");
-track.innerHTML=BOTS.map((b,i)=>`<article class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${BOTS.length}, ${esc(b[1])}"><div class="pic"><img src="media/visuals/robots/${b[0]}.jpg" alt="${esc(b[4])}, rendered white" loading="lazy"></div><div class="txt"><span class="kind">${esc(b[1])}</span><h3>${esc(b[2])}</h3><ul class="ev">${b[3].map(e=>`<li>${esc(e)}</li>`).join("")}</ul><span class="model">Simulated model · ${esc(b[4])}</span></div></article>`).join("");
-dots.innerHTML=BOTS.map((b,i)=>`<button type="button" role="tab" aria-label="${esc(b[1])}"></button>`).join("");
-const slides=[...track.children],dotB=[...dots.children];
-let cur=0;
-const go=i=>{i=(i+slides.length)%slides.length;const sl=slides[i];track.scrollTo({left:sl.offsetLeft-(track.clientWidth-sl.offsetWidth)/2,behavior:still?"auto":"smooth"})};
-const mark=()=>{const mid=track.scrollLeft+track.clientWidth/2;let best=0,d=1e9;slides.forEach((sl,i)=>{const c=Math.abs(sl.offsetLeft+sl.offsetWidth/2-mid);if(c<d){d=c;best=i}});cur=best;dotB.forEach((b,i)=>b.setAttribute("aria-current",i===cur?"true":"false"))};
-track.addEventListener("scroll",()=>requestAnimationFrame(mark),{passive:true});mark();
-dotB.forEach((b,i)=>b.onclick=()=>{go(i);hold()});
-$("prev").onclick=()=>{go(cur-1);hold()};$("next").onclick=()=>{go(cur+1);hold()};
-track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur+1);hold()}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1);hold()}});
-let timer=null,paused=false;
-const tick=()=>{if(!paused&&!document.hidden)go(cur+1)};
-const hold=()=>{clearInterval(timer);if(!still)timer=setInterval(tick,6000)};
-const sld=document.querySelector(".slider");
-["mouseenter","focusin","touchstart"].forEach(t=>sld.addEventListener(t,()=>paused=true,{passive:true}));
-["mouseleave","focusout"].forEach(t=>sld.addEventListener(t,()=>paused=false));
-hold();
+const ring=$("ring"),wires=$("wires"),rmap=$("rmap"),routes=$("routes");
+const cx=180,cy=180,R=128;
+const pt=a=>[cx+R*Math.cos(a*Math.PI/180),cy+R*Math.sin(a*Math.PI/180)];
+const NODE=[[-90,LOOP[0]],[0,LOOP[1]],[90,LOOP[2]],[180,LOOP[3]]];
+const LBL={"-90":[0,-36,"middle"],"0":[-34,5,"end"],"90":[0,46,"middle"],"180":[-32,5,"end"]};
+let g=`<defs>${LOOP.map((o,i)=>`<marker id="rh${i}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${o[2]}"/></marker>`).join("")}<radialGradient id="rglow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#7FA2FF" stop-opacity="0"/></radialGradient></defs>`;
+g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#1E2026" stroke-width="14"/>`;
+NODE.forEach(([a,o],i)=>{const [x0,y0]=pt(a+15),[x1,y1]=pt(a+75);const d=`M${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 0,1 ${x1.toFixed(1)},${y1.toFixed(1)}`;
+ g+=`<path d="${d}" fill="none" stroke="${o[2]}" stroke-opacity=".35" stroke-width="2.5" marker-end="url(#rh${i})"/><path class="arcflow" d="${d}" stroke="${o[2]}"/>`});
+g+=`<circle r="12" fill="url(#rglow)"><animateMotion dur="7s" repeatCount="indefinite" path="M${cx},${cy-R} A${R},${R} 0 1,1 ${cx-0.01},${cy-R}"/></circle>`;
+NODE.forEach(([a,o])=>{const [x,y]=pt(a),l=LBL[String(a)];
+ g+=`<circle cx="${x}" cy="${y}" r="21" fill="#0F1013" stroke="${o[2]}" stroke-width="1.8"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="500" fill="${o[2]}">${o[0]}</text><text x="${x+l[0]}" y="${y+l[1]}" text-anchor="${l[2]}" font-size="16" font-weight="500">${o[1]}</text>`});
+g+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="14" fill="#8A909B">One dynamical</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="14" fill="#8A909B">system</text>`;
+ring.innerHTML=g;
+if(still)ring.querySelectorAll("animateMotion").forEach(e=>e.remove());
+routes.innerHTML=`<span class="hd"></span>`+COLS.map((c,i)=>`<span class="hd${i===1?" now":""}">${c[0]}<small>${c[1]}</small></span>`).join("")+
+ LANES.map((l,r)=>`<div class="route" style="--c:${RC[r]}"><div class="rname"><b>${esc(l[0])}</b><small>${esc(l[1])}</small></div>${l[2].map((x,i)=>`<span class="ms${x?"":" gap"}" data-col="${COLS[i][2]}">${esc(x||"")}</span>`).join("")}</div>`).join("");
+const band=document.createElement("div");band.className="nowband";routes.prepend(band);
+const draw=()=>{
+ if(matchMedia("(max-width:900px)").matches){wires.innerHTML="";return}
+ const B=rmap.getBoundingClientRect(),rr=ring.getBoundingClientRect(),sc=rr.width/472;
+ const ccx=rr.left-B.left+(cx+56)*sc,ccy=rr.top-B.top+(cy+34)*sc,RR=R*sc;
+ const hd=routes.querySelectorAll(".hd")[2].getBoundingClientRect(),RB=routes.getBoundingClientRect();
+ band.style.left=(hd.left-RB.left-8)+"px";band.style.width=(hd.width+16)+"px";
+ let h=`<defs>${RC.map((c,i)=>`<marker id="wa${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}</defs>`;
+ routes.querySelectorAll(".rname").forEach((el,i)=>{
+  const e=el.getBoundingClientRect(),y=e.top-B.top+e.height/2,ex=e.left-B.left,end=RB.right-B.left+18;
+  const ang=(-56+28*i)*Math.PI/180,sx=ccx+RR+21*sc*Math.cos(ang)*1.15,sy=ccy+21*sc*Math.sin(ang)*1.15,mx=sx+(ex-sx)*.5;
+  const d=`M${sx.toFixed(1)},${sy.toFixed(1)} C${mx.toFixed(1)},${sy.toFixed(1)} ${(ex-30).toFixed(1)},${y.toFixed(1)} ${ex.toFixed(1)},${y.toFixed(1)} L${end.toFixed(1)},${y.toFixed(1)}`;
+  h+=`<path class="base" d="${d}"/><path class="flow" d="${d}" stroke="${RC[i]}" marker-end="url(#wa${i})" style="animation-delay:${-i*.3}s"/>`;
+  if(!still)h+=`<circle r="4" fill="${RC[i]}"><animateMotion dur="${4+i*.4}s" begin="${-i*.8}s" repeatCount="indefinite" path="${d}"/></circle><circle r="10" fill="${RC[i]}" opacity=".18"><animateMotion dur="${4+i*.4}s" begin="${-i*.8}s" repeatCount="indefinite" path="${d}"/></circle>`;
+ });
+ wires.innerHTML=h;
+};
+new ResizeObserver(()=>requestAnimationFrame(draw)).observe(rmap);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
 }
 </script>
