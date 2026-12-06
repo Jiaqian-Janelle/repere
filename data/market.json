@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "updated": "2026-12-05",
+  "headline": "Capital is running ahead of robot revenue.",
+  "lead": "Chip revenue is real and still rising. Robots are funded ahead of their sales. Video generation is becoming a business. Core numbers only, each with its source and date.",
+  "cards": [
+    {
+      "key": "chips",
+      "label": "AI chips",
+      "tag": "Real revenue",
+      "color": "blue",
+      "main": {
+        "value": "$517.7B",
+        "label": "Global chip sales, Q3 2026 · +24.1% QoQ",
+        "source": "SIA via EE Times · Nov 2026",
+        "url": "https://eetimes.itmedia.co.jp/ee/spv/2611/05/news043.html"
+      },
+      "viz": {
+        "type": "spark",
+        "points": [
+          401,
+          318,
+          415,
+          411,
+          417,
+          443,
+          468,
+          515,
+          512,
+          587
+        ],
+        "aria": "TSMC monthly revenue, January to October 2026, rising to a record in October",
+        "label": "TSMC revenue, Oct 2026: NT$586.9B, a record, +59.7% YoY",
+        "source": "TSMC investor relations",
+        "url": "https://investor.tsmc.com/english/monthly-revenue/2026"
+      },
+      "foot": [
+        {
+          "k": "SOX from June peak",
+          "v": "−35.5%",
+          "tone": "down"
+        }
+      ]
+    },
+    {
+      "key": "robots",
+      "label": "Robots",
+      "tag": "Units shipped",
+      "color": "teal",
+      "main": {
+        "value": "10,989",
+        "label": "North American robot orders, Q3 2026 · +24.8% YoY",
+        "source": "A3 · Nov 2026",
+        "url": "https://www.automate.org/robotics/news/north-american-robot-orders-increase-24-8-in-third-quarter-of-2026"
+      },
+      "viz": {
+        "type": "range",
+        "label": "Humanoid shipments, H1 2026",
+        "lo": "19,100 (SAG)",
+        "hi": "25,000 (IDC)",
+        "from": 38,
+        "to": 50,
+        "note": "Sources disagree, so we show the range."
+      },
+      "foot": [
+        {
+          "k": "Industrial installs, 2025 (IFR)",
+          "v": "603k · +11%",
+          "url": "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally"
+        }
+      ]
+    },
+    {
+      "key": "video",
+      "label": "Video generation",
+      "tag": "Paid use",
+      "color": "violet",
+      "main": {
+        "value": "RMB 850M+",
+        "label": "Kling AI revenue, Q2 2026 (about $120M)",
+        "source": "Kuaishou results, via NewMarketPitch",
+        "url": "https://newmarketpitch.com/blogs/news/ai-video-generation-market-size"
+      },
+      "viz": {
+        "type": "span",
+        "label": "API price per second of video",
+        "lo": "$0.03",
+        "hi": "$0.70",
+        "source": "Veo 3.1 Lite to Sora 2 Pro · CometAPI, Sep 2026",
+        "url": "https://www.cometapi.com/ai-video-api-pricing/"
+      },
+      "foot": [
+        {
+          "k": "Runway ARR, Aug 2026",
+          "v": "~$200M",
+          "estimate": true,
+          "url": "https://www.sacra.com/c/runway"
+        }
+      ]
+    },
+    {
+      "key": "capital",
+      "label": "Capital",
+      "tag": "Private rounds",
+      "color": "amber",
+      "main": {
+        "value": "$9.9B",
+        "label": "Robotics startup funding, Q3 2026",
+        "source": "Crunchbase data · Q3 2026",
+        "url": "https://www.tryplox.com/news/q3-2026-robotics-startup-funding-physical-ai"
+      },
+      "viz": {
+        "type": "bars",
+        "rows": [
+          {
+            "k": "Q3 2025",
+            "v": "$4.3B",
+            "pct": 43
+          },
+          {
+            "k": "Q3 2026",
+            "v": "$9.9B",
+            "pct": 100,
+            "hi": true
+          }
+        ]
+      },
+      "list": {
+        "title": "Largest recent rounds",
+        "url": "https://robotfrontline.com/data/funding/",
+        "rows": [
+          {
+            "k": "Zipline",
+            "v": "$1.5B · 5 Nov"
+          },
+          {
+            "k": "UFORCE",
+            "v": "$700M · 12 Nov"
+          },
+          {
+            "k": "Agile Robots",
+            "v": "$500M · 12 Nov"
+          }
+        ]
+      }
+    }
+  ],
+  "signals": [
+    {
+      "sector": "Chips",
+      "color": "blue",
+      "text": "Chip stocks fell more than 10% for a second straight month, a first since 2008, while TSMC set a revenue record.",
+      "source": "24/7 Wall St. · 1 Dec",
+      "url": "https://247wallst.com/investing/2026/12/01/chip-stocks-just-fell-more-than-10-for-a-second-straight-month-a-first-since-2008/"
+    },
+    {
+      "sector": "Capital",
+      "color": "amber",
+      "text": "Robotics startups have raised about $28.7B in the first three quarters, nearly double all of 2025.",
+      "source": "Crunchbase H1 + Q3, summed",
+      "url": "https://www.vaneck.com/offshore/en/news-and-insights/blogs/thematic-investing/physical-ai-robotics-heading-into-2027/"
+    },
+    {
+      "sector": "Video",
+      "color": "violet",
+      "text": "With the Sora 2 API shut since 24 Sep, Veo, Kling and Runway now set the price of generated video.",
+      "source": "ModelsLab · Nov 2026",
+      "url": "https://modelslab.com/blog/veo-3-1-vs-kling-3-0-vs-sora-2-ai-video-api-pricing-2026/"
+    }
+  ],
+  "method": "Only figures checked against a primary filing or two agreeing sources are shown. Estimates are labelled, and ranges are shown where sources disagree. Prices and funding change daily, so each figure carries its own date. Not investment advice."
+}

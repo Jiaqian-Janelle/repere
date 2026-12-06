@@ -1,0 +1,45 @@
+/* Market section: renders the embedded snapshot first, then the latest data/market.json if it loads. */
+{
+const SNAP=window.REPERE_MARKET_SNAPSHOT||{cards:[]};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COL={blue:"var(--blue)",teal:"var(--teal)",violet:"var(--violet)",amber:"var(--amber)"};
+const col=c=>COL[c]||"var(--soft)";
+const ok=u=>/^https:\/\//.test(u||"");
+const src=(u,t)=>!t?"":ok(u)?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<span class="note">${esc(t)}</span>`;
+const num=v=>Math.max(0,Math.min(100,Number(v)||0));
+function spark(pts,c,aria){
+  const v=(pts||[]).map(Number).filter(x=>isFinite(x));if(v.length<2)return"";
+  const lo=Math.min(...v),hi=Math.max(...v),rg=(hi-lo)||1;
+  const xy=v.map((x,i)=>[(i*240/(v.length-1)).toFixed(1),(46-(x-lo)/rg*40).toFixed(1)]);
+  const last=xy[xy.length-1];
+  return `<svg viewBox="0 0 240 50" preserveAspectRatio="none" role="img" aria-label="${esc(aria)}"><polyline points="${xy.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${col(c)}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="${col(c)}"/></svg>`;
+}
+function viz(z,c){
+  if(!z)return"";
+  if(z.type==="spark")return `<div class="blk">${spark(z.points,c,z.aria)}<span class="lab">${esc(z.label)}</span>${src(z.url,z.source)}</div>`;
+  if(z.type==="range")return `<div class="blk"><span class="lab">${esc(z.label)}</span><div class="rng"><b style="left:${num(z.from)}%;width:${Math.max(2,num(z.to)-num(z.from))}%;background:${col(c)}"></b></div><div class="rlab"><span>${esc(z.lo)}</span><span>${esc(z.hi)}</span></div>${z.note?`<span class="note">${esc(z.note)}</span>`:""}${src(z.url,z.source)}</div>`;
+  if(z.type==="span")return `<div class="blk"><span class="lab">${esc(z.label)}</span><div class="mspan"><b>${esc(z.lo)}</b><i style="background:linear-gradient(90deg,${col(c)},var(--line2))"></i><b>${esc(z.hi)}</b></div>${src(z.url,z.source)}</div>`;
+  if(z.type==="bars")return `<div class="blk">${(z.rows||[]).map(r=>`<div class="mbar"><span>${esc(r.k)}</span><div class="t"><div class="f" style="width:${num(r.pct)}%;${r.hi?`background:${col(c)}`:""}"></div></div><span${r.hi?' style="color:var(--ink)"':""}>${esc(r.v)}</span></div>`).join("")}${src(z.url,z.source)}</div>`;
+  return"";
+}
+function card(d){
+  const c=d.color,m=d.main||{};
+  const foot=(d.foot||[]).map(f=>`<div class="r"><span>${ok(f.url)?`<a class="src" style="font-size:14px;color:var(--mute)" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.k)}</a>`:esc(f.k)}</span><span class="${f.tone==="down"?"down":""}">${esc(f.v)}${f.estimate?'<span class="est">estimate</span>':""}</span></div>`).join("");
+  const list=d.list?`<span class="note">${ok(d.list.url)?`<a class="src" style="color:var(--mute)" href="${esc(d.list.url)}" target="_blank" rel="noopener">${esc(d.list.title)}</a>`:esc(d.list.title)}</span>`+(d.list.rows||[]).map(r=>`<div class="r"><span style="color:var(--ink)">${esc(r.k)}</span><span style="color:var(--soft)">${esc(r.v)}</span></div>`).join(""):"";
+  return `<article class="mc"><div class="top"><span class="k" style="color:${col(c)}">${esc(d.label)}</span><span>${esc(d.tag)}</span></div><div class="blk"><span class="big">${esc(m.value)}</span><span class="lab">${esc(m.label)}</span>${src(m.url,m.source)}</div>${viz(d.viz,c)}${foot||list?`<div class="ft">${foot}${list}</div>`:""}</article>`;
+}
+function render(d){
+  if(!d||!Array.isArray(d.cards)||!d.cards.length)return false;
+  const $=id=>document.getElementById(id);
+  const t=new Date(String(d.updated)+"T12:00:00Z");
+  $("mupd").textContent=isNaN(t)?"Updated daily":"Updated "+t.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})+" · refreshed every morning";
+  $("mhead").textContent=d.headline||"";
+  $("mlead").textContent=d.lead||"";
+  $("mcards").innerHTML=d.cards.slice(0,4).map(card).join("");
+  $("msig").innerHTML=(d.signals||[]).slice(0,3).map(g=>`<div class="row"><span class="sec" style="color:${col(g.color)}">${esc(g.sector)}</span><span class="tx">${esc(g.text)}</span>${src(g.url,g.source)}</div>`).join("");
+  $("mmethod").textContent=d.method||"";
+  return true;
+}
+render(SNAP);
+fetch("data/market.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.schema===1&&(!SNAP.updated||d.updated>=SNAP.updated))render(d)}).catch(()=>{});
+}

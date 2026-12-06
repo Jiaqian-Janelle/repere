@@ -54,6 +54,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 @media(max-width:860px){.sh{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="market/market.css">
 </head>
 <body>
 
@@ -289,35 +290,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <div class="gains" id="gains"></div>
 </div></section>
 
-<style>
-.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.prices{border-radius:var(--rl);background:var(--card);border:1px solid var(--line);overflow:hidden}
-.prices .row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:18px;padding:18px 22px;border-bottom:1px solid var(--line);font-size:15px}
-.prices .row:last-child{border-bottom:0}
-.prices .row span:first-child{color:var(--mute)}
-sup{color:var(--acc2);font-size:11px;margin-left:2px}
-.size{padding:24px;display:flex;flex-direction:column;gap:18px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:48px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:15px}
-.srow .t{height:10px;border-radius:5px;background:var(--line)}
-.srow .f{height:10px;border-radius:5px;background:var(--acc)}
-.srow span:last-child{text-align:right;font-weight:500;white-space:nowrap}
-.refs{margin:28px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 32px;font-size:13px;color:var(--dim)}
-@media(max-width:820px){.mk,.refs{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="market" class="band alt"><div class="wrap">
-<div class="sh"><div><span class="label">Market</span><h2>Robot data is sold by the hour. Teams need capability.</h2></div><p class="lead">Today every price measures the input. None measures the capability the data delivers, so the buyer carries the risk that it does not move the target.</p></div>
-<div class="mk">
-<div class="prices" id="prices"></div>
-<div class="size"><span class="small">Robot training-data market<sup>[3]</sup></span><div id="sizes" style="display:flex;flex-direction:column;gap:16px"></div><p class="small">The wider robotics market is about $50B in 2025 and $111B by 2030<sup>[5]</sup>. Data scaling studies find that diversity of scenes and objects matters more than raw count<sup>[6]</sup>.</p></div>
-</div>
-<ol class="refs">
-<li>Silicon Valley Robotics Center, State of Robotics 2026, March 2026.</li>
-<li>Silicon Valley Robotics Center, How Much Does Robot Data Collection Cost in 2026?</li>
-<li>Silicon Valley Robotics Center, The Future of the Robot Data Market, 2026.</li>
-<li>Shaip, Robot Training Data Strategy, 2026.</li>
-<li>ABI Research, Global Robotics Market Outlook, 3Q 2025.</li>
-<li>Lin et al., Data Scaling Laws in Imitation Learning for Robotic Manipulation, ICLR 2025.</li>
-</ol>
+<section id="market" class="band alt" aria-labelledby="mhead"><div class="wrap">
+<div class="sh"><div><span class="label" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px">Market<span class="mupd"><i></i><span id="mupd">Updated daily</span></span></span><h2 id="mhead"></h2></div><p class="lead" id="mlead"></p></div>
+<div class="mcards" id="mcards"></div>
+<div class="msig"><div class="h"><span class="sec">Today's signals</span><span>Three changes worth knowing, picked each morning</span></div><div id="msig"></div></div>
+<div class="mfoot"><p>Every price on this page measures the input. Repère measures what the data and compute deliver.</p><div class="acts"><a class="btn p" href="#challenge">See the challenge</a></div></div>
+<details class="mmeth" id="method"><summary>Sources and method</summary><p id="mmethod"></p></details>
 </div></section>
 
 <style>
@@ -383,12 +361,10 @@ const GAL=[
  {c:"mob",f:"5_tidybot",q:"Move the block and keep clear of the vase.",r:"TidyBot mobile arm"},
  {c:"drone",f:"6_drone",q:"Fly through both gates, then land.",r:"Skydio X2 drone"}];
 const CHAL=[
- ["01","Data is bought blind.","Collection is priced by the hour and by the episode. Nobody can say in advance which data will move a target capability, so teams collect, train, test and repeat.","$118","per hour of collected data, priced by input","media/how/2_familiarity.jpg"],
- ["02","Failures hide between contacts.","Policies fail in the free-space stretches between contacts, where demonstrations are thin. More data spread evenly barely reaches them.","74–95%","of failed rollouts fail between contacts","media/how/1_segments.jpg"],
- ["03","Large models think on a clock.","Frozen foundation models are re-queried every second. Most calls repeat what they already know, and subgoals switch before the world has changed.","98.8%","of periodic planner calls repeat the subgoal","media/how/3_events.jpg"],
- ["04","Every new robot resets the bill.","Each embodiment, task and scene needs its own data. A plan is only worth having if it transfers, and ours ranks new task families far better than data size.","0.79 vs 0.28","forecast against data size, on new task families","media/gallery/4_rby1.jpg"]];
-const PRICES=[["Per hour of data","$118 fully loaded in March 2026, from about $340 in early 2024","[1]"],["Operator labour","$25–50 per hour for a trained operator, 30–60 usable demonstrations per hour","[2]"],["Throughput","5–50 episodes per operator-hour, depending on the task","[4]"],["Quality loss","Filtering discards 20–30% of collected episodes","[2]"]];
-const SIZES=[["2025","$0.5B",6],["2028","$2.4B",30],["2030","$8B",100]];
+ ["01","Data is bought blind.","Collection is priced by the hour and by the episode. Nobody can say in advance which data will move a target capability, so teams collect, train, test and repeat.","$118","per hour of collected data, priced by input","media/how/2_familiarity.jpg","Silicon Valley Robotics Center, State of Robotics 2026"],
+ ["02","Failures hide between contacts.","Policies fail in the free-space stretches between contacts, where demonstrations are thin. More data spread evenly barely reaches them.","74–95%","of failed rollouts fail between contacts","media/how/1_segments.jpg","DEMAND, our paper"],
+ ["03","Large models think on a clock.","Frozen foundation models are re-queried every second. Most calls repeat what they already know, and subgoals switch before the world has changed.","98.8%","of periodic planner calls repeat the subgoal","media/how/3_events.jpg","SEER, our paper"],
+ ["04","Every new robot resets the bill.","Each embodiment, task and scene needs its own data. A plan is only worth having if it transfers, and ours ranks new task families far better than data size.","0.79 vs 0.28","forecast against data size, on new task families","media/gallery/4_rby1.jpg","DEMAND, our paper"]];
 const GAINS=[["53%","Fewer training rounds","Starting collection at the forecast reaches the same targets with a similar number of demonstrations."],["100","Demonstrations to plan","A pilot pool of 100 ranks datasets of up to 800 as well as the full data."],["+6.8","Points from the same data","At 200 demonstrations, weighting the frames before contacts: 41.1% against 34.3%."],["5–11×","Fewer planner calls","Frozen models think only on events, and success on LIBERO chains rises from 11.0% to 21.5%."]];
 const ROLES=[["Research layer","var(--soft)","Robot learning labs","Groups working on imitation and reinforcement learning and foundation policies, to test prescriptions on new tasks."],["Runtime layer","var(--blue)","Real-robot teams","Teams running arms and humanoids, to validate on real hardware and real data."],["Refinement layer","var(--amber)","Simulation and data partners","Simulator builders and data collection providers, so data is bought for the capability it delivers."],["Compute layer","var(--teal)","Compute partners","GPU clouds and data centers for large-scale training, evaluation and inference."],["Compute layer","var(--teal)","Hardware and chip designers","To bring down the cost of signal processing and inference, from the hardware up."],["Go to market","var(--violet)","Product and ecosystem partners","Platforms and communities that bring prescriptions to the teams who need them."]];
 const LOOP=[["1","State","#5B8CFF"],["2","Events","#2CC6A9"],["3","Decisions","#F2A93B"],["4","Update","#9A86FF"]];
@@ -401,9 +377,7 @@ const LANES=[
  ["LLM systems and agents","Same principle",["","","Tool calls and checks read as events","Agents, assistants and design tools as one balanced system"]]];
 const RC=["#5B8CFF","#F2A93B","#7FA2FF","#2CC6A9","#9A86FF"];
 
-$("items").innerHTML=CHAL.map(c=>`<article class="item"><img src="${c[5]}" alt="" loading="lazy"><div class="t"><span class="n">Challenge ${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><div class="fig"><b>${esc(c[3])}</b>${esc(c[4])}</div></div></article>`).join("");
-$("prices").innerHTML=PRICES.map(p=>`<div class="row"><span>${p[0]}</span><span>${esc(p[1])}<sup>${p[2]}</sup></span></div>`).join("");
-$("sizes").innerHTML=SIZES.map(s=>`<div class="srow"><span class="small">${s[0]}</span><div class="t"><div class="f" style="width:${s[2]}%"></div></div><span>${s[1]}</span></div>`).join("");
+$("items").innerHTML=CHAL.map(c=>`<article class="item"><img src="${c[5]}" alt="" loading="lazy"><div class="t"><span class="n">Challenge ${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><div class="fig"><b>${esc(c[3])}</b>${esc(c[4])}<span style="color:var(--dim);font-size:12px">Source: ${esc(c[6])}</span></div></div></article>`).join("");
 $("gains").innerHTML=GAINS.map(g=>`<div class="gain"><div class="n">${g[0]}</div><b>${esc(g[1])}</b><p>${esc(g[2])}</p></div>`).join("");
 $("roles").innerHTML=ROLES.map(r=>`<div class="role"><span class="k" style="color:${r[1]}">${r[0]}</span><h3>${esc(r[2])}</h3><p>${esc(r[3])}</p></div>`).join("");
 
@@ -483,5 +457,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
 }
 </script>
+<script src="market/snapshot.js"></script>
+<script src="market/market.js" defer></script>
 </body>
 </html>

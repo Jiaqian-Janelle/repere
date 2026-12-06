@@ -12,3 +12,9 @@ Static site. Open `index.html` or serve the folder with GitHub Pages (Settings â
 All clips are MuJoCo simulations of MuJoCo Menagerie models, rendered at 1280Ã—800, H.264. Grasps and pushes are checked frame by frame for interpenetration.
 
 To add a clip to the Robots gallery, put `name.mp4` and `name.jpg` in `media/gallery/` and add one line to the `GAL` list in `index.html`.
+
+## Market section
+
+`data/market.json` holds every number in the Market section, each with its source, link and date. `market/market.js` renders it, with `market/snapshot.js` as the fallback copy. After editing the JSON, rebuild the fallback:
+
+    python3 tools/apply_market.py . --snapshot-only
