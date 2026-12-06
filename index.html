@@ -78,7 +78,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 </style>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#top" aria-label="Repère Robotics home"><img src="brand/RepereRobotics_B_Frame_dark.svg" alt="Repère Robotics" width="122" height="48"></a>
-<nav class="links" aria-label="Sections"><a href="#mission">Mission</a><a href="#robots">Robots</a><a href="#roadmap">Roadmap</a><a href="#research">Research</a><a href="#market">Market</a><a href="#team">Team</a></nav>
+<nav class="links" aria-label="Sections"><a href="#product">Product</a><a href="#mission">Mission</a><a href="#robots">Robots</a><a href="#roadmap">Roadmap</a><a href="#research">Research</a><a href="#market">Market</a><a href="#team">Team</a></nav>
 <a class="btn p" href="#contact">Work with us</a>
 </div></header>
 
@@ -94,11 +94,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <section id="top" class="hero"><div class="wrap">
 <div class="top">
 <div><span class="label">Repère Robotics</span><h1>Learning machines that know what they need.</h1></div>
-<div class="side"><p class="lead">We build one balanced dynamical system for learned machines. It reads what is happening, decides which data and compute come next, and grows capability in step with them. We start with robots.</p>
-<div class="cta"><a class="btn p" href="#roadmap">See the roadmap</a><a class="btn" href="#robots">Watch the robots</a></div></div>
+<div class="side"><p class="lead">Our first product is Capability Intelligence Infrastructure for Robotics. It tells a robot team what the robot is missing, which data to collect next and where to spend compute. The longer goal is one balanced dynamical system for every learned machine.</p>
+<div class="cta"><a class="btn p" href="#product">See the product</a><a class="btn" href="#robots">Watch the robots</a></div></div>
 </div>
 <div class="media film"><video id="herov" muted loop playsinline autoplay preload="metadata" poster="media/gallery/2_aloha.jpg" src="media/gallery/2_aloha.mp4" aria-label="ALOHA, two arms, putting a block in a bowl, in simulation"></video><span class="badge"><i></i>Simulation</span></div>
 <div class="cap"><span>“Put the block in the bowl.” ALOHA, two arms</span><span>All clips on this page are simulated</span></div>
+</div></section>
+
+<style>
+.prod{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.prod .intro{display:flex;flex-direction:column;gap:20px}
+.prod .intro .lead{color:var(--soft)}
+.prod .note{font-size:var(--fs-small);color:var(--mute);border-left:2px solid var(--acc);padding-left:14px}
+.qs{display:flex;flex-direction:column;gap:12px}
+.q{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding:24px 26px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line)}
+.q .n{font-size:13px;color:var(--a2);letter-spacing:.06em;padding-top:6px}
+.q h3{font-size:22px;line-height:1.3;margin-bottom:8px}
+.q p{color:var(--mute)}
+@media(max-width:900px){.prod{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section id="product" class="band"><div class="wrap prod">
+<div class="intro"><span class="label">First product</span><h2>Capability Intelligence Infrastructure for Robotics</h2>
+<p class="lead">A layer that sits beside a robot team’s training stack and answers three questions before the next dollar is spent.</p>
+<p class="note">The larger system vision stays. This is where it starts, with something a robot team can use this quarter.</p></div>
+<div class="qs">
+<article class="q"><span class="n">Q1</span><div><h3>What is my robot missing?</h3><p>A diagnosis of which capabilities fail, at which stage of a task, and why, read from the robot’s own rollouts.</p></div></article>
+<article class="q"><span class="n">Q2</span><div><h3>What data should I collect next?</h3><p>A ranked recipe of the demonstrations and conditions most likely to close each gap, instead of collecting more of everything.</p></div></article>
+<article class="q"><span class="n">Q3</span><div><h3>Where should I spend my compute budget?</h3><p>A plan for training and inference compute that goes to the moments and models where it moves capability most.</p></div></article>
+</div>
 </div></section>
 
 <style>
@@ -112,7 +135,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <section id="mission" class="band"><div class="wrap">
 <div class="sh"><div><span class="label">Mission</span><h2>Replace trial and error with a system that knows what it needs.</h2></div><p class="lead">Data, compute and decisions should grow together, as one balanced dynamical system. Robots first, then every learned system.</p></div>
 <div class="steps3">
-<article class="s3"><div class="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4 18h16M7 18V9M12 18V5M17 18v-6"/></svg></span><span>01</span></div><h3>A framework, not a data vendor</h3><p>Diagnose how data relates to capability, then prescribe the recipe and refine. The data comes second.</p></article>
+<article class="s3"><div class="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4 18h16M7 18V9M12 18V5M17 18v-6"/></svg></span><span>01</span></div><h3>Capability intelligence first</h3><p>Diagnose how data relates to capability, then prescribe the recipe and refine. This is our first product. The data comes second.</p></article>
 <article class="s3"><div class="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9l7.4-3.8M8.3 13.1l7.4 3.8"/></svg></span><span>02</span></div><h3>A new representation for physical AI</h3><p>State, events and memory in one form that perception, planning and action share, unlike today’s stacks of separate models.</p></article>
 <article class="s3"><div class="row"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3l-9 9"/><path d="M15 3h6v6"/></svg></span><span>03</span></div><h3>Every learned system, in balance</h3><p>The same loop for language models and agents. Agents, assistants and design tools become products of it, across everyday life.</p></article>
 </div>
@@ -185,11 +208,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .wires .base{fill:none;stroke:var(--line2);stroke-width:1.5}
 .wires .flow{fill:none;stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round;animation:flow 1.4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-24}}
-.ringbox{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;align-items:center}
+.ringbox{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;align-items:stretch;padding:26px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line2);align-self:center}
+.core h3{font-size:24px;line-height:1.25}
+.loop{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;counter-reset:lp}
+.loop li{counter-increment:lp;display:grid;grid-template-columns:34px minmax(0,1fr);row-gap:2px;padding:12px 0;border-top:1px solid var(--line)}
+.loop li::before{content:"0" counter(lp);grid-row:span 2;font-size:12px;color:var(--a2);padding-top:4px}
+.loop b{font-weight:500;font-size:17px}
+.loop span{font-size:var(--fs-small);color:var(--mute)}
 .ring{width:100%;max-width:340px;height:auto;overflow:visible}
 .ring .arcflow{fill:none;stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round;animation:flow 1.2s linear infinite}
 .ring text{font-family:'Google Sans',sans-serif;fill:var(--ink)}
-.ringcap{font-size:13px;color:var(--mute);text-align:center;max-width:280px}
+.ringcap{font-size:13px;color:var(--dim)}
 .routes{position:relative;z-index:1;display:grid;grid-template-columns:140px repeat(4,minmax(0,1fr));column-gap:12px;row-gap:16px;align-items:center}
 .routes>*:not(.nowband){position:relative;z-index:1}
 .routes .hd{font-size:13px;font-weight:500;color:var(--ink);display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
@@ -209,10 +238,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <section id="roadmap" class="band alt"><div class="wrap">
 <div class="sh"><div><span class="label">Roadmap</span><h2>Three steps, one core.</h2></div><p class="lead">We start where the problem is sharpest, robot learning, and grow outward. Every step feeds the same loop, so progress on one makes the others cheaper.</p></div>
 <div class="plan">
-<article class="st3" style="--c:var(--a2)"><div class="hdr"><span>Step 1</span><span class="stag">Now</span></div><h3>Diagnose and refine</h3>
+<article class="st3" style="--c:var(--a2)"><div class="hdr"><span>Step 1</span><span class="stag">Now</span></div><h3>Capability Intelligence for robotics</h3>
 <p class="goal">Know, before spending, which data and compute will move a target capability.</p>
 <h4>We build</h4><ul><li>A diagnosis of how data relates to capability, stage by stage</li><li>Recipes that prescribe the data to collect and how to train on it</li><li>Refinement loops that check each prescription on new tasks</li><li>An event runtime so frozen models think only when the world changes</li></ul>
-<h4>Products</h4><ul><li>Capability diagnosis for robot teams</li><li>Data and training recipes</li><li>Event runtime for planners and policies</li></ul>
+<h4>Products</h4><ul><li>Capability Intelligence Infrastructure, our first product</li><li>Capability diagnosis for robot teams</li><li>Data and training recipes</li><li>Event runtime for planners and policies</li></ul>
 <p class="sfoot"><b>First results</b> DEMAND and SEER, two papers, in simulation. <b>Next</b> real-robot validation with partners.</p></article>
 <article class="st3" style="--c:var(--g1)"><div class="hdr"><span>Step 2</span><span class="stag">Next</span></div><h3>A new representation for physical AI</h3>
 <p class="goal">One form of state, events and memory that perception, planning and action all share.</p>
@@ -227,7 +256,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 </div>
 <div class="rmap" id="rmap">
 <svg class="wires" id="wires" aria-hidden="true"></svg>
-<div class="ringbox"><svg class="ring" id="ring" viewBox="-56 -34 472 428" role="img" aria-label="The core loop: state, events, decisions, update, and back to state"></svg><p class="ringcap">State, events, decisions, update. Then back to state, a little better each turn.</p></div>
+<div class="ringbox core" id="ring"><span class="label">The core</span><h3>One dynamical system</h3><ol class="loop"><li><b>State</b><span>what the machine knows now</span></li><li><b>Events</b><span>what just changed</span></li><li><b>Decisions</b><span>which data and compute come next</span></li><li><b>Update</b><span>then back to state, a little better</span></li></ol><p class="ringcap">Every route on the right runs on this loop.</p></div>
 <div class="routes" id="routes"></div>
 </div>
 </div></section>
@@ -428,36 +457,22 @@ sel(0,false);
 /* roadmap: core loop and routes as moving arrows */
 {
 const ring=$("ring"),wires=$("wires"),rmap=$("rmap"),routes=$("routes");
-const cx=180,cy=180,R=128;
-const pt=a=>[cx+R*Math.cos(a*Math.PI/180),cy+R*Math.sin(a*Math.PI/180)];
-const NODE=[[-90,LOOP[0]],[0,LOOP[1]],[90,LOOP[2]],[180,LOOP[3]]];
-const LBL={"-90":[0,-36,"middle"],"0":[-34,5,"end"],"90":[0,46,"middle"],"180":[-32,5,"end"]};
-let g=`<defs>${LOOP.map((o,i)=>`<marker id="rh${i}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${o[2]}"/></marker>`).join("")}<radialGradient id="rglow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#D9798B" stop-opacity="0"/></radialGradient></defs>`;
-g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#2E2F35" stroke-width="14"/>`;
-NODE.forEach(([a,o],i)=>{const [x0,y0]=pt(a+15),[x1,y1]=pt(a+75);const d=`M${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 0,1 ${x1.toFixed(1)},${y1.toFixed(1)}`;
- g+=`<path d="${d}" fill="none" stroke="${o[2]}" stroke-opacity=".35" stroke-width="2.5" marker-end="url(#rh${i})"/><path class="arcflow" d="${d}" stroke="${o[2]}"/>`});
-g+=`<circle r="12" fill="url(#rglow)"><animateMotion dur="7s" repeatCount="indefinite" path="M${cx},${cy-R} A${R},${R} 0 1,1 ${cx-0.01},${cy-R}"/></circle>`;
-NODE.forEach(([a,o])=>{const [x,y]=pt(a),l=LBL[String(a)];
- g+=`<circle cx="${x}" cy="${y}" r="21" fill="#212226" stroke="${o[2]}" stroke-width="1.8"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="500" fill="${o[2]}">${o[0]}</text><text x="${x+l[0]}" y="${y+l[1]}" text-anchor="${l[2]}" font-size="16" font-weight="500">${o[1]}</text>`});
-g+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="14" fill="#9D988F">One dynamical</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="14" fill="#9D988F">system</text>`;
-ring.innerHTML=g;
-if(still)ring.querySelectorAll("animateMotion").forEach(e=>e.remove());
+
 routes.innerHTML=`<span class="hd"></span>`+COLS.map((c,i)=>`<span class="hd${i===1?" now":""}">${c[0]}<small>${c[1]}</small></span>`).join("")+
  LANES.map((l,r)=>`<div class="route" style="--c:${RC[r]}"><div class="rname"><b>${esc(l[0])}</b><small>${esc(l[1])}</small></div>${l[2].map((x,i)=>`<span class="ms${x?"":" gap"}" data-col="${COLS[i][2]}">${esc(x||"")}</span>`).join("")}</div>`).join("");
 const band=document.createElement("div");band.className="nowband";routes.prepend(band);
 const draw=()=>{
  if(matchMedia("(max-width:900px)").matches){wires.innerHTML="";return}
- const B=rmap.getBoundingClientRect(),rr=ring.getBoundingClientRect(),sc=rr.width/472;
- const ccx=rr.left-B.left+(cx+56)*sc,ccy=rr.top-B.top+(cy+34)*sc,RR=R*sc;
+ const B=rmap.getBoundingClientRect(),rr=ring.getBoundingClientRect();
+ const rx=rr.right-B.left,ry=rr.top-B.top+rr.height/2;
  const hd=routes.querySelectorAll(".hd")[2].getBoundingClientRect(),RB=routes.getBoundingClientRect();
  band.style.left=(hd.left-RB.left-8)+"px";band.style.width=(hd.width+16)+"px";
  let h=`<defs>${RC.map((c,i)=>`<marker id="wa${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}</defs>`;
  routes.querySelectorAll(".rname").forEach((el,i)=>{
   const e=el.getBoundingClientRect(),y=e.top-B.top+e.height/2,ex=e.left-B.left,end=RB.right-B.left+18;
-  const ang=(-56+28*i)*Math.PI/180,sx=ccx+RR+21*sc*Math.cos(ang)*1.15,sy=ccy+21*sc*Math.sin(ang)*1.15,mx=sx+(ex-sx)*.5;
+  const sx=rx+2,sy=ry+(i-2)*22,mx=sx+(ex-sx)*.5;
   const d=`M${sx.toFixed(1)},${sy.toFixed(1)} C${mx.toFixed(1)},${sy.toFixed(1)} ${(ex-30).toFixed(1)},${y.toFixed(1)} ${ex.toFixed(1)},${y.toFixed(1)} L${end.toFixed(1)},${y.toFixed(1)}`;
   h+=`<path class="base" d="${d}"/><path class="flow" d="${d}" stroke="${RC[i]}" marker-end="url(#wa${i})" style="animation-delay:${-i*.3}s"/>`;
-  if(!still)h+=`<circle r="4" fill="${RC[i]}"><animateMotion dur="${4+i*.4}s" begin="${-i*.8}s" repeatCount="indefinite" path="${d}"/></circle><circle r="10" fill="${RC[i]}" opacity=".18"><animateMotion dur="${4+i*.4}s" begin="${-i*.8}s" repeatCount="indefinite" path="${d}"/></circle>`;
  });
  wires.innerHTML=h;
 };
