@@ -2,7 +2,7 @@
 {
 const SNAP=window.REPERE_MARKET_SNAPSHOT||{cards:[]};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const COL={blue:"var(--blue)",teal:"var(--teal)",violet:"var(--violet)",amber:"var(--amber)"};
+const COL={blue:"var(--a1)",teal:"var(--g1)",violet:"var(--a3)",amber:"var(--a2)"};
 const col=c=>COL[c]||"var(--soft)";
 const ok=u=>/^https:\/\//.test(u||"");
 const src=(u,t)=>!t?"":ok(u)?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<span class="note">${esc(t)}</span>`;

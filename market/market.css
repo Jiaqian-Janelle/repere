@@ -15,7 +15,7 @@ a.src:hover{color:var(--ink);text-decoration:underline}
 .mc .ft .r{display:flex;justify-content:space-between;gap:12px}
 .mc .ft .r>:first-child{color:var(--mute)}
 .mc .ft .r>:last-child{text-align:right;white-space:nowrap}
-.mc .down{color:#FF8A8D}
+.mc .down{color:var(--a2)}
 .mc .est{display:block;font-size:12px;color:var(--amber);margin-top:2px}
 .mc svg{display:block;width:100%;height:50px}
 .rng{position:relative;height:10px;border-radius:999px;background:var(--card2)}

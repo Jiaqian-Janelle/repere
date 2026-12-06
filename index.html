@@ -17,9 +17,11 @@
    TYPE    Google Sans only, two weights, one scale: display 72, h2 44, h3 20, lead 19, body 16, small 14, label 12
    LAYOUT  every section opens the same way: label and heading left, lead right, content on a 12-column grid */
 :root{color-scheme:dark;
---bg:#000;--bg2:#08090B;--card:#0F1013;--card2:#15171B;--line:#1E2026;--line2:#2A2D34;
---ink:#F3F4F6;--soft:#B4B9C2;--mute:#8A909B;--dim:#5E6470;
---acc:#4C7DFF;--acc2:#7FA2FF;--amber:#F2A93B;--blue:#5B8CFF;--teal:#2CC6A9;--red:#FF5B5F;--violet:#9A86FF;
+--bg:#17181B;--bg2:#1C1D21;--card:#212226;--card2:#28292E;--line:#2E2F35;--line2:#3A3B42;
+--ink:#F1EEE8;--soft:#CBC6BC;--mute:#9D988F;--dim:#6F6B64;
+--acc:#8E2C3F;--acc-h:#A3364C;--acc2:#D9798B;
+--a1:#E7B0BA;--a2:#D9798B;--a3:#B4485D;--a4:#8E2C3F;--g1:#CBC6BC;--g2:#8C877F;
+--amber:var(--a2);--blue:var(--a1);--teal:var(--g1);--red:var(--a2);--violet:var(--g2);
 --r:14px;--rl:22px;
 --fs-display:clamp(42px,5.4vw,72px);--fs-h2:clamp(30px,3.3vw,44px);--fs-h3:20px;--fs-lead:19px;--fs-body:16px;--fs-small:14px;--fs-label:12px}
 *{box-sizing:border-box;min-width:0}
@@ -42,12 +44,12 @@ img,video{display:block;max-width:100%}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px/1 'Google Sans',sans-serif;text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:transparent;transition:background .2s,border-color .2s,color .2s}
 .btn:hover{border-color:var(--soft)}
 .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.p:hover{background:#3A6BF0}
+.btn.p:hover{background:var(--acc-h);border-color:var(--acc-h)}
 .btn svg{width:16px;height:16px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
 .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;backdrop-filter:blur(6px)}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(255,91,95,.18)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--a2);box-shadow:0 0 0 3px rgba(217,121,139,.2)}
 .media{position:relative;border-radius:var(--r);overflow:hidden;background:#050506;border:1px solid var(--line)}
 .media video,.media img{width:100%;height:100%;object-fit:cover}
 .media .badge{position:absolute;left:14px;top:14px}
@@ -59,7 +61,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(23,24,27,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:20px;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
 .brand svg{width:22px;height:22px}
@@ -70,7 +72,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 @media(max-width:980px){.links{display:none}}
 </style>
 <header class="nav"><div class="wrap">
-<a class="brand" href="#top" aria-label="Repère home"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 0v22M0 11h22" stroke="#F3F4F6" stroke-width="1.6"/><circle cx="11" cy="11" r="6" fill="none" stroke="#4C7DFF" stroke-width="1.8"/></svg>Repère</a>
+<a class="brand" href="#top" aria-label="Repère home"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 0v22M0 11h22" stroke="#F1EEE8" stroke-width="1.6"/><circle cx="11" cy="11" r="6" fill="none" stroke="#D9798B" stroke-width="1.8"/></svg>Repère</a>
 <nav class="links" aria-label="Sections"><a href="#mission">Mission</a><a href="#robots">Robots</a><a href="#roadmap">Roadmap</a><a href="#research">Research</a><a href="#market">Market</a><a href="#team">Team</a></nav>
 <a class="btn p" href="#contact">Work with us</a>
 </div></header>
@@ -187,8 +189,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .routes>*:not(.nowband){position:relative;z-index:1}
 .routes .hd{font-size:13px;font-weight:500;color:var(--ink);display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
 .routes .hd small{font-weight:400;color:var(--dim);font-size:12px}
-.routes .hd.now{color:var(--amber)}
-.nowband{position:absolute;z-index:0;top:-12px;bottom:-12px;border-radius:14px;background:rgba(242,169,59,.06);border:1px solid rgba(242,169,59,.22);pointer-events:none}
+.routes .hd.now{color:var(--a2)}
+.nowband{position:absolute;z-index:0;top:-12px;bottom:-12px;border-radius:14px;background:rgba(142,44,63,.12);border:1px solid rgba(217,121,139,.28);pointer-events:none}
 .route{display:contents}
 .rname{display:flex;flex-direction:column;gap:2px;background:var(--card2);padding:9px 12px;border-radius:10px;border:1px solid var(--line2)}
 .rname b{font-weight:500;font-size:14px;line-height:1.3}
@@ -202,17 +204,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <section id="roadmap" class="band alt"><div class="wrap">
 <div class="sh"><div><span class="label">Roadmap</span><h2>Three steps, one core.</h2></div><p class="lead">We start where the problem is sharpest, robot learning, and grow outward. Every step feeds the same loop, so progress on one makes the others cheaper.</p></div>
 <div class="plan">
-<article class="st3" style="--c:var(--amber)"><div class="hdr"><span>Step 1</span><span class="stag">Now</span></div><h3>Diagnose and refine</h3>
+<article class="st3" style="--c:var(--a2)"><div class="hdr"><span>Step 1</span><span class="stag">Now</span></div><h3>Diagnose and refine</h3>
 <p class="goal">Know, before spending, which data and compute will move a target capability.</p>
 <h4>We build</h4><ul><li>A diagnosis of how data relates to capability, stage by stage</li><li>Recipes that prescribe the data to collect and how to train on it</li><li>Refinement loops that check each prescription on new tasks</li><li>An event runtime so frozen models think only when the world changes</li></ul>
 <h4>Products</h4><ul><li>Capability diagnosis for robot teams</li><li>Data and training recipes</li><li>Event runtime for planners and policies</li></ul>
 <p class="sfoot"><b>First results</b> DEMAND and SEER, two papers, in simulation. <b>Next</b> real-robot validation with partners.</p></article>
-<article class="st3" style="--c:var(--blue)"><div class="hdr"><span>Step 2</span><span class="stag">Next</span></div><h3>A new representation for physical AI</h3>
+<article class="st3" style="--c:var(--g1)"><div class="hdr"><span>Step 2</span><span class="stag">Next</span></div><h3>A new representation for physical AI</h3>
 <p class="goal">One form of state, events and memory that perception, planning and action all share.</p>
 <h4>We build</h4><ul><li>A state written as events, not as raw frames on a clock</li><li>Memory that grows one confirmed event at a time</li><li>Interfaces that plug into the policies and foundation models teams already run</li></ul>
 <h4>Products</h4><ul><li>A representation layer and SDK for robot teams</li><li>Integration with existing robot stacks</li></ul>
 <p class="sfoot"><b>Why different</b> today’s stacks chain separate models that each see raw frames on a fixed clock.</p></article>
-<article class="st3" style="--c:var(--violet)"><div class="hdr"><span>Step 3</span><span class="stag">Later</span></div><h3>Every learned system, in balance</h3>
+<article class="st3" style="--c:var(--g2)"><div class="hdr"><span>Step 3</span><span class="stag">Later</span></div><h3>Every learned system, in balance</h3>
 <p class="goal">Carry the same loop to language models and agents, so data, compute and decisions grow as one dynamical system.</p>
 <h4>We build</h4><ul><li>Events for agents: tool calls, checks and user turns</li><li>A runtime that spends compute on events, for any model</li><li>Data diagnosis for any learned system</li></ul>
 <h4>Products</h4><ul><li>Agents and assistants built on the same core</li><li>Design systems and creative tools</li><li>Everyday use at home, at work, in learning and in health</li></ul>
@@ -232,8 +234,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .pub .t{display:flex;flex-direction:column;gap:12px;padding:8px 8px 8px 0}
 .pub .m{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
 .chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);font-size:12px;color:var(--soft)}
-.chip.am{border-color:rgba(242,169,59,.5);color:var(--amber)}
-.chip.bl{border-color:rgba(91,140,255,.5);color:var(--blue)}
+.chip.am{border-color:rgba(217,121,139,.55);color:var(--a2)}
+.chip.bl{border-color:rgba(231,176,186,.45);color:var(--a1)}
 .pub h3{font-size:24px;line-height:1.25}
 .pub p{color:var(--mute)}
 .pub .k{display:flex;gap:28px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
@@ -246,7 +248,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .howlist button:hover{background:var(--card)}
 .howlist button[aria-selected="true"]{background:var(--card);border-color:var(--line2)}
 .howlist .n{grid-row:span 3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:1px solid var(--line2);color:var(--mute)}
-.howlist button[aria-selected="true"] .n{background:var(--ink);color:#000;border-color:var(--ink)}
+.howlist button[aria-selected="true"] .n{background:var(--acc);color:#fff;border-color:var(--acc)}
 .howlist .k{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:10px}
 .howlist .k small{color:var(--dim);font-weight:400;letter-spacing:.02em;text-transform:none;font-size:12px}
 .howlist b{font-weight:500;font-size:17px;line-height:1.3}
@@ -254,7 +256,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .howlist button[aria-selected="true"] p{display:block}
 .howlist .bar{grid-column:2;height:2px;border-radius:2px;background:var(--line2);overflow:hidden;margin-top:8px;display:none}
 .howlist button[aria-selected="true"] .bar{display:block}
-.howlist .bar i{display:block;height:100%;width:0;background:var(--ink)}
+.howlist .bar i{display:block;height:100%;width:0;background:var(--a2)}
 .stage{aspect-ratio:16/10}
 .stage .play{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;font-size:14px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .gains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;margin-top:clamp(56px,7vw,88px)}
@@ -316,7 +318,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 </div></section>
 
 <style>
-.contact{padding-block:clamp(80px,10vw,140px);border-top:1px solid var(--line);background:radial-gradient(60% 80% at 80% 0%,rgba(76,125,255,.16),transparent 70%),var(--bg)}
+.contact{padding-block:clamp(80px,10vw,140px);border-top:1px solid var(--line);background:radial-gradient(60% 80% at 80% 0%,rgba(142,44,63,.28),transparent 70%),var(--bg)}
 .contact .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
 .contact .side{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 footer{border-top:1px solid var(--line);padding:48px 0 40px;font-size:var(--fs-small);color:var(--mute)}
@@ -329,13 +331,13 @@ footer .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;dis
 </style>
 <section id="contact" class="contact"><div class="wrap row">
 <div style="max-width:680px;display:flex;flex-direction:column;gap:16px"><span class="label">Contact</span><h2>Work on this with us.</h2><p class="lead">Robot learning labs, teams training foundation policies, simulation, data and compute partners.</p></div>
-<div class="side"><a class="btn p" href="#contact">Email the founder</a><span class="small">the founder</span></div>
+<div class="side"><a class="btn p js-mail" href="#contact">Email the founder</a><span class="small">We reply within a few working days</span></div>
 </div></section>
 <footer><div class="wrap">
 <div><b>Repère</b>Learning machines that know what they need.</div>
 <div><b>Company</b><a href="#mission">Mission</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a></div>
 <div><b>Research</b><a href="#research">Step 1 results</a><a href="#robots">Robots</a><a href="#market">Market</a></div>
-<div><b>Contact</b><a href="#contact">Email</a></div>
+<div><b>Contact</b><a class="js-mail" href="#contact">Email</a></div>
 <div class="c"><span>Repère · founded by Jiaqian Zhu</span><span>DEMAND (preprint) · SEER (under review) · Clips are simulated. Numbers come from the papers.</span></div>
 </div></footer>
 
@@ -344,6 +346,8 @@ footer .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;dis
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* the address is assembled only on click, so it never appears in the page */
+document.querySelectorAll(".js-mail").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const u=["jiaqianzhu","915"].join(""),d=["gmail","com"].join(".");location.href="mai"+"lto:"+u+"@"+d+"?subject="+encodeURIComponent("Repère")}));
 const ICON={
  arm:'<path d="M4 20h9"/><path d="M8.5 20v-2.5"/><circle cx="8.5" cy="15.5" r="2"/><path d="M10 14l4.2-4.6"/><circle cx="15.3" cy="8.2" r="1.7"/><path d="M16.8 8.9l2.7 1.6"/><path d="M19.5 10.5l1.5-1.4M19.5 10.5l.6 2"/>',
  bi:'<path d="M3 20h18"/><path d="M12 20v-3"/><path d="M12 17l-4.5-4.5L5 8"/><path d="M12 17l4.5-4.5L19 8"/><path d="M5 8l-1.4-1.2M5 8l1.6-.9M19 8l1.4-1.2M19 8l-1.6-.9"/><circle cx="12" cy="17" r="1.2"/>',
@@ -366,8 +370,8 @@ const CHAL=[
  ["03","Large models think on a clock.","Frozen foundation models are re-queried every second. Most calls repeat what they already know, and subgoals switch before the world has changed.","98.8%","of periodic planner calls repeat the subgoal","media/how/3_events.jpg","SEER, our paper"],
  ["04","Every new robot resets the bill.","Each embodiment, task and scene needs its own data. A plan is only worth having if it transfers, and ours ranks new task families far better than data size.","0.79 vs 0.28","forecast against data size, on new task families","media/gallery/4_rby1.jpg","DEMAND, our paper"]];
 const GAINS=[["53%","Fewer training rounds","Starting collection at the forecast reaches the same targets with a similar number of demonstrations."],["100","Demonstrations to plan","A pilot pool of 100 ranks datasets of up to 800 as well as the full data."],["+6.8","Points from the same data","At 200 demonstrations, weighting the frames before contacts: 41.1% against 34.3%."],["5–11×","Fewer planner calls","Frozen models think only on events, and success on LIBERO chains rises from 11.0% to 21.5%."]];
-const ROLES=[["Research layer","var(--soft)","Robot learning labs","Groups working on imitation and reinforcement learning and foundation policies, to test prescriptions on new tasks."],["Runtime layer","var(--blue)","Real-robot teams","Teams running arms and humanoids, to validate on real hardware and real data."],["Refinement layer","var(--amber)","Simulation and data partners","Simulator builders and data collection providers, so data is bought for the capability it delivers."],["Compute layer","var(--teal)","Compute partners","GPU clouds and data centers for large-scale training, evaluation and inference."],["Compute layer","var(--teal)","Hardware and chip designers","To bring down the cost of signal processing and inference, from the hardware up."],["Go to market","var(--violet)","Product and ecosystem partners","Platforms and communities that bring prescriptions to the teams who need them."]];
-const LOOP=[["1","State","#5B8CFF"],["2","Events","#2CC6A9"],["3","Decisions","#F2A93B"],["4","Update","#9A86FF"]];
+const ROLES=[["Research layer","var(--g1)","Robot learning labs","Groups working on imitation and reinforcement learning and foundation policies, to test prescriptions on new tasks."],["Runtime layer","var(--a1)","Real-robot teams","Teams running arms and humanoids, to validate on real hardware and real data."],["Refinement layer","var(--a2)","Simulation and data partners","Simulator builders and data collection providers, so data is bought for the capability it delivers."],["Compute layer","var(--g1)","Compute partners","GPU clouds and data centers for large-scale training, evaluation and inference."],["Compute layer","var(--g1)","Hardware and chip designers","To bring down the cost of signal processing and inference, from the hardware up."],["Go to market","var(--a1)","Product and ecosystem partners","Platforms and communities that bring prescriptions to the teams who need them."]];
+const LOOP=[["1","State","#E7B0BA"],["2","Events","#D9798B"],["3","Decisions","#B4485D"],["4","Update","#CBC6BC"]];
 const COLS=[["Done","Our papers","Done"],["Step 1 · now","Diagnose and refine","Step 1"],["Step 2","A new representation","Step 2"],["Step 3","Every learned system","Step 3"]];
 const LANES=[
  ["Robot learning","Research layer",["Most failures happen between contacts","How data maps to capability, across policy families","Robot state written as events, not frames","One recipe across embodiments"]],
@@ -375,7 +379,7 @@ const LANES=[
  ["Event runtime","Runtime layer",["Frozen models that think on events","Real-robot deployment with partners","One representation that links perception, memory and action","A runtime any learned system can adopt"]],
  ["Efficient compute","Compute layer",["","Co-design with compute partners","Inference that runs on events","Cheaper inference from the hardware up"]],
  ["LLM systems and agents","Same principle",["","","Tool calls and checks read as events","Agents, assistants and design tools as one balanced system"]]];
-const RC=["#5B8CFF","#F2A93B","#7FA2FF","#2CC6A9","#9A86FF"];
+const RC=["#E7B0BA","#D9798B","#B4485D","#CBC6BC","#8C877F"];
 
 $("items").innerHTML=CHAL.map(c=>`<article class="item"><img src="${c[5]}" alt="" loading="lazy"><div class="t"><span class="n">Challenge ${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><div class="fig"><b>${esc(c[3])}</b>${esc(c[4])}<span style="color:var(--dim);font-size:12px">Source: ${esc(c[6])}</span></div></div></article>`).join("");
 $("gains").innerHTML=GAINS.map(g=>`<div class="gain"><div class="n">${g[0]}</div><b>${esc(g[1])}</b><p>${esc(g[2])}</p></div>`).join("");
@@ -400,7 +404,7 @@ const HOW=[
  ["SEER","Remember as text","Each confirmed event becomes one line of memory the planner reads.","RB-Y1 wheeled dual-arm","4_memory"],
  ["SEER","Check every action","Constraints added at runtime filter each action chunk, with a calibrated margin.","TidyBot mobile arm","5_safety"]];
 const list=$("howlist"),v=$("howv"),tag=$("howtag"),pb=$("howplay");
-list.innerHTML=HOW.map((h,i)=>`<li><button type="button" role="tab" aria-selected="false" data-i="${i}"><span class="n">${i+1}</span><span class="k" style="color:${h[0]==="DEMAND"?"var(--amber)":"var(--blue)"}">${h[0]}<small>${esc(h[3])}</small></span><b>${esc(h[1])}</b><p>${esc(h[2])}</p><span class="bar"><i></i></span></button></li>`).join("");
+list.innerHTML=HOW.map((h,i)=>`<li><button type="button" role="tab" aria-selected="false" data-i="${i}"><span class="n">${i+1}</span><span class="k" style="color:${h[0]==="DEMAND"?"var(--a2)":"var(--a1)"}">${h[0]}<small>${esc(h[3])}</small></span><b>${esc(h[1])}</b><p>${esc(h[2])}</p><span class="bar"><i></i></span></button></li>`).join("");
 const btns=[...list.querySelectorAll("button")];
 let cur=-1,inView=false,userPaused=still;
 const sel=(i,play)=>{cur=i;btns.forEach((b,k)=>{b.setAttribute("aria-selected",k===i?"true":"false");b.querySelector(".bar i").style.width="0"});
@@ -423,14 +427,14 @@ const cx=180,cy=180,R=128;
 const pt=a=>[cx+R*Math.cos(a*Math.PI/180),cy+R*Math.sin(a*Math.PI/180)];
 const NODE=[[-90,LOOP[0]],[0,LOOP[1]],[90,LOOP[2]],[180,LOOP[3]]];
 const LBL={"-90":[0,-36,"middle"],"0":[-34,5,"end"],"90":[0,46,"middle"],"180":[-32,5,"end"]};
-let g=`<defs>${LOOP.map((o,i)=>`<marker id="rh${i}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${o[2]}"/></marker>`).join("")}<radialGradient id="rglow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#7FA2FF" stop-opacity="0"/></radialGradient></defs>`;
-g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#1E2026" stroke-width="14"/>`;
+let g=`<defs>${LOOP.map((o,i)=>`<marker id="rh${i}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${o[2]}"/></marker>`).join("")}<radialGradient id="rglow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#D9798B" stop-opacity="0"/></radialGradient></defs>`;
+g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#2E2F35" stroke-width="14"/>`;
 NODE.forEach(([a,o],i)=>{const [x0,y0]=pt(a+15),[x1,y1]=pt(a+75);const d=`M${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 0,1 ${x1.toFixed(1)},${y1.toFixed(1)}`;
  g+=`<path d="${d}" fill="none" stroke="${o[2]}" stroke-opacity=".35" stroke-width="2.5" marker-end="url(#rh${i})"/><path class="arcflow" d="${d}" stroke="${o[2]}"/>`});
 g+=`<circle r="12" fill="url(#rglow)"><animateMotion dur="7s" repeatCount="indefinite" path="M${cx},${cy-R} A${R},${R} 0 1,1 ${cx-0.01},${cy-R}"/></circle>`;
 NODE.forEach(([a,o])=>{const [x,y]=pt(a),l=LBL[String(a)];
- g+=`<circle cx="${x}" cy="${y}" r="21" fill="#0F1013" stroke="${o[2]}" stroke-width="1.8"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="500" fill="${o[2]}">${o[0]}</text><text x="${x+l[0]}" y="${y+l[1]}" text-anchor="${l[2]}" font-size="16" font-weight="500">${o[1]}</text>`});
-g+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="14" fill="#8A909B">One dynamical</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="14" fill="#8A909B">system</text>`;
+ g+=`<circle cx="${x}" cy="${y}" r="21" fill="#212226" stroke="${o[2]}" stroke-width="1.8"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="500" fill="${o[2]}">${o[0]}</text><text x="${x+l[0]}" y="${y+l[1]}" text-anchor="${l[2]}" font-size="16" font-weight="500">${o[1]}</text>`});
+g+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="14" fill="#9D988F">One dynamical</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="14" fill="#9D988F">system</text>`;
 ring.innerHTML=g;
 if(still)ring.querySelectorAll("animateMotion").forEach(e=>e.remove());
 routes.innerHTML=`<span class="hd"></span>`+COLS.map((c,i)=>`<span class="hd${i===1?" now":""}">${c[0]}<small>${c[1]}</small></span>`).join("")+
