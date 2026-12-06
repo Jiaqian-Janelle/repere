@@ -43,6 +43,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
 .links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
 .links a{color:var(--mute);text-decoration:none}.links a:hover{color:var(--ink)}
 .nav .btn{background:var(--ink);color:#fff;min-height:42px}
+@media(max-width:700px){.nav .wrap{flex-wrap:nowrap;min-height:58px;gap:12px}.nav .links{order:3;position:absolute;left:0;right:0;top:58px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 20px 10px;gap:18px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);white-space:nowrap;font-size:14px}.nav .links::-webkit-scrollbar{display:none}.nav .links a{flex:0 0 auto}.nav .btn{min-height:38px;padding-inline:16px}}
 </style>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 0v22M0 11h22" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="11" r="6" fill="none" stroke="hsl(205 92% 52%)" stroke-width="2"/></svg>Repère</a>
@@ -250,14 +251,34 @@ sup{color:var(--blue);font-size:11px;margin-left:2px}
 
 <style>
 .vision{background:linear-gradient(180deg,var(--bg),hsl(var(--h) 90% 94%) 40%,var(--bg))}
-.fleet{border-radius:30px;overflow:hidden;background:#F6FAFF;border:1px solid var(--line)}
-.fleet img{display:block;width:100%;height:auto}
-.fleet .cap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0 24px 22px;font-size:14px;color:var(--mute);text-align:center}
-@media(max-width:700px){.fleet .cap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.slider{position:relative}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0;scrollbar-width:none;min-width:0}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(880px,86%);scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:30px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.slide .pic{background:#F6FAFF;display:flex;align-items:center;justify-content:center;min-height:0}
+.slide .pic img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.slide .txt{padding:40px 38px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
+.slide .kind{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--h) 70% 42%)}
+.slide h3{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.15;font-weight:500}
+.slide .ev{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.slide .ev li{font-size:14px;padding:7px 13px;border-radius:999px;background:hsl(var(--h) 90% 96%);border:1px solid hsl(var(--h) 70% 88%);color:var(--ink)}
+.slide .model{font-size:13px;color:var(--mute)}
+.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dots button{width:9px;height:9px;padding:0;border-radius:999px;border:0;background:hsl(var(--h) 40% 80%);cursor:pointer;transition:width .3s,background .3s}
+.dots button[aria-current="true"]{width:28px;background:hsl(var(--h) 75% 45%)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.arrows button:hover{background:hsl(var(--h) 90% 96%);transform:translateY(-1px)}
+.arrows button:disabled{opacity:.35;cursor:default;transform:none}
+@media(max-width:700px){.slide{flex-basis:88%;grid-template-columns:minmax(0,1fr)}.slide .txt{padding:22px 22px 26px}.arrows button{width:42px;height:42px}}
 </style>
 <section id="vision" class="band vision"><div class="wrap">
 <div class="head2"><h2>Every robot, the same events.</h2><p>Humanoids, mobile manipulators, arms and legged robots touch, carry and move through the world in different bodies. The events that decide what they need to learn are the same.</p></div>
-<div class="fleet"><img src="media/visuals/fleet.jpg" alt="White robots in a row: two humanoids, a wheeled dual-arm robot, a mobile arm, a quadruped and an industrial arm"><div class="cap"><span>Humanoid</span><span>Wheeled dual-arm</span><span>Mobile arm</span><span>Humanoid</span><span>Quadruped</span><span>Arm</span></div></div>
+<div class="slider" aria-roledescription="carousel" aria-label="Robot bodies">
+<div class="track" id="track" tabindex="0"></div>
+<div class="sl-bar"><div class="dots" id="dots" role="tablist" aria-label="Choose a robot"></div><div class="arrows"><button type="button" id="prev" aria-label="Previous robot">&#8592;</button><button type="button" id="next" aria-label="Next robot">&#8594;</button></div></div>
+</div>
 </div></section>
 
 <style>
@@ -387,6 +408,34 @@ const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let ticking=false;
 const tint=()=>{ticking=false;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);const p=Math.min(1,Math.max(0,scrollY/max));root.style.setProperty("--h",(212-24*p).toFixed(1))};
 if(!still){addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(tint)}},{passive:true});tint()}
+/* vision slider */
+{
+const BOTS=[
+ ["apollo","Humanoid","Walks, reaches and hands things over.",["Hand contacts","Foot contacts","Handovers"],"Apptronik Apollo"],
+ ["rby1","Wheeled dual-arm","Two arms on a rolling base.",["Two-hand grasps","Base stops","Handovers"],"Rainbow Robotics RB-Y1"],
+ ["tidybot","Mobile arm","One arm that drives to the work.",["Grasps","Drawer and door contacts","Arrival at goal"],"Stanford TidyBot"],
+ ["g1","Compact humanoid","Light enough to fall and get up.",["Grasps","Steps","Balance recovery"],"Unitree G1"],
+ ["go2","Quadruped","Carries sensors over rough ground.",["Foot contacts","Terrain changes","Obstacles"],"Unitree Go2"],
+ ["ur5e","Industrial arm","Fixed in place, fast and precise.",["Grasps","Insertions","Part placements"],"Universal Robots UR5e"]];
+const track=$("track"),dots=$("dots");
+track.innerHTML=BOTS.map((b,i)=>`<article class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${BOTS.length}, ${esc(b[1])}"><div class="pic"><img src="media/visuals/robots/${b[0]}.jpg" alt="${esc(b[4])}, rendered white" loading="lazy"></div><div class="txt"><span class="kind">${esc(b[1])}</span><h3>${esc(b[2])}</h3><ul class="ev">${b[3].map(e=>`<li>${esc(e)}</li>`).join("")}</ul><span class="model">Simulated model · ${esc(b[4])}</span></div></article>`).join("");
+dots.innerHTML=BOTS.map((b,i)=>`<button type="button" role="tab" aria-label="${esc(b[1])}"></button>`).join("");
+const slides=[...track.children],dotB=[...dots.children];
+let cur=0;
+const go=i=>{i=(i+slides.length)%slides.length;const sl=slides[i];track.scrollTo({left:sl.offsetLeft-(track.clientWidth-sl.offsetWidth)/2,behavior:still?"auto":"smooth"})};
+const mark=()=>{const mid=track.scrollLeft+track.clientWidth/2;let best=0,d=1e9;slides.forEach((sl,i)=>{const c=Math.abs(sl.offsetLeft+sl.offsetWidth/2-mid);if(c<d){d=c;best=i}});cur=best;dotB.forEach((b,i)=>b.setAttribute("aria-current",i===cur?"true":"false"))};
+track.addEventListener("scroll",()=>requestAnimationFrame(mark),{passive:true});mark();
+dotB.forEach((b,i)=>b.onclick=()=>{go(i);hold()});
+$("prev").onclick=()=>{go(cur-1);hold()};$("next").onclick=()=>{go(cur+1);hold()};
+track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur+1);hold()}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1);hold()}});
+let timer=null,paused=false;
+const tick=()=>{if(!paused&&!document.hidden)go(cur+1)};
+const hold=()=>{clearInterval(timer);if(!still)timer=setInterval(tick,6000)};
+const sld=document.querySelector(".slider");
+["mouseenter","focusin","touchstart"].forEach(t=>sld.addEventListener(t,()=>paused=true,{passive:true}));
+["mouseleave","focusout"].forEach(t=>sld.addEventListener(t,()=>paused=false));
+hold();
+}
 }
 </script>
 </body>
