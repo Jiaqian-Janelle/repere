@@ -12,8 +12,8 @@
       "main": {
         "value": "$517.7B",
         "label": "Global chip sales, Q3 2026 · +24.1% QoQ",
-        "source": "SIA via EE Times · Nov 2026",
-        "url": "https://eetimes.itmedia.co.jp/ee/spv/2611/05/news043.html"
+        "source": "SIA release · 3 Nov 2026",
+        "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/"
       },
       "viz": {
         "type": "spark",
@@ -31,14 +31,14 @@
         ],
         "aria": "TSMC monthly revenue, January to October 2026, rising to a record in October",
         "label": "TSMC revenue, Oct 2026: NT$586.9B, a record, +59.7% YoY",
-        "source": "TSMC investor relations",
-        "url": "https://investor.tsmc.com/english/monthly-revenue/2026"
+        "source": "TSMC revenue report · 10 Nov 2026",
+        "url": "https://pr.tsmc.com/english/news/3349"
       },
       "foot": [
         {
-          "k": "SOX from June peak",
-          "v": "−35.5%",
-          "tone": "down"
+          "k": "TSMC revenue, Jan–Oct, YoY",
+          "v": "+43.3%",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000796/tsm-revenue20261110.htm"
         }
       ]
     },
@@ -50,7 +50,7 @@
       "main": {
         "value": "10,989",
         "label": "North American robot orders, Q3 2026 · +24.8% YoY",
-        "source": "A3 · Nov 2026",
+        "source": "A3 · Q3 2026 orders",
         "url": "https://www.automate.org/robotics/news/north-american-robot-orders-increase-24-8-in-third-quarter-of-2026"
       },
       "viz": {
@@ -60,7 +60,9 @@
         "hi": "25,000 (IDC)",
         "from": 38,
         "to": 50,
-        "note": "Sources disagree, so we show the range."
+        "note": "Counterpoint counts 22,000+. Trackers differ, so we show the range.",
+        "url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026",
+        "source": "Counterpoint · Aug 2026"
       },
       "foot": [
         {
@@ -77,17 +79,17 @@
       "color": "violet",
       "main": {
         "value": "RMB 850M+",
-        "label": "Kling AI revenue, Q2 2026 (about $120M)",
-        "source": "Kuaishou results, via NewMarketPitch",
-        "url": "https://newmarketpitch.com/blogs/news/ai-video-generation-market-size"
+        "label": "Kling AI revenue, Q2 2026, latest disclosed (about $120M)",
+        "source": "Kuaishou Q2 2026 results release",
+        "url": "https://www.utusan.com.my/?p=1413969"
       },
       "viz": {
         "type": "span",
-        "label": "API price per second of video",
-        "lo": "$0.03",
-        "hi": "$0.70",
-        "source": "Veo 3.1 Lite to Sora 2 Pro · CometAPI, Sep 2026",
-        "url": "https://www.cometapi.com/ai-video-api-pricing/"
+        "label": "Veo 3.1 API price per second, 720p with sound",
+        "lo": "$0.05",
+        "hi": "$0.40",
+        "source": "Lite to Standard tier · Google list prices, via DEV",
+        "url": "https://dev.to/mr_manushukla/sora-2-and-the-videos-api-shut-down-on-24-september-2026-the-migration-and-the-real-cost-per-second-bek"
       },
       "foot": [
         {
@@ -106,8 +108,8 @@
       "main": {
         "value": "$9.9B",
         "label": "Robotics startup funding, Q3 2026",
-        "source": "Crunchbase data · Q3 2026",
-        "url": "https://www.tryplox.com/news/q3-2026-robotics-startup-funding-physical-ai"
+        "source": "Crunchbase News · Oct 2026",
+        "url": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/"
       },
       "viz": {
         "type": "bars",
@@ -127,7 +129,7 @@
       },
       "list": {
         "title": "Largest recent rounds",
-        "url": "https://robotfrontline.com/data/funding/",
+        "url": "https://www.therobotreport.com/agile-robots-raises-500m-to-increase-production-capacity/",
         "rows": [
           {
             "k": "Zipline",
@@ -149,26 +151,26 @@
     {
       "sector": "Chips",
       "color": "blue",
-      "text": "Chip stocks fell more than 10% for a second straight month, a first since 2008, while TSMC set a revenue record.",
-      "source": "24/7 Wall St. · 1 Dec",
-      "url": "https://247wallst.com/investing/2026/12/01/chip-stocks-just-fell-more-than-10-for-a-second-straight-month-a-first-since-2008/"
+      "text": "TSMC's October revenue set a monthly record at NT$586.9B, 59.7% above a year earlier.",
+      "source": "TSMC · 10 Nov",
+      "url": "https://pr.tsmc.com/english/news/3349"
     },
     {
       "sector": "Capital",
       "color": "amber",
-      "text": "Robotics startups have raised about $28.7B in the first three quarters, nearly double all of 2025.",
-      "source": "Crunchbase H1 + Q3, summed",
-      "url": "https://www.vaneck.com/offshore/en/news-and-insights/blogs/thematic-investing/physical-ai-robotics-heading-into-2027/"
+      "text": "Robotics startups raised $9.9B in Q3, more than double a year earlier; China and the US lead the year with $13.2B and $12.1B.",
+      "source": "Crunchbase News",
+      "url": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/"
     },
     {
       "sector": "Video",
       "color": "violet",
-      "text": "With the Sora 2 API shut since 24 Sep, Veo, Kling and Runway now set the price of generated video.",
-      "source": "ModelsLab · Nov 2026",
-      "url": "https://modelslab.com/blog/veo-3-1-vs-kling-3-0-vs-sora-2-ai-video-api-pricing-2026/"
+      "text": "With the Sora 2 API shut since 24 Sep, Google's Veo 3.1 tiers now span the price range for API video.",
+      "source": "DEV Community",
+      "url": "https://dev.to/mr_manushukla/sora-2-and-the-videos-api-shut-down-on-24-september-2026-the-migration-and-the-real-cost-per-second-bek"
     }
   ],
-  "method": "Only figures checked against a primary filing or two agreeing sources are shown. Estimates are labelled, and ranges are shown where sources disagree. Prices and funding change daily, so each figure carries its own date. Not investment advice.",
+  "method": "Each figure was checked against the original release or filing, or against two independent reports; vendor benchmarks and estimates are labelled, and where trackers disagree we show a range. Every figure carries its own date. Last full check: 6 Dec 2026. Not investment advice.",
   "segment": {
     "label": "Our segment",
     "title": "What robot teams pay to learn",
@@ -181,7 +183,7 @@
         "color": "acc",
         "main": {
           "value": "$118",
-          "label": "Fully loaded cost of one hour of teleoperation data, Mar 2026",
+          "label": "Fully loaded cost of one hour of teleoperation data, Mar 2026 (SVRC benchmark)",
           "source": "SVRC State of Robotics 2026",
           "url": "https://sx.roboticscenter.ai/state-of-robotics-2026"
         },
@@ -206,6 +208,11 @@
             "k": "Change since early 2024",
             "v": "−65%",
             "tone": "down"
+          },
+          {
+            "k": "Independent range, US",
+            "v": "$90–150",
+            "url": "https://www.teahose.com/guides/robotics-training-data"
           }
         ]
       },
@@ -303,8 +310,8 @@
         "main": {
           "value": "$100M",
           "label": "Three robot-data rounds since 7 Oct, not a full count",
-          "source": "Mecka, Maxinsights, Physicl announcements",
-          "url": "https://www.unite.ai/mecka-raises-60m-series-b-to-scale-robot-data-and-deployment/"
+          "source": "Company announcements, via TechFundingNews",
+          "url": "https://techfundingnews.com/mecka-ai-raises-60m-from-sequoia-and-nvidia-to-pay-people-to-teach-robots-how-humans-move/"
         },
         "list": {
           "title": "Rounds",
