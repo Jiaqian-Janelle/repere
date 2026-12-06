@@ -47,7 +47,8 @@ def install(site: Path) -> None:
     (site / "market").mkdir(exist_ok=True)
     (site / "data").mkdir(exist_ok=True)
     for f in ("market.css", "market.js", "section.html"):
-        shutil.copy(HERE / "market" / f, site / "market" / f)
+        if (HERE / "market" / f).resolve() != (site / "market" / f).resolve():
+            shutil.copy(HERE / "market" / f, site / "market" / f)
     if not (site / "data" / "market.json").exists():
         shutil.copy(HERE / "data" / "market.json", site / "data" / "market.json")
 

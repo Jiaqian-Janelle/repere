@@ -2,7 +2,7 @@
 {
 const SNAP=window.REPERE_MARKET_SNAPSHOT||{cards:[]};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const COL={blue:"var(--a1)",teal:"var(--g1)",violet:"var(--a3)",amber:"var(--a2)"};
+const COL={blue:"var(--a1)",teal:"var(--g1)",violet:"var(--a3)",amber:"var(--a2)",acc:"var(--acc2)"};
 const col=c=>COL[c]||"var(--soft)";
 const ok=u=>/^https:\/\//.test(u||"");
 const src=(u,t)=>!t?"":ok(u)?`<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<span class="note">${esc(t)}</span>`;
@@ -38,6 +38,13 @@ function render(d){
   $("mcards").innerHTML=d.cards.slice(0,4).map(card).join("");
   $("msig").innerHTML=(d.signals||[]).slice(0,3).map(g=>`<div class="row"><span class="sec" style="color:${col(g.color)}">${esc(g.sector)}</span><span class="tx">${esc(g.text)}</span>${src(g.url,g.source)}</div>`).join("");
   $("mmethod").textContent=d.method||"";
+  const g=d.segment,box=$("mseg");
+  if(box){
+    if(g&&Array.isArray(g.cards)&&g.cards.length){
+      box.innerHTML=`<div class="h"><div><span class="k">${esc(g.label)}</span><h3>${esc(g.title)}</h3></div><p>${esc(g.lead)}</p></div><div class="mcards">${g.cards.slice(0,3).map(card).join("")}</div>`;
+      box.hidden=false;
+    }else{box.hidden=true;box.innerHTML="";}
+  }
   return true;
 }
 render(SNAP);
