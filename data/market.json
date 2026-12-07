@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "headline": "Capital is running ahead of robot revenue.",
   "lead": "Chip revenue is real and still rising. Robots are funded ahead of their sales. Video generation is becoming a business. Core numbers only, each with its source and date.",
   "cards": [
@@ -10,10 +10,10 @@
       "tag": "Real revenue",
       "color": "blue",
       "main": {
-        "value": "$517.7B",
-        "label": "Global chip sales, Q3 2026 · +24.1% QoQ",
-        "source": "SIA release · 3 Nov 2026",
-        "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-24-1-from-q2-2026-to-q3-2026/"
+        "value": "$182.7B",
+        "label": "Global chip sales, Oct 2026 (three-month average) · +149.9% YoY",
+        "source": "SIA release · 4 Dec 2026",
+        "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/"
       },
       "viz": {
         "type": "spark",
@@ -151,23 +151,23 @@
     {
       "sector": "Chips",
       "color": "blue",
-      "text": "TSMC's October revenue set a monthly record at NT$586.9B, 59.7% above a year earlier.",
-      "source": "TSMC · 10 Nov",
-      "url": "https://pr.tsmc.com/english/news/3349"
+      "text": "Worldwide chip sales reached $182.7B in October on a three-month average, up 5.9% on September and about two and a half times the level of a year earlier.",
+      "source": "SIA · 4 Dec",
+      "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/"
     },
     {
       "sector": "Capital",
       "color": "amber",
-      "text": "Robotics startups raised $9.9B in Q3, more than double a year earlier; China and the US lead the year with $13.2B and $12.1B.",
-      "source": "Crunchbase News",
-      "url": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/"
+      "text": "TerraFirma, which does earthmoving work with retrofitted machines supervised by remote pilots, raised a $290M Series B led by Felicis at a $2.9B valuation.",
+      "source": "Company release, via Let's Data Science · 1 Dec",
+      "url": "https://letsdatascience.com/news/terrafirma-raises-290m-series-b-at-29b-valuation-to-scale-ro-6870c426"
     },
     {
-      "sector": "Video",
-      "color": "violet",
-      "text": "With the Sora 2 API shut since 24 Sep, Google's Veo 3.1 tiers now span the price range for API video.",
-      "source": "DEV Community",
-      "url": "https://dev.to/mr_manushukla/sora-2-and-the-videos-api-shut-down-on-24-september-2026-the-migration-and-the-real-cost-per-second-bek"
+      "sector": "Our segment",
+      "color": "acc",
+      "text": "Training-data curation startup DatologyAI raised a $100M Series B at a $1B valuation; its CEO said the money will take its data selection tools into video, audio and robotics.",
+      "source": "Reuters · 7 Dec",
+      "url": "https://www.1049thewolf.com/2026/12/07/ai-data-startup-datology-raises-100-million-at-1-billion-valuation/"
     }
   ],
   "method": "Each figure was checked against the original release or filing, or against two independent reports; vendor benchmarks and estimates are labelled, and where trackers disagree we show a range. Every figure carries its own date. Last full check: 6 Dec 2026. Not investment advice.",
@@ -308,14 +308,14 @@
         "tag": "Last 90 days",
         "color": "acc",
         "main": {
-          "value": "$100M",
-          "label": "Three robot-data rounds since 7 Oct, not a full count",
-          "source": "Company announcements, via TechFundingNews",
-          "url": "https://techfundingnews.com/mecka-ai-raises-60m-from-sequoia-and-nvidia-to-pay-people-to-teach-robots-how-humans-move/"
+          "value": "$247M",
+          "label": "Five robot-data rounds since 7 Oct, including $21M of venture debt; not a full count",
+          "source": "Company announcements, via TechCrunch and others",
+          "url": "https://techcrunch.com/2026/11/18/accel-backs-indias-humyn-labs-to-supply-training-data-needed-by-u-s-robotics-ai-developers/"
         },
         "list": {
           "title": "Rounds",
-          "url": "https://www.hpcwire.com/bigdatawire/this-just-in/maxinsights-raises-30m-to-build-physical-ai-datasets-from-everyday-work/",
+          "url": "https://roboticsandautomationnews.com/2026/11/10/genrobot-ai-raises-100-million-to-expand-robot-training-data-infrastructure/106905/",
           "rows": [
             {
               "k": "Mecka · Series B",
@@ -326,8 +326,16 @@
               "v": "$30M · 23 Oct"
             },
             {
+              "k": "GenRobot · Series A+",
+              "v": "$100M · 2 Nov"
+            },
+            {
               "k": "Physicl · Seed",
               "v": "$10M · 6 Nov"
+            },
+            {
+              "k": "Humyn Labs · Series A",
+              "v": "$47M · 18 Nov"
             }
           ]
         }
