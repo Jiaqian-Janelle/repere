@@ -243,7 +243,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .st3::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c)}
 .st3 .hdr{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-small);color:var(--mute)}
 .st3 .stag{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c)}
-.st3 .goal{color:var(--soft)}
+.st3 h3{font-size:26px;line-height:1.2}
+.st3 .goal{color:var(--soft);font-size:18px;line-height:1.5}
+.st3 .pchip{margin-top:auto;align-self:flex-start;font-size:15px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--c);color:var(--ink)}
 .st3 h4{font-size:var(--fs-label);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:6px}
 .st3 ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
 .st3 li{position:relative;padding-left:16px;font-size:var(--fs-small);color:var(--mute);line-height:1.55}
@@ -261,23 +263,23 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .loop li{counter-increment:lp;display:grid;grid-template-columns:34px minmax(0,1fr);row-gap:2px;padding:12px 0;border-top:1px solid var(--line)}
 .loop li::before{content:"0" counter(lp);grid-row:span 2;font-size:12px;color:var(--a2);padding-top:4px}
 .loop b{font-weight:500;font-size:17px}
-.loop span{font-size:var(--fs-small);color:var(--mute)}
+.loop span{font-size:16px;color:var(--mute)}
 .ring{width:100%;max-width:340px;height:auto;overflow:visible}
 .ring .arcflow{fill:none;stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round;animation:flow 1.2s linear infinite}
 .ring text{font-family:'Google Sans',sans-serif;fill:var(--ink)}
 .ringcap{font-size:13px;color:var(--dim)}
-.routes{position:relative;z-index:1;display:grid;grid-template-columns:140px repeat(4,minmax(0,1fr));column-gap:12px;row-gap:16px;align-items:center}
+.routes{position:relative;z-index:1;display:grid;grid-template-columns:160px repeat(3,minmax(0,1fr));column-gap:14px;row-gap:16px;align-items:center}
 .routes>*:not(.nowband){position:relative;z-index:1}
-.routes .hd{font-size:13px;font-weight:500;color:var(--ink);display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
-.routes .hd small{font-weight:400;color:var(--dim);font-size:12px}
+.routes .hd{font-size:16px;font-weight:500;color:var(--ink);display:flex;flex-direction:column;gap:2px;padding-bottom:4px}
+.routes .hd small{font-weight:400;color:var(--mute);font-size:14px}
 .routes .hd.now{color:var(--a2)}
 .nowband{position:absolute;z-index:0;top:-12px;bottom:-12px;border-radius:14px;background:rgba(142,44,63,.12);border:1px solid rgba(217,121,139,.28);pointer-events:none}
 .route{display:contents}
 .rname{display:flex;flex-direction:column;gap:2px;background:var(--card2);padding:9px 12px;border-radius:10px;border:1px solid var(--line2)}
-.rname b{font-weight:500;font-size:14px;line-height:1.3}
-.rname small{font-size:12px;color:var(--dim)}
-.ms{position:relative;font-size:12.5px;line-height:1.45;padding:9px 10px 9px 22px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);color:var(--soft)}
-.ms::before{content:"";position:absolute;left:9px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.rname b{font-weight:500;font-size:17px;line-height:1.3}
+.rname small{font-size:14px;color:var(--mute)}
+.ms{position:relative;font-size:16px;line-height:1.4;padding:12px 12px 12px 26px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);color:var(--soft)}
+.ms::before{content:"";position:absolute;left:11px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--c)}
 .ms.gap{visibility:hidden}
 .rail{display:none}
 @keyframes vflow{to{transform:translate3d(0,28px,0)}}
@@ -286,27 +288,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 @media(max-width:900px){.rmap{grid-template-columns:minmax(0,1fr)}.wires,.nowband,.routes .hd{display:none}.routes{grid-template-columns:minmax(0,1fr)}.route{display:flex;flex-direction:column;gap:8px;position:relative;padding-left:18px}.route .rail{display:block;position:absolute;left:4px;top:8px;bottom:8px;width:2px;overflow:hidden;opacity:.8}.route .rail::before{content:"";position:absolute;left:0;right:0;top:-28px;bottom:0;background:repeating-linear-gradient(180deg,var(--c) 0 4px,transparent 4px 14px);animation:vflow 1.2s linear infinite}.ms.gap{display:none}.ms{padding-right:56px}.ms::after{content:attr(data-col);position:absolute;right:10px;top:9px;font-size:11px;color:var(--dim)}}
 </style>
 <section id="roadmap" class="band alt"><div class="wrap">
-<div class="sh"><div><span class="label">Roadmap</span><h2>Three steps, one core.</h2></div><p class="lead">We start where the problem is sharpest, robot learning, and grow outward. Every step feeds the same loop, so progress on one makes the others cheaper.</p></div>
+<div class="sh"><div><span class="label">Roadmap</span><h2>Our full roadmap.</h2></div><p class="lead">Three steps, from robot learning to every learned system, all running on one loop.</p></div>
 <div class="plan">
 <article class="st3" style="--c:var(--a2)"><div class="hdr"><span>Step 1</span><span class="stag">Now</span></div><h3>Capability Intelligence for robotics</h3>
-<p class="goal">Know, before spending, which data and compute will move a target capability.</p>
-<h4>We build</h4><ul><li>A diagnosis of how data relates to capability, stage by stage</li><li>Recipes that prescribe the data to collect and how to train on it</li><li>Refinement loops that check each prescription on new tasks</li><li>An event runtime so frozen models think only when the world changes</li></ul>
-<h4>Products</h4><ul><li>Capability Intelligence Infrastructure, our first product</li><li>Capability diagnosis for robot teams</li><li>Data and training recipes</li><li>Event runtime for planners and policies</li></ul>
-<p class="sfoot"><b>First results</b> DEMAND and SEER, two papers, in simulation. <b>Next</b> real-robot validation with partners.</p></article>
+<p class="goal">Tell a robot team what is missing, which data to collect next, and where to spend compute.</p>
+<p class="pchip">Capability Intelligence Infrastructure</p></article>
 <article class="st3" style="--c:var(--g1)"><div class="hdr"><span>Step 2</span><span class="stag">Next</span></div><h3>A new representation for physical AI</h3>
-<p class="goal">One form of state, events and memory that perception, planning and action all share.</p>
-<h4>We build</h4><ul><li>A state written as events, not as raw frames on a clock</li><li>Memory that grows one confirmed event at a time</li><li>Interfaces that plug into the policies and foundation models teams already run</li></ul>
-<h4>Products</h4><ul><li>A representation layer and SDK for robot teams</li><li>Integration with existing robot stacks</li></ul>
-<p class="sfoot"><b>Why different</b> today’s stacks chain separate models that each see raw frames on a fixed clock.</p></article>
+<p class="goal">One shared form of state, events and memory for perception, planning and action.</p>
+<p class="pchip">Representation layer and SDK</p></article>
 <article class="st3" style="--c:var(--g2)"><div class="hdr"><span>Step 3</span><span class="stag">Later</span></div><h3>Every learned system, in balance</h3>
-<p class="goal">Carry the same loop to language models and agents, so data, compute and decisions grow as one dynamical system.</p>
-<h4>We build</h4><ul><li>Events for agents: tool calls, checks and user turns</li><li>A runtime that spends compute on events, for any model</li><li>Data diagnosis for any learned system</li></ul>
-<h4>Products</h4><ul><li>Agents and assistants built on the same core</li><li>Design systems and creative tools</li><li>Everyday use at home, at work, in learning and in health</li></ul>
-<p class="sfoot"><b>Principle</b> spend data and compute where the state changes, in every system.</p></article>
+<p class="goal">The same loop for language models and agents, so data, compute and decisions grow together.</p>
+<p class="pchip">Runtime for agents and assistants</p></article>
 </div>
 <div class="rmap" id="rmap">
 <svg class="wires" id="wires" aria-hidden="true"></svg>
-<div class="ringbox core" id="ring"><span class="label">The core</span><h3>One dynamical system</h3><ol class="loop"><li><b>State</b><span>what the machine knows now</span></li><li><b>Events</b><span>what just changed</span></li><li><b>Decisions</b><span>which data and compute come next</span></li><li><b>Update</b><span>then back to state, a little better</span></li></ol><p class="ringcap">Every route on the right runs on this loop.</p></div>
+<div class="ringbox core" id="ring"><span class="label">The core</span><h3>One dynamical system</h3><ol class="loop"><li><b>State</b><span>what the machine knows now</span></li><li><b>Events</b><span>what just changed</span></li><li><b>Decisions</b><span>which data and compute come next</span></li><li><b>Update</b><span>then back to state, a little better</span></li></ol></div>
 <div class="routes" id="routes"></div>
 </div>
 </div></section>
@@ -490,13 +486,13 @@ const CHAL=[
 const GAINS=[["53%","Fewer training rounds","Starting collection at the forecast reaches the same targets with a similar number of demonstrations."],["100","Demonstrations to plan","A pilot pool of 100 ranks datasets of up to 800 as well as the full data."],["+6.8","Points from the same data","At 200 demonstrations, weighting the frames before contacts: 41.1% against 34.3%."],["5–11×","Fewer planner calls","Frozen models think only on events, and success on LIBERO chains rises from 11.0% to 21.5%."]];
 const ROLES=[["Research layer","var(--g1)","Robot learning labs","Groups working on imitation and reinforcement learning and foundation policies, to test prescriptions on new tasks."],["Runtime layer","var(--a1)","Real-robot teams","Teams running arms and humanoids, to validate on real hardware and real data."],["Refinement layer","var(--a2)","Simulation and data partners","Simulator builders and data collection providers, so data is bought for the capability it delivers."],["Compute layer","var(--g1)","Hardware and chip designers","To bring down the cost of signal processing and inference, from the hardware up."],["Go to market","var(--a1)","Product and ecosystem partners","Platforms and communities that bring prescriptions to the teams who need them."]];
 const LOOP=[["1","State","#E7B0BA"],["2","Events","#D9798B"],["3","Decisions","#B4485D"],["4","Update","#CBC6BC"]];
-const COLS=[["Done","Our papers","Done"],["Step 1 · now","Diagnose and refine","Step 1"],["Step 2","A new representation","Step 2"],["Step 3","Every learned system","Step 3"]];
+const COLS=[["Step 1 · now","Capability intelligence","Step 1"],["Step 2 · next","A new representation","Step 2"],["Step 3 · later","Every learned system","Step 3"]];
 const LANES=[
- ["Robot learning","Research layer",["Most failures happen between contacts","How data maps to capability, across policy families","Robot state written as events, not frames","One recipe across embodiments"]],
- ["Data refinement","Refinement layer",["A success forecast before training","Recipes that prescribe the data and training to collect","Data valued by the capability it delivers","Data and compute balanced for any model"]],
- ["Event runtime","Runtime layer",["Frozen models that think on events","Real-robot deployment with partners","One representation that links perception, memory and action","A runtime any learned system can adopt"]],
- ["Efficient compute","Compute layer",["","Co-design with compute partners","Inference that runs on events","Cheaper inference from the hardware up"]],
- ["LLM systems and agents","Same principle",["","","Tool calls and checks read as events","Agents, assistants and design tools as one balanced system"]]];
+ ["Diagnosis","What is missing",["Find what a robot is missing","Diagnosis across embodiments","Diagnosis for any learned system"]],
+ ["Data","What to collect next",["Prescribe the next data","Data valued by what it unlocks","Data balanced for any model"]],
+ ["Compute","Where to spend it",["Plan the compute budget","Inference that runs on events","Cheaper inference from the hardware up"]],
+ ["Runtime","How it runs",["Validate on real robots with partners","One layer for perception, memory and action","A runtime any system can adopt"]],
+ ["Agents","Same principle",["","Tool calls read as events","Agents and assistants on one core"]]];
 const RC=["#E7B0BA","#D9798B","#B4485D","#CBC6BC","#8C877F"];
 
 $("items").innerHTML=CHAL.map(c=>`<article class="item"><div class="im"><img src="${c[5]}" alt="" loading="lazy" width="1280" height="800"></div><div class="t"><span class="n">Challenge ${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><div class="fig"><b>${esc(c[3])}</b><span>${esc(c[4])}</span><small>Source: ${esc(c[6])}</small></div></div></article>`).join("");
@@ -652,14 +648,14 @@ fetch("media/slots.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=
 {
 const ring=$("ring"),wires=$("wires"),rmap=$("rmap"),routes=$("routes");
 
-routes.innerHTML=`<span class="hd"></span>`+COLS.map((c,i)=>`<span class="hd${i===1?" now":""}">${c[0]}<small>${c[1]}</small></span>`).join("")+
+routes.innerHTML=`<span class="hd"></span>`+COLS.map((c,i)=>`<span class="hd${i===0?" now":""}">${c[0]}<small>${c[1]}</small></span>`).join("")+
  LANES.map((l,r)=>`<div class="route" style="--c:${RC[r]}"><i class="rail" aria-hidden="true"></i><div class="rname"><b>${esc(l[0])}</b><small>${esc(l[1])}</small></div>${l[2].map((x,i)=>`<span class="ms${x?"":" gap"}" data-col="${COLS[i][2]}">${esc(x||"")}</span>`).join("")}</div>`).join("");
 const band=document.createElement("div");band.className="nowband";routes.prepend(band);
 const draw=()=>{
  if(matchMedia("(max-width:900px)").matches){wires.innerHTML="";return}
  const B=rmap.getBoundingClientRect(),rr=ring.getBoundingClientRect();
  const rx=rr.right-B.left,ry=rr.top-B.top+rr.height/2;
- const hd=routes.querySelectorAll(".hd")[2].getBoundingClientRect(),RB=routes.getBoundingClientRect();
+ const hd=routes.querySelectorAll(".hd")[1].getBoundingClientRect(),RB=routes.getBoundingClientRect();
  band.style.left=(hd.left-RB.left-8)+"px";band.style.width=(hd.width+16)+"px";
  let h=`<defs>${RC.map((c,i)=>`<marker id="wa${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}</defs>`;
  routes.querySelectorAll(".rname").forEach((el,i)=>{
