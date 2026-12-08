@@ -477,11 +477,13 @@ const CATS=[["arm","Arms"],["bi","Bimanual"],["hum","Humanoids"],["mob","Mobile"
    bodies: arm bi hum mob quad drone. settings: home factory logistics retail hospital agri construction aerial */
 const GAL=[
  {slot:"G1",c:"arm",s:"",f:"1_ur5e",q:"Move the part from the cell to the tray.",r:"UR5e arm"},
- {slot:"G2",c:"bi",s:"",f:"2_aloha",q:"Put the block in the bowl.",r:"ALOHA, two arms"},
+ {slot:"G2",c:"bi",s:"",f:"2_aloha",q:"Pick up the cube and hand it to the other arm.",r:"ALOHA, two arms"},
  {slot:"G3",c:"hum",s:"",f:"3_g1",q:"Push the box onto the mark.",r:"Unitree G1 humanoid"},
  {slot:"G4",c:"mob",s:"",f:"4_rby1",q:"Set the cup down on the tray.",r:"RB-Y1 wheeled dual-arm"},
  {slot:"G5",c:"mob",s:"",f:"5_tidybot",q:"Move the block and keep clear of the vase.",r:"TidyBot mobile arm"},
- {slot:"G6",c:"drone",s:"",f:"6_drone",q:"Fly through both gates, then land.",r:"Skydio X2 drone"}];
+ {slot:"G6",c:"drone",s:"",f:"6_drone",q:"Fly through both gates, then land.",r:"Skydio X2 drone"},
+ {slot:"G7",c:"arm",s:"home",f:"",q:"Place the pot on the far left front edge of the table.",r:"WidowX 250 arm, toy kitchen"},
+ {slot:"G8",c:"arm",s:"home",f:"",q:"Place the banana inside the drawer.",r:"WidowX 250 arm, tabletop with a drawer"}];
 const CHAL=[
  ["01","Data is bought blind.","Collection is priced by the hour and by the episode. Nobody can say in advance which data will move a target capability, so teams collect, train, test and repeat.","$118","per hour of collected data, priced by input","media/how/2_familiarity.jpg","Silicon Valley Robotics Center, State of Robotics 2026"],
  ["02","Failures hide between contacts.","Policies fail in the free-space stretches between contacts, where demonstrations are thin. More data spread evenly barely reaches them.","74–95%","of failed rollouts fail between contacts","media/how/1_segments.jpg","DEMAND, our paper"],

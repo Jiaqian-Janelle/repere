@@ -1,0 +1,13 @@
+{
+ "slot": "G2",
+ "kind": "blueprint",
+ "real": false,
+ "task": "transfer_cube",
+ "fps": 50,
+ "duration": 8.0,
+ "events": [],
+ "qc": {
+  "passed": true
+ },
+ "hd": false
+}

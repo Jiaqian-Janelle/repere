@@ -1,3 +1,53 @@
 {
-  "slots": {}
+  "slots": {
+    "G2": {
+      "slot": "G2",
+      "kind": "blueprint",
+      "real": false,
+      "task": "transfer_cube",
+      "fps": 50,
+      "duration": 8.0,
+      "events": [],
+      "qc": {
+        "passed": true
+      },
+      "hd": false
+    },
+    "G7": {
+      "slot": "G7",
+      "kind": "blueprint",
+      "real": true,
+      "license": "CC BY 4.0",
+      "attribution": "BridgeData V2 (Walke et al., CoRL 2023)",
+      "dataset_url": "https://rail-berkeley.github.io/bridgedata/",
+      "task_text": "Place the pot on the far left front edge of the table",
+      "robot": "WidowX 250 6-DoF (single arm)",
+      "scene": "toy kitchen 2 (counter with pot, towel, bottle)",
+      "fps": 5,
+      "duration": 9.2,
+      "events": [],
+      "qc": {
+        "passed": true
+      },
+      "hd": false
+    },
+    "G8": {
+      "slot": "G8",
+      "kind": "blueprint",
+      "real": true,
+      "license": "CC BY 4.0",
+      "attribution": "BridgeData V2 (Walke et al., CoRL 2023)",
+      "dataset_url": "https://rail-berkeley.github.io/bridgedata/",
+      "task_text": "place the banana inside the drawer",
+      "robot": "WidowX 250 6-DoF (single arm)",
+      "scene": "dark-wood tabletop with a drawer box",
+      "fps": 5,
+      "duration": 9.4,
+      "events": [],
+      "qc": {
+        "passed": true
+      },
+      "hd": false
+    }
+  }
 }

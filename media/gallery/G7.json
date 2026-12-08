@@ -1,0 +1,18 @@
+{
+ "slot": "G7",
+ "kind": "blueprint",
+ "real": true,
+ "license": "CC BY 4.0",
+ "attribution": "BridgeData V2 (Walke et al., CoRL 2023)",
+ "dataset_url": "https://rail-berkeley.github.io/bridgedata/",
+ "task_text": "Place the pot on the far left front edge of the table",
+ "robot": "WidowX 250 6-DoF (single arm)",
+ "scene": "toy kitchen 2 (counter with pot, towel, bottle)",
+ "fps": 5,
+ "duration": 9.2,
+ "events": [],
+ "qc": {
+  "passed": true
+ },
+ "hd": false
+}
