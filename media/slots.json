@@ -1,5 +1,57 @@
 {
   "slots": {
+    "G10": {
+      "slot": "G10",
+      "kind": "blueprint",
+      "real": false,
+      "motion": "scripted",
+      "fps": 30,
+      "duration": 10.0,
+      "events": [],
+      "qc": {
+        "passed": true
+      },
+      "hd": false
+    },
+    "G11": {
+      "slot": "G11",
+      "kind": "blueprint",
+      "real": false,
+      "motion": "scripted",
+      "fps": 30,
+      "duration": 10.0,
+      "events": [],
+      "qc": {
+        "passed": true
+      },
+      "hd": false
+    },
+    "G12": {
+      "slot": "G12",
+      "kind": "blueprint",
+      "real": false,
+      "motion": "scripted",
+      "fps": 30,
+      "duration": 10.0,
+      "events": [],
+      "qc": {
+        "passed": true
+      },
+      "hd": false
+    },
+    "G13": {
+      "slot": "G13",
+      "kind": "blueprint",
+      "real": false,
+      "motion": "scripted",
+      "fps": 30,
+      "duration": 10.0,
+      "events": [],
+      "qc": {
+        "passed": true
+      },
+      "hd": false
+    },
     "G2": {
       "slot": "G2",
       "kind": "blueprint",
@@ -43,6 +95,19 @@
       "scene": "dark-wood tabletop with a drawer box",
       "fps": 5,
       "duration": 9.4,
+      "events": [],
+      "qc": {
+        "passed": true
+      },
+      "hd": false
+    },
+    "G9": {
+      "slot": "G9",
+      "kind": "blueprint",
+      "real": false,
+      "motion": "scripted",
+      "fps": 30,
+      "duration": 10.0,
       "events": [],
       "qc": {
         "passed": true

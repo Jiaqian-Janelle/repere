@@ -1,0 +1,13 @@
+{
+ "slot": "G10",
+ "kind": "blueprint",
+ "real": false,
+ "motion": "scripted",
+ "fps": 30,
+ "duration": 10.0,
+ "events": [],
+ "qc": {
+  "passed": true
+ },
+ "hd": false
+}
