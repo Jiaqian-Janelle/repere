@@ -104,7 +104,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 </style>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#top" aria-label="Repère Robotics home"><img src="brand/RepereRobotics_B_Frame_dark.svg" alt="Repère Robotics" width="122" height="48"></a>
-<nav class="links" aria-label="Sections"><a href="#product">Product</a><a href="#mission">Mission</a><a href="#robots">Robots</a><a href="#roadmap">Roadmap</a><a href="#research">Research</a><a href="#market">Market</a><a href="#team">Team</a><a href="#needs">We need</a></nav>
+<nav class="links" aria-label="Sections"><a href="#product">Product</a><a href="#mission">Mission</a><a href="#robots">Robots</a><a href="#roadmap">Roadmap</a><a href="#research">Research</a><a href="#market">Market</a><a href="#team">Team</a></nav>
 <a class="btn p" href="#contact">Work with us</a>
 </div></header>
 
@@ -394,21 +394,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:24px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line);margin-bottom:16px}
 .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line2);font-size:20px;font-weight:500}
 .founder p{color:var(--mute)}
-.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.roles .role{padding:20px}.roles .role h3{font-size:17px}.roles .role p{font-size:14px}
 .role{padding:24px;display:flex;flex-direction:column;gap:10px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line)}
 .role .k{font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 .role p{color:var(--mute);font-size:15px}
-@media(max-width:980px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.roles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.roles{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="team" class="band"><div class="wrap">
-<div class="sh"><div><span class="label">Team and partners</span><h2>Built with the people who already do each part best.</h2></div><p class="lead">Each layer of the system is built with partners. We are looking for collaborators in every layer.</p></div>
+<section id="team" class="band"><div class="wrap"><span id="needs"></span>
+<div class="sh"><div><span class="label">Team and partners</span><h2>Who we build with, and what we need next.</h2></div><p class="lead">Repère is founder-led. Each layer of the system is built with partners. Three needs come first: a full-stack hardware engineer, compute, and robots to test on.</p></div>
 <div class="founder"><span class="av">JZ</span><div><h3>Jiaqian Zhu</h3><p>Founder. Lead author of DEMAND and SEER.</p></div></div>
+<div class="needs">
+<article class="need" style="--c:#c9a46a"><div class="k"><span>01 · Hiring</span></div><h3>Full-stack hardware engineer</h3><p>Owns a robot cell end to end, from mechanics and electronics to control and on-robot software.</p><ul><li>Mechanical and electrical design</li><li>Embedded systems and real-time control</li><li>Robot software: drivers, calibration, ROS&nbsp;2</li><li>Sensor integration and testing on real hardware</li></ul><a class="go js-mail" href="#contact">Apply or refer someone</a></article>
+<article class="need" style="--c:#7f9cc9"><div class="k"><span>02 · Compute</span></div><h3>GPU capacity for models and simulation</h3><p>Credits, reserved capacity or a joint program.</p><ul><li>Generative and world models</li><li>Vision-language-action (VLA) training and evaluation</li><li>Data simulation and synthetic data generation</li><li>Physics simulation</li></ul><a class="go js-mail" href="#contact">Offer compute</a></article>
+<article class="need" style="--c:#b0566a"><div class="k"><span>03 · Devices</span></div><h3>Robots and hardware for testing</h3><p>Loans, discounted units or joint projects.</p><ul><li>Arms and two-arm stations</li><li>Humanoids and mobile manipulators</li><li>Grippers and dexterous hands</li><li>Cameras, force-torque and tactile sensors</li></ul><a class="go js-mail" href="#contact">Partner on hardware</a></article>
+</div>
+<div class="sub" style="margin:36px 0 16px"><h3>Partners by layer</h3></div>
 <div class="roles" id="roles"></div>
 </div></section>
 
 <style>
-.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .need{position:relative;padding:28px;display:flex;flex-direction:column;gap:14px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line);overflow:hidden}
 .need::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c,var(--line2))}
 .need .k{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--mute)}
@@ -421,14 +428,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .need .go:hover{border-color:var(--ink)}
 @media(max-width:980px){.needs{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="needs" class="band alt"><div class="wrap">
-<div class="sh"><div><span class="label">What we need</span><h2>Three things turn the blueprint into robots that work.</h2></div><p class="lead">Our first results are measured in simulation. The next stage runs on real robots, at a larger scale. That takes people who build hardware, compute to train and simulate, and devices to test on.</p></div>
-<div class="needs">
-<article class="need" style="--c:#c9a46a"><div class="k"><span>01 · People</span></div><h3>Hardware engineers, ideally full stack.</h3><p>Someone who can take a robot from a bench to a working cell, across every layer of the machine.</p><ul><li>Mechanical and electrical design</li><li>Embedded systems and real-time control</li><li>Robot software: drivers, calibration, ROS&nbsp;2</li><li>Sensors, integration and field testing</li></ul><a class="go js-mail" href="#contact">Talk to us about joining</a></article>
-<article class="need" style="--c:#7f9cc9"><div class="k"><span>02 · Compute</span></div><h3>GPU time for models and simulation.</h3><p>Training and evaluating policies, and generating and checking the data they learn from.</p><ul><li>Generative and world models</li><li>Vision-language-action (VLA) training and evaluation</li><li>Data generation and simulation</li><li>Physics simulation at scale</li></ul><a class="go js-mail" href="#contact">Offer credits or a partnership</a></article>
-<article class="need" style="--c:#b0566a"><div class="k"><span>03 · Devices</span></div><h3>Robots and hardware to test on.</h3><p>Every new body tests whether the method transfers. Loans, discounts and joint projects all help.</p><ul><li>Arms and two-arm stations</li><li>Humanoids and mobile manipulators</li><li>Grippers and dexterous hands</li><li>Cameras, force-torque and tactile sensors</li></ul><a class="go js-mail" href="#contact">Lend or partner on hardware</a></article>
-</div>
-</div></section>
+
 
 <style>
 .contact{padding-block:clamp(80px,10vw,140px);border-top:1px solid var(--line);background:radial-gradient(60% 80% at 80% 0%,rgba(142,44,63,.28),transparent 70%),var(--bg)}
@@ -448,7 +448,7 @@ footer .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;dis
 </div></section>
 <footer><div class="wrap">
 <div><img src="brand/RepereRobotics_A_Mark_dark.svg" alt="Repère Robotics" style="height:72px;width:auto;margin-bottom:14px"><p>Learning machines that know what they need.</p></div>
-<div><b>Company</b><a href="#mission">Mission</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#needs">What we need</a></div>
+<div><b>Company</b><a href="#mission">Mission</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a></div>
 <div><b>Research</b><a href="#research">Step 1 results</a><a href="#robots">Robots</a><a href="#market">Market</a></div>
 <div><b>Contact</b><a class="js-mail" href="#contact">Email</a></div>
 <div class="c"><span>Repère Robotics · founded by Jiaqian Zhu</span><span>DEMAND (preprint) · SEER (under review) · <span data-simnote="Clips are simulated.">Clips are simulated.</span> Numbers come from the papers.</span></div>
@@ -488,7 +488,7 @@ const CHAL=[
  ["03","Large models think on a clock.","Frozen foundation models are re-queried every second. Most calls repeat what they already know, and subgoals switch before the world has changed.","98.8%","of periodic planner calls repeat the subgoal","media/how/3_events.jpg","SEER, our paper"],
  ["04","Every new robot resets the bill.","Each embodiment, task and scene needs its own data. A plan is only worth having if it transfers, and ours ranks new task families far better than data size.","0.79 vs 0.28","forecast against data size, on new task families","media/gallery/4_rby1.jpg","DEMAND, our paper"]];
 const GAINS=[["53%","Fewer training rounds","Starting collection at the forecast reaches the same targets with a similar number of demonstrations."],["100","Demonstrations to plan","A pilot pool of 100 ranks datasets of up to 800 as well as the full data."],["+6.8","Points from the same data","At 200 demonstrations, weighting the frames before contacts: 41.1% against 34.3%."],["5–11×","Fewer planner calls","Frozen models think only on events, and success on LIBERO chains rises from 11.0% to 21.5%."]];
-const ROLES=[["Research layer","var(--g1)","Robot learning labs","Groups working on imitation and reinforcement learning and foundation policies, to test prescriptions on new tasks."],["Runtime layer","var(--a1)","Real-robot teams","Teams running arms and humanoids, to validate on real hardware and real data."],["Refinement layer","var(--a2)","Simulation and data partners","Simulator builders and data collection providers, so data is bought for the capability it delivers."],["Compute layer","var(--g1)","Compute partners","GPU clouds and data centers for large-scale training, evaluation and inference."],["Compute layer","var(--g1)","Hardware and chip designers","To bring down the cost of signal processing and inference, from the hardware up."],["Go to market","var(--a1)","Product and ecosystem partners","Platforms and communities that bring prescriptions to the teams who need them."]];
+const ROLES=[["Research layer","var(--g1)","Robot learning labs","Groups working on imitation and reinforcement learning and foundation policies, to test prescriptions on new tasks."],["Runtime layer","var(--a1)","Real-robot teams","Teams running arms and humanoids, to validate on real hardware and real data."],["Refinement layer","var(--a2)","Simulation and data partners","Simulator builders and data collection providers, so data is bought for the capability it delivers."],["Compute layer","var(--g1)","Hardware and chip designers","To bring down the cost of signal processing and inference, from the hardware up."],["Go to market","var(--a1)","Product and ecosystem partners","Platforms and communities that bring prescriptions to the teams who need them."]];
 const LOOP=[["1","State","#E7B0BA"],["2","Events","#D9798B"],["3","Decisions","#B4485D"],["4","Update","#CBC6BC"]];
 const COLS=[["Done","Our papers","Done"],["Step 1 · now","Diagnose and refine","Step 1"],["Step 2","A new representation","Step 2"],["Step 3","Every learned system","Step 3"]];
 const LANES=[
