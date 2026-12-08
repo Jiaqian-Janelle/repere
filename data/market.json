@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "headline": "Capital is running ahead of robot revenue.",
   "lead": "Chip revenue is real and still rising. Robots are funded ahead of their sales. Video generation is becoming a business. Core numbers only, each with its source and date.",
   "cards": [
@@ -151,23 +151,23 @@
     {
       "sector": "Chips",
       "color": "blue",
-      "text": "Worldwide chip sales reached $182.7B in October on a three-month average, up 5.9% on September and about two and a half times the level of a year earlier.",
-      "source": "SIA · 4 Dec",
-      "url": "https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/"
+      "text": "Taiwan's economy ministry says it is weighing wider export controls on advanced chips, after US licensing changes extended scrutiny to chips designed in five more countries, including Singapore, Malaysia and Brazil.",
+      "source": "Taipei Times · 7 Dec",
+      "url": "https://www.taipeitimes.com/News/front/archives/2026/12/07/2003869007"
     },
     {
       "sector": "Capital",
       "color": "amber",
-      "text": "TerraFirma, which does earthmoving work with retrofitted machines supervised by remote pilots, raised a $290M Series B led by Felicis at a $2.9B valuation.",
-      "source": "Company release, via Let's Data Science · 1 Dec",
-      "url": "https://letsdatascience.com/news/terrafirma-raises-290m-series-b-at-29b-valuation-to-scale-ro-6870c426"
+      "text": "Ljubljana-based Sunrise Robotics raised a €34.5M (about $40M) Series A led by Atomico for standard dual-arm factory cells that are trained in simulation on a copy of each customer's workstation.",
+      "source": "The Recursive · 1 Dec",
+      "url": "https://www.therecursive.com/slovenian-sunrise-robotics-raises-eur34-5m-series-a-led-by-atomico/"
     },
     {
       "sector": "Our segment",
       "color": "acc",
-      "text": "Training-data curation startup DatologyAI raised a $100M Series B at a $1B valuation; its CEO said the money will take its data selection tools into video, audio and robotics.",
-      "source": "Reuters · 7 Dec",
-      "url": "https://www.1049thewolf.com/2026/12/07/ai-data-startup-datology-raises-100-million-at-1-billion-valuation/"
+      "text": "Chinese robot maker Lumos Robotics closed a Series A+ of several hundred million yuan; part of it funds an in-house platform that links data collection, model training, skill evaluation and deployment.",
+      "source": "Gasgoo · 8 Dec",
+      "url": "https://autonews.gasgoo.com/articles/news/seeds-former-dreame-embodied-ai-head-launches-startup-raises-hundreds-of-millions-in-a-round-2130150233195339777"
     }
   ],
   "method": "Each figure was checked against the original release or filing, or against two independent reports; vendor benchmarks and estimates are labelled, and where trackers disagree we show a range. Every figure carries its own date. Last full check: 6 Dec 2026. Not investment advice.",
@@ -222,15 +222,14 @@
         "tag": "Per GPU-hour",
         "color": "acc",
         "main": {
-          "value": "$2.84",
-          "label": "H100 SXM rental index, 5 Dec 2026",
+          "value": "$2.85",
+          "label": "H100 SXM rental index, 6 Dec 2026",
           "source": "Ornn Compute Price Index",
           "url": "https://dashboard.ornnai.com"
         },
         "viz": {
           "type": "spark",
           "points": [
-            2.85,
             2.78,
             2.85,
             2.65,
@@ -289,7 +288,8 @@
             2.98,
             2.92,
             3.03,
-            2.84
+            2.84,
+            2.85
           ],
           "aria": "H100 rental price, last 60 days, between $2.65 and $3.53 an hour",
           "label": "Last 60 days: $2.65 to $3.53 an hour"
@@ -297,7 +297,7 @@
         "foot": [
           {
             "k": "Versus 30 days ago",
-            "v": "−9.3%",
+            "v": "−13.1%",
             "tone": "down"
           }
         ]
