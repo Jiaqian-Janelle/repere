@@ -56,6 +56,8 @@ function renderAtlas(d){
 }
 render(SNAP);
 const ASNAP=window.REPERE_ATLAS_SNAPSHOT||null;renderAtlas(ASNAP);
-fetch("data/atlas_market.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.schema===1&&(!ASNAP||d.updated>=ASNAP.updated))renderAtlas(d)}).catch(()=>{});
+const aget=u=>fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
+const aok=d=>d&&d.schema===1&&Array.isArray(d.cards)&&d.cards.length&&(!ASNAP||d.updated>=ASNAP.updated);
+aget("https://jiaqian-janelle.github.io/MARKET/data/atlas_summary.json").then(d=>aok(d)?d:aget("data/atlas_market.json")).then(d=>{if(aok(d))renderAtlas(d)});
 fetch("data/market.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.schema===1&&(!SNAP.updated||d.updated>=SNAP.updated))render(d)}).catch(()=>{});
 }

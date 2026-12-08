@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build data/atlas_market.json, the Atlas block of the Market section, from the Physical AI Atlas.
+"""Build data/atlas_market.json and the embedded snapshot, the offline fallback for the Atlas block of the Market section.
+
+The page reads the live copy, data/atlas_summary.json on the Atlas site, which the Atlas rebuilds with its own data.
+This script refreshes the fallback only.
 
     python3 tools/atlas_market.py                       # fetch the live Atlas data
     python3 tools/atlas_market.py path/to/atlas.json    # or read a local copy
