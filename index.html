@@ -29,6 +29,7 @@
 --a1:#E7B0BA;--a2:#D9798B;--a3:#B4485D;--a4:#8E2C3F;--g1:#CBC6BC;--g2:#8C877F;
 --amber:var(--a2);--blue:var(--a1);--teal:var(--g1);--red:var(--a2);--violet:var(--g2);
 --r:14px;--rl:22px;
+--ease:cubic-bezier(.2,.7,.2,1);--t-in:.65s;--t-ui:.4s;
 --fs-display:clamp(42px,5.4vw,72px);--fs-h2:clamp(30px,3.3vw,44px);--fs-h3:20px;--fs-lead:19px;--fs-body:16px;--fs-small:14px;--fs-label:12px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -47,7 +48,7 @@ img,video{display:block;max-width:100%}
 .small{font-size:var(--fs-small);color:var(--mute)}
 .sh{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
 .sh .lead{max-width:52ch}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px/1 'Google Sans',sans-serif;text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:transparent;transition:background .2s,border-color .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px/1 'Google Sans',sans-serif;text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:transparent;transition:background-color var(--t-ui) var(--ease),border-color var(--t-ui) var(--ease),color var(--t-ui) var(--ease)}
 .btn:hover{border-color:var(--soft)}
 .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.p:hover{background:var(--acc-h);border-color:var(--acc-h)}
@@ -58,9 +59,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--a2);box-shadow:0 0 0 3px rgba(217,121,139,.2)}
 .media{position:relative;border-radius:var(--r);overflow:hidden;background:#050506;border:1px solid var(--line)}
 .media video,.media img{width:100%;height:100%;object-fit:cover}
-.media .badge{position:absolute;left:14px;top:14px}
+.media .badge{position:absolute;left:14px;top:14px;z-index:2}
+.badge.bp i{background:var(--g1);box-shadow:0 0 0 3px rgba(203,198,188,.18)}
+/* motion: the poster sits under the video; the video fades in once it can play */
+.js .media{background:#050506 var(--pst,none) center/cover no-repeat}
+.js .media video{opacity:0;transition:opacity var(--t-in) var(--ease)}
+.js .media video.ready{opacity:1}
+.js .media video.out{opacity:0;transition-duration:.3s}
+/* scroll reveal, staggered with --d; only hidden when JS can reveal it */
+.js .rv{opacity:0;transform:translate3d(0,18px,0)}
+.js .rv.in{opacity:1;transform:none;transition:opacity var(--t-in) var(--ease) var(--d,0s),transform var(--t-in) var(--ease) var(--d,0s)}
+/* clip labels drawn from SLOT.json, synced to the video clock */
+.ov{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
+.ov .pills{position:relative;flex:1;min-height:30px}
+.ov .pill{position:absolute;left:0;bottom:0;display:inline-flex;align-items:center;gap:8px;max-width:100%;font-size:13px;line-height:1.2;font-weight:500;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(0,0,0,.66);color:#fff;backdrop-filter:blur(6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translate3d(0,6px,0);transition:opacity var(--t-ui) var(--ease),transform var(--t-ui) var(--ease)}
+.ov .pill.on{opacity:1;transform:none}
+.ov .pill i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--kc,var(--a2))}
+.ov .spark{flex:none;width:132px;height:38px;padding:5px 8px;border-radius:10px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.ov .spark svg{display:block;width:100%;height:100%;overflow:visible}
+.ov .spark polyline{fill:none;stroke:var(--a1);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ov .spark circle{fill:#fff}
+.clipcap{font-size:12.5px;line-height:1.45;color:var(--dim)}
+.clipcap a{color:var(--mute);text-decoration:underline;text-underline-offset:2px}
+.clipcap b{font-weight:500;color:var(--mute)}
 @media(max-width:860px){.sh{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:520px){.ov .spark{width:96px;height:32px}.ov .pill{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="market/market.css">
 </head>
@@ -73,7 +97,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .brand img{display:block;height:44px;width:auto}
 @media(max-width:600px){.brand img{height:36px}}
 .links{display:flex;gap:4px}
-.links a{font-size:15px;color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px}
+.links a{font-size:15px;color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;transition:color var(--t-ui) var(--ease)}
 .links a:hover{color:var(--ink)}
 .nav .btn{min-height:40px;padding:0 18px}
 @media(max-width:980px){.links{display:none}}
@@ -99,8 +123,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <div class="side"><p class="lead">Our first product is Capability Intelligence Infrastructure for Robotics. It tells a robot team what the robot is missing, which data to collect next and where to spend compute. The longer goal is one balanced dynamical system for every learned machine.</p>
 <div class="cta"><a class="btn p" href="#product">See the product</a><a class="btn" href="#robots">Watch the robots</a></div></div>
 </div>
-<div class="media film"><video id="herov" muted loop playsinline autoplay preload="metadata" poster="media/gallery/2_aloha.jpg" src="media/gallery/2_aloha.mp4" aria-label="ALOHA, two arms, putting a block in a bowl, in simulation"></video><span class="badge"><i></i>Simulation</span></div>
-<div class="cap"><span>“Put the block in the bowl.” ALOHA, two arms</span><span>All clips on this page are simulated</span></div>
+<div class="media film"><video id="herov" muted loop playsinline preload="metadata" poster="media/gallery/2_aloha.jpg" src="media/gallery/2_aloha.mp4" aria-label="ALOHA, two arms, putting a block in a bowl, in simulation"></video><span class="badge"><i></i>Simulation</span></div>
+<div class="cap"><span>“Put the block in the bowl.” ALOHA, two arms</span><span data-simnote="All clips on this page are simulated">All clips on this page are simulated</span></div>
 </div></section>
 
 <style>
@@ -144,22 +168,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 </div></section>
 
 <style>
-.chal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
-.chal .lead-col{position:sticky;top:104px;display:flex;flex-direction:column;gap:28px}
+.chal{display:grid;grid-template-columns:minmax(0,clamp(300px,27vw,380px)) minmax(0,1fr);gap:clamp(40px,4.5vw,64px);align-items:start}
+.chal .lead-col{position:sticky;top:104px;display:flex;flex-direction:column;gap:28px;container-type:inline-size}
 .ncp{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.ncp div{background:var(--card);padding:18px 20px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}
+.ncp div{background:var(--card);padding:16px 20px;display:flex;flex-direction:column;gap:4px}
 .ncp b{font-weight:500}
 .ncp span{color:var(--mute);font-size:var(--fs-small)}
-.items{display:flex;flex-direction:column;gap:16px}
-.item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-radius:var(--rl);overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.item img{width:100%;height:100%;object-fit:cover;min-height:220px}
-.item .t{padding:26px;display:flex;flex-direction:column;gap:12px}
+@container (min-width:420px){.ncp div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}}
+.items{display:flex;flex-direction:column;gap:20px;container-type:inline-size}
+.item{display:flex;flex-direction:column;border-radius:var(--rl);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:border-color var(--t-ui) var(--ease)}
+.item:hover{border-color:var(--line2)}
+.item .im{aspect-ratio:16/10;overflow:hidden;background:#050506;border-bottom:1px solid var(--line)}
+.item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.item:hover img{transform:scale(1.025)}
+.item .t{padding:clamp(22px,2.6vw,32px);display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .item .n{font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
-.item p{color:var(--mute);font-size:15px}
-.item .fig{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;color:var(--mute);font-size:var(--fs-small)}
-.item .fig b{font-size:30px;font-weight:500;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.item h3{font-size:22px}
+.item p{color:var(--mute);font-size:15px;max-width:58ch}
+.item .fig{padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;color:var(--mute);font-size:var(--fs-small)}
+.item .fig b{font-size:30px;font-weight:500;color:var(--ink);letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.item .fig small{color:var(--dim);font-size:12px;margin-top:4px}
+@container (min-width:600px){
+ .item .t{grid-template-columns:minmax(0,1fr) minmax(0,13.5rem);grid-template-rows:auto auto 1fr;column-gap:36px}
+ .item .t>:not(.fig){grid-column:1}
+ .item .fig{grid-column:2;grid-row:1/-1;align-self:start;padding:2px 0 0 24px;border-top:0;border-left:1px solid var(--line)}
+}
 @media(max-width:980px){.chal{grid-template-columns:minmax(0,1fr)}.chal .lead-col{position:static}}
-@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr)}.item img{aspect-ratio:16/10;min-height:0}}
 </style>
 <section id="challenge" class="band alt"><div class="wrap chal">
 <div class="lead-col"><div><span class="label">The challenge</span><h2>Robots are not limited by data volume. They are limited by not knowing what to learn.</h2></div>
@@ -170,26 +204,37 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 </div></section>
 
 <style>
-.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:24px}
-.cats button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 16px;color:var(--mute);border-right:1px solid var(--line);font-size:var(--fs-small);transition:color .2s,background .2s}
-.cats button:last-child{border-right:0}
+.cats{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.cats button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 108px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 16px;color:var(--mute);background:var(--bg);font-size:var(--fs-small);text-align:center;transition:color var(--t-ui) var(--ease),background-color var(--t-ui) var(--ease)}
 .cats button .ic{width:30px;height:30px;stroke-width:1.3}
 .cats button:hover{color:var(--ink)}
 .cats button[aria-pressed="true"]{color:var(--ink);background:var(--card2)}
-.cats button[disabled]{cursor:default;opacity:.45}
+.cats button[disabled]{cursor:default;color:var(--dim)}
+.cats button[disabled] .ic,.cats button[disabled] span{opacity:.6}
 .cats small{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
-.clip{display:flex;flex-direction:column;gap:14px}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.sets[hidden]{display:none}
+.sets button{all:unset;box-sizing:border-box;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line2);font-size:13px;color:var(--mute);transition:color var(--t-ui) var(--ease),border-color var(--t-ui) var(--ease),background-color var(--t-ui) var(--ease)}
+.sets button:hover{color:var(--ink)}
+.sets button[aria-pressed="true"]{color:var(--ink);border-color:var(--soft);background:var(--card2)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;transition:opacity .25s var(--ease)}
+.gal.dim{opacity:0}
+@media(min-width:1100px){.gal.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}.gal.many .clip blockquote{font-size:17px}}
+.clip{display:flex;flex-direction:column;gap:14px;margin:0}
 .clip .media{aspect-ratio:16/10}
 .clip blockquote{margin:0;text-align:center;font-size:var(--fs-lead);line-height:1.4;color:var(--soft)}
-.clip .meta{text-align:center;font-size:13px;color:var(--dim);margin-top:-6px}
+.clip .meta{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13px;color:var(--dim);margin-top:-6px}
 .clip[hidden]{display:none}
-@media(max-width:860px){.gal{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cats button:nth-child(3){border-right:0}.cats button:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+.galmore{display:flex;justify-content:center;margin-top:32px}
+.galmore[hidden]{display:none}
+@media(max-width:860px){.gal{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="robots" class="band"><div class="wrap">
 <div class="sh"><div><span class="label">Every robot, the same events</span><h2>One system across bodies.</h2></div><p class="lead">Arms, two-armed stations, humanoids, mobile manipulators and drones touch, carry and move through the world in different ways. The events that decide what they need to learn are the same.</p></div>
 <div class="cats" id="cats" role="group" aria-label="Filter by robot type"></div>
+<div class="sets" id="sets" role="group" aria-label="Filter by setting" hidden></div>
 <div class="gal" id="gal"></div>
+<div class="galmore" id="galmore" hidden><button class="btn" type="button" id="galbtn"></button></div>
 </div></section>
 
 <style>
@@ -234,8 +279,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .ms{position:relative;font-size:12.5px;line-height:1.45;padding:9px 10px 9px 22px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);color:var(--soft)}
 .ms::before{content:"";position:absolute;left:9px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--c)}
 .ms.gap{visibility:hidden}
+.rail{display:none}
+@keyframes vflow{to{transform:translate3d(0,28px,0)}}
+.rmap:not(.on) .flow,.rmap:not(.on) .rail::before{animation-play-state:paused}
 @media(max-width:980px){.plan{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.rmap{grid-template-columns:minmax(0,1fr)}.wires,.nowband,.routes .hd{display:none}.routes{grid-template-columns:minmax(0,1fr)}.route{display:flex;flex-direction:column;gap:8px;position:relative;padding-left:18px}.route::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(180deg,var(--c) 0 4px,transparent 4px 14px);background-size:2px 28px;animation:vflow 1.2s linear infinite;opacity:.8}@keyframes vflow{to{background-position:0 28px}}.ms.gap{display:none}.ms{padding-right:56px}.ms::after{content:attr(data-col);position:absolute;right:10px;top:9px;font-size:11px;color:var(--dim)}}
+@media(max-width:900px){.rmap{grid-template-columns:minmax(0,1fr)}.wires,.nowband,.routes .hd{display:none}.routes{grid-template-columns:minmax(0,1fr)}.route{display:flex;flex-direction:column;gap:8px;position:relative;padding-left:18px}.route .rail{display:block;position:absolute;left:4px;top:8px;bottom:8px;width:2px;overflow:hidden;opacity:.8}.route .rail::before{content:"";position:absolute;left:0;right:0;top:-28px;bottom:0;background:repeating-linear-gradient(180deg,var(--c) 0 4px,transparent 4px 14px);animation:vflow 1.2s linear infinite}.ms.gap{display:none}.ms{padding-right:56px}.ms::after{content:attr(data-col);position:absolute;right:10px;top:9px;font-size:11px;color:var(--dim)}}
 </style>
 <section id="roadmap" class="band alt"><div class="wrap">
 <div class="sh"><div><span class="label">Roadmap</span><h2>Three steps, one core.</h2></div><p class="lead">We start where the problem is sharpest, robot learning, and grow outward. Every step feeds the same loop, so progress on one makes the others cheaper.</p></div>
@@ -280,7 +328,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .pub .k span{font-size:13px;color:var(--mute)}
 .howp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:start}
 .howlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.howlist button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 14px;width:100%;padding:16px 18px;border-radius:var(--r);cursor:pointer;border:1px solid transparent;transition:background .25s,border-color .25s}
+.howlist button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 14px;width:100%;padding:16px 18px;border-radius:var(--r);cursor:pointer;border:1px solid transparent;transition:background-color var(--t-ui) var(--ease),border-color var(--t-ui) var(--ease)}
 .howlist button:hover{background:var(--card)}
 .howlist button[aria-selected="true"]{background:var(--card);border-color:var(--line2)}
 .howlist .n{grid-row:span 3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:1px solid var(--line2);color:var(--mute)}
@@ -289,12 +337,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .howlist .k small{color:var(--dim);font-weight:400;letter-spacing:.02em;text-transform:none;font-size:12px}
 .howlist b{font-weight:500;font-size:17px;line-height:1.3}
 .howlist p{display:none;color:var(--mute);font-size:var(--fs-small)}
-.howlist button[aria-selected="true"] p{display:block}
+.howlist button[aria-selected="true"] p{display:block;animation:fadeup var(--t-in) var(--ease) both}
+@keyframes fadeup{from{opacity:0;transform:translate3d(0,4px,0)}}
 .howlist .bar{grid-column:2;height:2px;border-radius:2px;background:var(--line2);overflow:hidden;margin-top:8px;display:none}
 .howlist button[aria-selected="true"] .bar{display:block}
-.howlist .bar i{display:block;height:100%;width:0;background:var(--a2)}
+.howlist .bar i{display:block;height:100%;width:100%;background:var(--a2);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 .stage{aspect-ratio:16/10}
-.stage .play{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;font-size:14px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+#stage .ov{right:68px}
+.howcap{grid-column:2;margin-top:-12px}
+@media(max-width:900px){.howcap{grid-column:1;order:-1;margin:-12px 0 8px}}
+.stage .play{z-index:3;position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;font-size:14px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .gains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;margin-top:clamp(56px,7vw,88px)}
 .gain{background:var(--card);padding:26px;display:flex;flex-direction:column;gap:10px}
 .gain .n{font-size:clamp(34px,3.4vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.03em;white-space:nowrap}
@@ -320,10 +372,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <p>A state estimate calls a frozen planner only when a goal predicate changes, writes each confirmed event to text memory and filters every action chunk against constraints added at runtime.</p>
 <div class="k"><div><b>98.8%</b><span>of periodic calls repeat the subgoal</span></div><div><b>5–11×</b><span>fewer planner calls</span></div></div></div></article>
 </div>
-<div class="sub"><div><span class="label">How it works</span><h3>Five components, five robots.</h3></div><p class="small">Each clip is simulated. Overlays show what the component reads.</p></div>
+<div class="sub"><div><span class="label">How it works</span><h3>Five components, five robots.</h3></div><p class="small" data-simnote="Each clip is simulated. Overlays show what the component reads.">Each clip is simulated. Overlays show what the component reads.</p></div>
 <div class="howp">
 <ol class="howlist" id="howlist" role="tablist" aria-label="Components"></ol>
 <div class="media stage" id="stage"><video id="howv" muted playsinline preload="metadata" aria-label="Simulated demonstration of the selected component"></video><span class="badge"><i></i><span id="howtag">Simulation</span></span><button class="play" id="howplay" type="button" aria-label="Pause">&#10074;&#10074;</button></div>
+<p class="clipcap howcap" id="howcap" hidden></p>
 </div>
 <div class="gains" id="gains"></div>
 </div></section>
@@ -375,7 +428,7 @@ footer .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;dis
 <div><b>Company</b><a href="#mission">Mission</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a></div>
 <div><b>Research</b><a href="#research">Step 1 results</a><a href="#robots">Robots</a><a href="#market">Market</a></div>
 <div><b>Contact</b><a class="js-mail" href="#contact">Email</a></div>
-<div class="c"><span>Repère Robotics · founded by Jiaqian Zhu</span><span>DEMAND (preprint) · SEER (under review) · Clips are simulated. Numbers come from the papers.</span></div>
+<div class="c"><span>Repère Robotics · founded by Jiaqian Zhu</span><span>DEMAND (preprint) · SEER (under review) · <span data-simnote="Clips are simulated.">Clips are simulated.</span> Numbers come from the papers.</span></div>
 </div></footer>
 
 <script>
@@ -383,6 +436,7 @@ footer .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;dis
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
 /* the address is assembled only on click, so it never appears in the page */
 document.querySelectorAll(".js-mail").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const u="hello",d=["repererobotics","com"].join(".");location.href="mai"+"lto:"+u+"@"+d+"?subject="+encodeURIComponent("Repère")}));
 const ICON={
@@ -390,17 +444,21 @@ const ICON={
  bi:'<path d="M3 20h18"/><path d="M12 20v-3"/><path d="M12 17l-4.5-4.5L5 8"/><path d="M12 17l4.5-4.5L19 8"/><path d="M5 8l-1.4-1.2M5 8l1.6-.9M19 8l1.4-1.2M19 8l-1.6-.9"/><circle cx="12" cy="17" r="1.2"/>',
  hum:'<circle cx="12" cy="4.6" r="2.1"/><path d="M9 8.6h6l.8 6.2H8.2z"/><path d="M9 8.9L6.3 13M15 8.9l2.7 4.1"/><path d="M10.2 14.8l-.7 6.2M13.8 14.8l.7 6.2"/>',
  mob:'<rect x="4" y="14" width="16" height="4.5" rx="1.4"/><circle cx="7.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/><path d="M9 14V6"/><path d="M9 7h5.5l2.5 3"/><path d="M17 10l1.4-.8M17 10l.3 1.6"/>',
+ quad:'<path d="M5 13.5h10.5l1.8-2"/><rect x="5" y="10.5" width="11" height="3.5" rx="1.2"/><path d="M6.5 14l-1 6M9 14l.6 6M13 14l-.8 6M15 14l1.2 6"/><path d="M16 10.5V7.5l3-2"/><path d="M19 5.5l1.6-.4M19 5.5l.8 1.4"/><path d="M17.3 11.5l1.4-.8a1.4 1.4 0 0 1 1.9.6"/>',
  drone:'<rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><path d="M9.5 9.5L6 6M14.5 9.5L18 6M9.5 14.5L6 18M14.5 14.5L18 18"/><ellipse cx="6" cy="6" rx="2.6" ry="1"/><ellipse cx="18" cy="6" rx="2.6" ry="1"/><ellipse cx="6" cy="18" rx="2.6" ry="1"/><ellipse cx="18" cy="18" rx="2.6" ry="1"/>',
  agent:'<rect x="3.5" y="4.5" width="17" height="12" rx="3"/><path d="M8 20l2.5-3.5"/><circle cx="8.5" cy="10.5" r="1"/><circle cx="12" cy="10.5" r="1"/><circle cx="15.5" cy="10.5" r="1"/>'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
-const CATS=[["arm","Arms"],["bi","Bimanual"],["hum","Humanoids"],["mob","Mobile"],["drone","Drones"],["agent","Agents"]];
+const CATS=[["arm","Arms"],["bi","Bimanual"],["hum","Humanoids"],["mob","Mobile"],["quad","Quadrupeds"],["drone","Drones"],["agent","Agents"]];
+/* Robots gallery. One line per clip: slot (G1, G2, ...), body c, setting s, quoted instruction q, robot r.
+   f is the clip used until that slot is delivered; a line without f appears once its slot is delivered.
+   bodies: arm bi hum mob quad drone. settings: home factory logistics retail hospital agri construction aerial */
 const GAL=[
- {c:"arm",f:"1_ur5e",q:"Move the part from the cell to the tray.",r:"UR5e arm"},
- {c:"bi",f:"2_aloha",q:"Put the block in the bowl.",r:"ALOHA, two arms"},
- {c:"hum",f:"3_g1",q:"Push the box onto the mark.",r:"Unitree G1 humanoid"},
- {c:"mob",f:"4_rby1",q:"Set the cup down on the tray.",r:"RB-Y1 wheeled dual-arm"},
- {c:"mob",f:"5_tidybot",q:"Move the block and keep clear of the vase.",r:"TidyBot mobile arm"},
- {c:"drone",f:"6_drone",q:"Fly through both gates, then land.",r:"Skydio X2 drone"}];
+ {slot:"G1",c:"arm",s:"",f:"1_ur5e",q:"Move the part from the cell to the tray.",r:"UR5e arm"},
+ {slot:"G2",c:"bi",s:"",f:"2_aloha",q:"Put the block in the bowl.",r:"ALOHA, two arms"},
+ {slot:"G3",c:"hum",s:"",f:"3_g1",q:"Push the box onto the mark.",r:"Unitree G1 humanoid"},
+ {slot:"G4",c:"mob",s:"",f:"4_rby1",q:"Set the cup down on the tray.",r:"RB-Y1 wheeled dual-arm"},
+ {slot:"G5",c:"mob",s:"",f:"5_tidybot",q:"Move the block and keep clear of the vase.",r:"TidyBot mobile arm"},
+ {slot:"G6",c:"drone",s:"",f:"6_drone",q:"Fly through both gates, then land.",r:"Skydio X2 drone"}];
 const CHAL=[
  ["01","Data is bought blind.","Collection is priced by the hour and by the episode. Nobody can say in advance which data will move a target capability, so teams collect, train, test and repeat.","$118","per hour of collected data, priced by input","media/how/2_familiarity.jpg","Silicon Valley Robotics Center, State of Robotics 2026"],
  ["02","Failures hide between contacts.","Policies fail in the free-space stretches between contacts, where demonstrations are thin. More data spread evenly barely reaches them.","74–95%","of failed rollouts fail between contacts","media/how/1_segments.jpg","DEMAND, our paper"],
@@ -418,51 +476,161 @@ const LANES=[
  ["LLM systems and agents","Same principle",["","","Tool calls and checks read as events","Agents, assistants and design tools as one balanced system"]]];
 const RC=["#E7B0BA","#D9798B","#B4485D","#CBC6BC","#8C877F"];
 
-$("items").innerHTML=CHAL.map(c=>`<article class="item"><img src="${c[5]}" alt="" loading="lazy"><div class="t"><span class="n">Challenge ${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><div class="fig"><b>${esc(c[3])}</b>${esc(c[4])}<span style="color:var(--dim);font-size:12px">Source: ${esc(c[6])}</span></div></div></article>`).join("");
+$("items").innerHTML=CHAL.map(c=>`<article class="item"><div class="im"><img src="${c[5]}" alt="" loading="lazy" width="1280" height="800"></div><div class="t"><span class="n">Challenge ${c[0]}</span><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><div class="fig"><b>${esc(c[3])}</b><span>${esc(c[4])}</span><small>Source: ${esc(c[6])}</small></div></div></article>`).join("");
 $("gains").innerHTML=GAINS.map(g=>`<div class="gain"><div class="n">${g[0]}</div><b>${esc(g[1])}</b><p>${esc(g[2])}</p></div>`).join("");
 $("roles").innerHTML=ROLES.map(r=>`<div class="role"><span class="k" style="color:${r[1]}">${r[0]}</span><h3>${esc(r[2])}</h3><p>${esc(r[3])}</p></div>`).join("");
 
-/* gallery: plays only what is on screen */
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.3});
-$("gal").innerHTML=GAL.map(g=>`<figure class="clip" data-c="${g.c}" style="margin:0"><div class="media"><video muted loop playsinline preload="none" poster="media/gallery/${g.f}.jpg" src="media/gallery/${g.f}.mp4" aria-label="${esc(g.r)}, in simulation"></video><span class="badge"><i></i>Simulation</span></div><blockquote>“${esc(g.q.replace(/\.$/,""))}”</blockquote><figcaption class="meta">${esc(g.r)}</figcaption></figure>`).join("");
-document.querySelectorAll("#gal video,#herov").forEach(v=>io.observe(v));
-let cat="";
-$("cats").innerHTML=CATS.map(([k,n])=>k==="agent"?`<button type="button" disabled title="Step 3 on the roadmap">${ic(k)}<span>${n}</span><small>Step 3</small></button>`:`<button type="button" data-k="${k}" aria-pressed="false">${ic(k)}<span>${n}</span></button>`).join("");
-$("cats").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;cat=cat===b.dataset.k?"":b.dataset.k;
- document.querySelectorAll("#cats button[data-k]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===cat?"true":"false"));
- document.querySelectorAll("#gal .clip").forEach(c=>{c.hidden=!!cat&&c.dataset.c!==cat})});
+/* ---------- media: lazy posters and sources, fade in on canplay, play only in view ---------- */
+const SL={};                      /* delivered slots from media/slots.json (built by tools/build_slots.py) */
+const media=(dir,slot,fb)=>{const m=slot&&SL[slot];
+ if(m)return{src:`media/${dir}/${slot}.mp4`,hd:m.hd?`media/${dir}/${slot}_1920.mp4`:"",poster:`media/${dir}/${slot}.jpg`,meta:m};
+ return fb?{src:`media/${dir}/${fb}.mp4`,hd:"",poster:`media/${dir}/${fb}.jpg`,meta:null}:null};
+/* the 1920 file goes to wide or high-density screens, decided from the element's real size */
+const pick=(v,md)=>md.hd&&(v.clientWidth||v.parentElement.clientWidth)*(window.devicePixelRatio||1)>1300?md.hd:md.src;
+const setPoster=(v,url)=>{v.parentElement.style.setProperty("--pst",`url("${url}")`);v.poster=url};
+const play=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+const markReady=v=>{const on=()=>v.classList.add("ready");["canplay","loadeddata","playing"].forEach(t=>v.addEventListener(t,on));if(v.readyState>=2)on()};
+const attach=v=>{if(v.dataset.attached)return;v.dataset.attached="1";const md=v._md,u=pick(v,md);setPoster(v,md.poster);v.preload="metadata";if(!v.src||!v.src.endsWith(u))v.src=u};
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){attach(e.target);near.unobserve(e.target)}}),{rootMargin:"600px 0px"});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still){attach(v);play(v)}else v.pause()}),{threshold:.3});
+const autoClip=(v,md)=>{v._md=md;markReady(v);near.observe(v);seen.observe(v)};
 
-/* how it works player */
+/* ---------- one animation loop for overlays and progress bars, running only while something plays ---------- */
+const TICKS=new Set();let raf=0;
+const loop=()=>{TICKS.forEach(f=>f());raf=TICKS.size?requestAnimationFrame(loop):0};
+const run=(f,on)=>{on?TICKS.add(f):TICKS.delete(f);if(TICKS.size&&!raf)raf=requestAnimationFrame(loop)};
+
+/* ---------- clip labels from SLOT.json: {events:[{t,kind,label}], track?} ---------- */
+const KC=["var(--a2)","var(--a1)","var(--g1)","var(--a3)"];
+const kc=k=>{let h=0;for(const c of String(k||""))h=(h*31+c.charCodeAt(0))>>>0;return KC[h%KC.length]};
+const LEAD=.15,HOLD=1.8;
+function trackPts(tr,dur){/* accepts [v,...], [[t,v],...], [{t,v},...] or {t:[..],v:[..]} */
+ const raw=Array.isArray(tr)?tr:tr&&(tr.points||tr.values||tr.data||(Array.isArray(tr.t)&&Array.isArray(tr.v)?tr.t.map((t,i)=>[t,tr.v[i]]):null));
+ if(!Array.isArray(raw)||raw.length<2)return null;
+ const p=raw.map((x,i)=>typeof x==="number"?[dur?i*dur/(raw.length-1):i,x]:Array.isArray(x)?[+x[0],+x[1]]:x&&typeof x==="object"?[+x.t,+x.v]:[NaN,NaN]).filter(q=>isFinite(q[0])&&isFinite(q[1]));
+ return p.length>1?p:null}
+function overlay(v,m){
+ const box=v.parentElement;box.querySelectorAll(".ov").forEach(n=>n.remove());if(v._tick){run(v._tick,false);v._tick=null}
+ if(!m)return;
+ const ev=(m.events||[]).filter(e=>e&&isFinite(+e.t)&&e.label).map(e=>({t:+e.t,kind:e.kind,label:String(e.label)})).sort((a,b)=>a.t-b.t);
+ const tr=m.track;if(!ev.length&&!tr)return;
+ const ov=document.createElement("div");ov.className="ov";ov.setAttribute("aria-hidden","true");
+ ov.innerHTML=`<div class="pills">${ev.map(e=>`<span class="pill" style="--kc:${kc(e.kind)}"><i></i>${esc(e.label)}</span>`).join("")}</div>`;
+ box.appendChild(ov);
+ const pills=[...ov.querySelectorAll(".pill")];let cur=-2,sp=null,dot=null,pts=null,x0=0,x1=1;
+ const drawTrack=()=>{if(!tr||sp)return;pts=trackPts(tr,v.duration);if(!pts)return;
+  x0=pts[0][0];x1=pts[pts.length-1][0]||1;const ys=pts.map(q=>q[1]),lo=Math.min(...ys),hi=Math.max(...ys),rg=hi-lo||1;
+  const X=t=>((t-x0)/((x1-x0)||1)*100).toFixed(2),Y=y=>(26-(y-lo)/rg*24).toFixed(2);pts.Y=Y;pts.X=X;
+  sp=document.createElement("div");sp.className="spark";
+  sp.innerHTML=`<svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="${pts.map(q=>X(q[0])+","+Y(q[1])).join(" ")}"/></svg>`;
+  dot=document.createElement("span");dot.style.cssText="position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;left:0;top:0;transition:none";
+  sp.style.position="relative";sp.appendChild(dot);ov.appendChild(sp)};
+ const tick=()=>{const t=v.currentTime;let a=-1;
+  for(let i=0;i<ev.length;i++){const end=Math.min(ev[i].t+HOLD,i+1<ev.length?ev[i+1].t-LEAD:Infinity);if(t>=ev[i].t-LEAD&&t<end)a=i}
+  if(a!==cur){pills.forEach((p,i)=>p.classList.toggle("on",i===a));cur=a}
+  if(dot&&pts){let k=pts.findIndex(q=>q[0]>=t);if(k<0)k=pts.length-1;const q=pts[Math.max(0,k)];
+   const r=sp.getBoundingClientRect(),w=r.width-16,h=r.height-10;dot.style.transform=`translate3d(${8+w*Math.min(1,Math.max(0,(t-x0)/((x1-x0)||1)))}px,${5+h*(+pts.Y(q[1])/28)}px,0)`}};
+ v._tick=tick;
+ v.addEventListener("loadedmetadata",()=>{drawTrack();tick()});if(v.readyState>=1)drawTrack();
+ v.addEventListener("play",()=>run(tick,true));["pause","ended","emptied"].forEach(x=>v.addEventListener(x,()=>{run(tick,false);tick()}));
+ v.addEventListener("seeked",tick);if(!v.paused)run(tick,true);tick()}
+
+/* ---------- what each clip is: blueprint (illustrative) or result (our logged rollout, preliminary) ---------- */
+const badgeOf=m=>!m||!m.kind?["","Simulation"]:m.kind==="blueprint"?["bp","Blueprint"]:m.kind==="result"?["",m.preliminary===false?"Result":"Preliminary result"]:["",m.real?"Footage":"Simulation"];
+const capOf=m=>{if(!m||!m.kind)return"";
+ const at=m.attribution?(/^https:\/\//.test(m.dataset_url||"")?`<a href="${esc(m.dataset_url)}" target="_blank" rel="noopener">${esc(m.attribution)}</a>`:esc(m.attribution)):"";
+ const tail=[at,m.license?esc(m.license):""].filter(Boolean).join(", ");
+ if(m.kind==="blueprint")return `<b>Blueprint</b> · ${m.real?"open dataset footage":"illustrative render"}${tail?", "+tail:""}`;
+ if(m.kind==="result")return `<b>${m.preliminary===false?"Result":"Preliminary result"}</b> · our logged rollout, ${m.real?"real robot":"simulation"}${tail?", "+tail:""}`;
+ return tail};
+const badgeHTML=m=>{const b=badgeOf(m);return `<span class="badge ${b[0]}"><i></i>${b[1]}</span>`};
+
+/* ---------- scroll reveals: whatever enters together is staggered together ---------- */
+const RV="IntersectionObserver" in window&&!still?new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.style.setProperty("--d",(Math.min(k++,5)*.08)+"s");el.classList.add("in");RV.unobserve(el);
+ el.addEventListener("transitionend",function done(x){if(x.target!==el||x.propertyName!=="opacity")return;el.removeEventListener("transitionend",done);el.classList.remove("rv","in");el.style.removeProperty("--d")})})},{rootMargin:"0px 0px -6% 0px"}):null;
+const reveal=els=>{if(!RV)return;els.forEach(el=>{if(el.classList.contains("rv"))return;el.classList.add("rv");RV.observe(el)})};
+
+/* ---------- hero: follows the G2 slot when it is delivered, without labels ---------- */
+const herov=$("herov");
+const hero=()=>{const md=media("gallery","G2","2_aloha");herov.dataset.attached="";setPoster(herov,md.poster);autoClip(herov,md);herov.parentElement.querySelector(".badge").outerHTML=badgeHTML(md.meta);if(md.meta&&md.meta.real)herov.setAttribute("aria-label","ALOHA, two arms, putting a block in a bowl")};
+
+/* ---------- gallery: built to hold many scenes; filter by body and by setting ---------- */
+const SETS=[["home","Home"],["factory","Factory"],["logistics","Warehouse and logistics"],["retail","Retail and food service"],["hospital","Hospital and lab"],["agri","Agriculture and outdoor"],["construction","Construction and trades"],["aerial","Aerial and inspection"]];
+const LIMIT=9;let cat="",set="",open=false,clips=[];
+const gal=$("gal"),cats=$("cats"),sets=$("sets"),more=$("galmore"),galbtn=$("galbtn");
+const galRender=()=>{
+ const items=GAL.map(g=>({...g,md:media("gallery",g.slot,g.f)})).filter(g=>g.md);
+ const nC={},nS={};items.forEach(g=>{nC[g.c]=(nC[g.c]||0)+1;if(g.s)nS[g.s]=(nS[g.s]||0)+1});
+ cats.innerHTML=CATS.filter(([k])=>k==="agent"||nC[k]).map(([k,n])=>k==="agent"?`<button type="button" disabled title="Step 3 on the roadmap">${ic(k)}<span>${n}</span><small>Step 3</small></button>`:`<button type="button" data-k="${k}" aria-pressed="${k===cat}">${ic(k)}<span>${n}</span></button>`).join("");
+ const ss=SETS.filter(([k])=>nS[k]);sets.hidden=ss.length<2;
+ sets.innerHTML=`<button type="button" data-s="" aria-pressed="${!set}">All settings</button>`+ss.map(([k,n])=>`<button type="button" data-s="${k}" aria-pressed="${k===set}">${n}</button>`).join("");
+ gal.innerHTML=items.map(g=>`<figure class="clip" data-c="${g.c}" data-s="${g.s||""}"><div class="media"><video muted loop playsinline preload="none" aria-label="${esc(g.r)}${g.md.meta&&g.md.meta.real?"":", in simulation"}"></video>${badgeHTML(g.md.meta)}</div><blockquote>“${esc(g.q.replace(/\.$/,""))}”</blockquote><figcaption class="meta"><span>${esc(g.r)}</span>${capOf(g.md.meta)?`<span class="clipcap">${capOf(g.md.meta)}</span>`:""}</figcaption></figure>`).join("");
+ clips=[...gal.querySelectorAll(".clip")];
+ gal.querySelectorAll("video").forEach((v,i)=>{autoClip(v,items[i].md);overlay(v,items[i].md.meta)});
+ galApply(false);reveal(clips)};
+const galApply=anim=>{
+ const doIt=()=>{let n=0,shown=0,total=0;clips.forEach(c=>{const ok=(!cat||c.dataset.c===cat)&&(!set||c.dataset.s===set);if(ok)total++;const show=ok&&(open||cat||set||n<LIMIT);if(ok)n++;c.hidden=!show;if(show)shown++});
+  gal.classList.toggle("many",shown>6);
+  const capped=!open&&!cat&&!set&&total>LIMIT;more.hidden=!capped;if(capped)galbtn.textContent=`Show all ${total} clips`};
+ if(anim&&!still){gal.classList.add("dim");setTimeout(()=>{doIt();requestAnimationFrame(()=>gal.classList.remove("dim"))},250)}else doIt()};
+cats.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;cat=cat===b.dataset.k?"":b.dataset.k;
+ cats.querySelectorAll("button[data-k]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===cat?"true":"false"));galApply(true)});
+sets.addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;set=b.dataset.s;
+ sets.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===set?"true":"false"));galApply(true)});
+galbtn.addEventListener("click",()=>{open=true;galApply(true)});
+
+/* ---------- how it works player ---------- */
+let howSel=()=>{};
 {
 const HOW=[
- ["DEMAND","Split at contacts","The robot’s own contacts cut each task into segments.","UR5e arm","1_segments"],
- ["DEMAND","Forecast the data","Familiarity at each segment onset predicts success and the data a target needs.","ALOHA, two arms","2_familiarity"],
- ["SEER","Think on events","A state estimate calls the planner when a goal predicate changes, not every second.","Unitree G1 humanoid","3_events"],
- ["SEER","Remember as text","Each confirmed event becomes one line of memory the planner reads.","RB-Y1 wheeled dual-arm","4_memory"],
- ["SEER","Check every action","Constraints added at runtime filter each action chunk, with a calibrated margin.","TidyBot mobile arm","5_safety"]];
-const list=$("howlist"),v=$("howv"),tag=$("howtag"),pb=$("howplay");
-list.innerHTML=HOW.map((h,i)=>`<li><button type="button" role="tab" aria-selected="false" data-i="${i}"><span class="n">${i+1}</span><span class="k" style="color:${h[0]==="DEMAND"?"var(--a2)":"var(--a1)"}">${h[0]}<small>${esc(h[3])}</small></span><b>${esc(h[1])}</b><p>${esc(h[2])}</p><span class="bar"><i></i></span></button></li>`).join("");
+ {k:"DEMAND",b:"Split at contacts",p:"The robot’s own contacts cut each task into segments.",r:"UR5e arm",slot:"H1",f:"1_segments"},
+ {k:"DEMAND",b:"Forecast the data",p:"Familiarity at each segment onset predicts success and the data a target needs.",r:"ALOHA, two arms",slot:"H2",f:"2_familiarity"},
+ {k:"SEER",b:"Think on events",p:"A state estimate calls the planner when a goal predicate changes, not every second.",r:"Unitree G1 humanoid",slot:"H3",f:"3_events"},
+ {k:"SEER",b:"Remember as text",p:"Each confirmed event becomes one line of memory the planner reads.",r:"RB-Y1 wheeled dual-arm",slot:"H4",f:"4_memory"},
+ {k:"SEER",b:"Check every action",p:"Constraints added at runtime filter each action chunk, with a calibrated margin.",r:"TidyBot mobile arm",slot:"H5",f:"5_safety"}];
+const list=$("howlist"),v=$("howv"),stage=$("stage"),tag=$("howtag"),pb=$("howplay"),hcap=$("howcap");
+list.innerHTML=HOW.map((h,i)=>`<li><button type="button" role="tab" aria-selected="false" data-i="${i}"><span class="n">${i+1}</span><span class="k" style="color:${h.k==="DEMAND"?"var(--a2)":"var(--a1)"}">${h.k}<small>${esc(h.r)}</small></span><b>${esc(h.b)}</b><p>${esc(h.p)}</p><span class="bar"><i></i></span></button></li>`).join("");
 const btns=[...list.querySelectorAll("button")];
-let cur=-1,inView=false,userPaused=still;
-const sel=(i,play)=>{cur=i;btns.forEach((b,k)=>{b.setAttribute("aria-selected",k===i?"true":"false");b.querySelector(".bar i").style.width="0"});
- const h=HOW[i];v.poster=`media/how/${h[4]}.jpg`;v.src=`media/how/${h[4]}.mp4`;tag.textContent=`Simulation · ${h[3]}`;
- if(play&&inView&&!userPaused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}};
-btns.forEach((b,i)=>b.onclick=()=>{userPaused=false;sel(i,true);pb.innerHTML="&#10074;&#10074;";pb.setAttribute("aria-label","Pause")});
+let cur=-1,inView=false,userPaused=still,tok=0;
+markReady(v);
+const bar=()=>{if(cur>=0&&v.duration)btns[cur].querySelector(".bar i").style.transform=`scaleX(${Math.min(1,v.currentTime/v.duration).toFixed(4)})`};
+v.addEventListener("play",()=>run(bar,true));["pause","ended"].forEach(x=>v.addEventListener(x,()=>{run(bar,false);bar()}));
+const setPb=paused=>{pb.innerHTML=paused?"&#9654;":"&#10074;&#10074;";pb.setAttribute("aria-label",paused?"Play":"Pause")};
+const sel=(i,go)=>{cur=i;btns.forEach((b,k)=>{b.setAttribute("aria-selected",k===i?"true":"false");b.querySelector(".bar i").style.transform="scaleX(0)"});
+ const h=HOW[i],md=media("how",h.slot,h.f),m=md.meta,bd=badgeOf(m),t=++tok;
+ tag.textContent=m&&m.kind?bd[1]+" · "+h.r:(m&&m.real?"":"Simulation · ")+h.r;tag.parentElement.className="badge "+bd[0];
+ hcap.innerHTML=capOf(m);hcap.hidden=!hcap.innerHTML;
+ stage.style.setProperty("--pst",`url("${md.poster}")`);          /* new poster shows under the fading clip */
+ const first=!v.currentSrc;v.classList.add("out");v.classList.remove("ready");
+ setTimeout(()=>{if(t!==tok)return;v.poster=md.poster;v.src=pick(v,md);overlay(v,m);v.classList.remove("out");
+  if(go&&inView&&!userPaused)play(v)},first||still?0:300)};
+howSel=()=>{if(cur>=0)sel(cur,inView&&!userPaused)};
+btns.forEach((b,i)=>b.onclick=()=>{userPaused=false;sel(i,true);setPb(false)});
 list.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();sel((cur+1)%HOW.length,true);btns[cur].focus()}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();sel((cur+HOW.length-1)%HOW.length,true);btns[cur].focus()}});
 v.addEventListener("ended",()=>sel((cur+1)%HOW.length,true));
-v.addEventListener("timeupdate",()=>{if(v.duration)btns[cur].querySelector(".bar i").style.width=(100*v.currentTime/v.duration).toFixed(1)+"%"});
-pb.onclick=()=>{if(v.paused){userPaused=false;v.play();pb.innerHTML="&#10074;&#10074;";pb.setAttribute("aria-label","Pause")}else{userPaused=true;v.pause();pb.innerHTML="&#9654;";pb.setAttribute("aria-label","Play")}};
-if(still){pb.innerHTML="&#9654;";pb.setAttribute("aria-label","Play")}
-new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView&&!userPaused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{threshold:.35}).observe($("stage"));
+pb.onclick=()=>{if(v.paused){userPaused=false;play(v);setPb(false)}else{userPaused=true;v.pause();setPb(true)}};
+if(still)setPb(true);
+new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView&&!userPaused)play(v);else v.pause()}),{threshold:.35}).observe(stage);
 sel(0,false);
 }
+
+/* ---------- delivered slots: one manifest, so missing clips never cause failed requests ---------- */
+const sameKind=m=>m.kind===undefined||m.kind==="blueprint"||m.kind==="result";
+const usable=m=>m&&typeof m==="object"&&sameKind(m)&&!(m.real===true&&!(m.attribution&&m.license));   /* real footage always carries its attribution */
+hero();galRender();
+fetch("media/slots.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{
+ const s=d&&d.slots;if(!s||typeof s!=="object")return;let n=0;
+ Object.keys(s).forEach(k=>{if(/^[GH]\d{1,2}$/.test(k)&&usable(s[k])){SL[k]=s[k];n++}});
+ if(!n)return;
+ if(Object.values(SL).some(m=>m.real))document.querySelectorAll("[data-simnote]").forEach(el=>el.textContent=el.dataset.simnote.replace(/^All clips on this page are simulated$/,"Each clip is marked as a blueprint or a result").replace(/^Each clip is simulated\./,"Each clip is marked as a blueprint or a result.").replace(/^Clips are simulated\.$/,"Clips are marked as blueprints or results."));
+ if(SL.G2)hero();galRender();howSel()}).catch(()=>{});
 
 /* roadmap: core loop and routes as moving arrows */
 {
 const ring=$("ring"),wires=$("wires"),rmap=$("rmap"),routes=$("routes");
 
 routes.innerHTML=`<span class="hd"></span>`+COLS.map((c,i)=>`<span class="hd${i===1?" now":""}">${c[0]}<small>${c[1]}</small></span>`).join("")+
- LANES.map((l,r)=>`<div class="route" style="--c:${RC[r]}"><div class="rname"><b>${esc(l[0])}</b><small>${esc(l[1])}</small></div>${l[2].map((x,i)=>`<span class="ms${x?"":" gap"}" data-col="${COLS[i][2]}">${esc(x||"")}</span>`).join("")}</div>`).join("");
+ LANES.map((l,r)=>`<div class="route" style="--c:${RC[r]}"><i class="rail" aria-hidden="true"></i><div class="rname"><b>${esc(l[0])}</b><small>${esc(l[1])}</small></div>${l[2].map((x,i)=>`<span class="ms${x?"":" gap"}" data-col="${COLS[i][2]}">${esc(x||"")}</span>`).join("")}</div>`).join("");
 const band=document.createElement("div");band.className="nowband";routes.prepend(band);
 const draw=()=>{
  if(matchMedia("(max-width:900px)").matches){wires.innerHTML="";return}
@@ -480,8 +648,10 @@ const draw=()=>{
  wires.innerHTML=h;
 };
 new ResizeObserver(()=>requestAnimationFrame(draw)).observe(rmap);
+new IntersectionObserver(es=>es.forEach(e=>rmap.classList.toggle("on",e.isIntersecting))).observe(rmap);   /* the arrows only move on screen */
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
+reveal(document.querySelectorAll(".hero .top>*,.hero .film,.hero .cap,.sh,.prod .intro,.q,.s3,.chal .lead-col>*,.item,.cats,.st3,.rmap,.pub,.sub,.howp,.gain,#mcards,.msig,.mfoot,.founder,.role,.contact .row>*"));
 }
 </script>
 <script src="market/snapshot.js"></script>
