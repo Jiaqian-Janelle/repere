@@ -34,12 +34,14 @@ function render(d){
   const t=new Date(String(d.updated)+"T12:00:00Z");
   $("mupd").textContent=isNaN(t)?"Updated daily":"Updated "+t.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})+" · refreshed every morning";
   $("mhead").textContent=d.headline||"";
-  $("mlead").textContent=d.lead||"";
-  $("mcards").innerHTML=d.cards.slice(0,4).map(card).join("");
+  $("mlead").textContent="Four numbers that decide what robot teams can afford to learn: the money coming in, what data and compute cost, and how many companies now sell robot data.";
+  const all=[...d.cards,...((d.segment&&d.segment.cards)||[])],pick=k=>all.find(c=>c.key===k);
+  CORE=["capital","seg-data","seg-compute"].map(pick).filter(Boolean);if(CORE.length<3)CORE=d.cards.slice(0,3);
+  drawRow();
   $("msig").innerHTML=(d.signals||[]).slice(0,3).map(g=>`<div class="row"><span class="sec" style="color:${col(g.color)}">${esc(g.sector)}</span><span class="tx">${esc(g.text)}</span>${src(g.url,g.source)}</div>`).join("");
   $("mmethod").textContent=d.method||"";
   const g=d.segment,box=$("mseg");
-  if(box){
+  if(box&&!box.hasAttribute("data-off")){
     if(g&&Array.isArray(g.cards)&&g.cards.length){
       box.innerHTML=`<div class="h"><div><span class="k">${esc(g.label)}</span><h3>${esc(g.title)}</h3></div><p>${esc(g.lead)}</p></div><div class="mcards">${g.cards.slice(0,3).map(card).join("")}</div>`;
       box.hidden=false;
@@ -47,7 +49,11 @@ function render(d){
   }
   return true;
 }
+let CORE=[],ATL=null;
+function drawRow(){const el=document.getElementById("mcards");if(!el)return;el.innerHTML=[...CORE,...(ATL?[ATL]:[])].slice(0,4).map(card).join("");}
 function renderAtlas(d){
+  const c=d&&Array.isArray(d.cards)&&d.cards.find(x=>x.key==="atlas-data");if(c){ATL=c;drawRow();}
+  return;
   const box=document.getElementById("matlas");if(!box)return;
   if(!d||!Array.isArray(d.cards)||!d.cards.length){box.hidden=true;return;}
   const link=ok(d.link)?d.link:"";
