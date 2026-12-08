@@ -398,28 +398,29 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 @media(max-width:1100px){.roles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.roles{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="team" class="band"><div class="wrap"><span id="needs"></span>
-<div class="sh"><div><span class="label">Team and partners</span><h2>Who we build with, and what we need next.</h2></div><p class="lead">Repère is founder-led. Each layer of the system is built with partners. Three needs come first: a full-stack hardware engineer, compute, and robots to test on.</p></div>
+<section id="team" class="band"><div class="wrap">
+<div class="sh"><div><span class="label">Team and partners</span><h2>Founder-led, built with partners in every layer.</h2></div><p class="lead">Step 1 results come from simulation. The next milestone is real-robot validation with partners: testing whether each data and training prescription holds on physical hardware. That milestone sets three priorities.</p></div>
 <div class="founder"><span class="av">JZ</span><div><h3>Jiaqian Zhu</h3><p>Founder. Lead author of DEMAND and SEER.</p></div></div>
-<div class="needs">
-<article class="need" style="--c:#c9a46a"><div class="k"><span>01 · Hiring</span></div><h3>Full-stack hardware engineer</h3><p>Owns a robot cell end to end, from mechanics and electronics to control and on-robot software.</p><ul><li>Mechanical and electrical design</li><li>Embedded systems and real-time control</li><li>Robot software: drivers, calibration, ROS&nbsp;2</li><li>Sensor integration and testing on real hardware</li></ul><a class="go js-mail" href="#contact">Apply or refer someone</a></article>
-<article class="need" style="--c:#7f9cc9"><div class="k"><span>02 · Compute</span></div><h3>GPU capacity for models and simulation</h3><p>Credits, reserved capacity or a joint program.</p><ul><li>Generative and world models</li><li>Vision-language-action (VLA) training and evaluation</li><li>Data simulation and synthetic data generation</li><li>Physics simulation</li></ul><a class="go js-mail" href="#contact">Offer compute</a></article>
-<article class="need" style="--c:#b0566a"><div class="k"><span>03 · Devices</span></div><h3>Robots and hardware for testing</h3><p>Loans, discounted units or joint projects.</p><ul><li>Arms and two-arm stations</li><li>Humanoids and mobile manipulators</li><li>Grippers and dexterous hands</li><li>Cameras, force-torque and tactile sensors</li></ul><a class="go js-mail" href="#contact">Partner on hardware</a></article>
+<div class="needs" id="needs">
+<article class="need" style="--c:#c9a46a"><div class="k"><span>01 · Hiring</span><span>Full time</span></div><h3>Founding robotics engineer, full-stack hardware</h3><p>Runs real-robot validation. Sets up robot cells in-house and at partner sites, collects rollouts and turns each prescription into a measured result.</p><ul><li>Mechanical and electrical integration of arms, grippers and sensors</li><li>Embedded systems and real-time control</li><li>Robot software: drivers, calibration, ROS&nbsp;2</li><li>Teleoperation, data logging and on-robot evaluation</li></ul><a class="go js-mail" href="#contact">Apply or refer someone</a></article>
+<article class="need" style="--c:#7f9cc9"><div class="k"><span>02 · Compute</span><span>Partnership</span></div><h3>GPU capacity for training and evaluation</h3><p>Testing a forecast means training and evaluating policies across model families. That is most of our compute.</p><ul><li>Policy training and evaluation, including vision-language-action (VLA) models</li><li>World and generative models for data generation</li><li>Physics simulation at scale</li><li>Inference for event-driven planners</li></ul><p class="form">Cloud credits, reserved capacity or a joint research program.</p><a class="go js-mail" href="#contact">Offer compute</a></article>
+<article class="need" style="--c:#b0566a"><div class="k"><span>03 · Hardware</span><span>Partnership</span></div><h3>Robots and sensors for validation</h3><p>Each new embodiment tests whether a prescription transfers. Coverage across bodies matters more than fleet size.</p><ul><li>Single arms and two-arm stations</li><li>Humanoids and mobile manipulators</li><li>Grippers and dexterous hands</li><li>Cameras, force-torque and tactile sensors</li></ul><p class="form">Loans, discounted units or joint validation projects.</p><a class="go js-mail" href="#contact">Partner on hardware</a></article>
 </div>
-<div class="sub" style="margin:36px 0 16px"><h3>Partners by layer</h3></div>
+<div class="sub" style="margin:40px 0 16px"><div><h3>Partners by layer</h3></div><p class="small">Longer-term collaborations across the system.</p></div>
 <div class="roles" id="roles"></div>
 </div></section>
 
 <style>
-.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;scroll-margin-top:96px}
 .need{position:relative;padding:28px;display:flex;flex-direction:column;gap:14px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line);overflow:hidden}
 .need::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c,var(--line2))}
 .need .k{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--mute)}
-.need h3{font-size:22px;line-height:1.25}
+.need h3{font-size:21px;line-height:1.25}
 .need p{color:var(--mute);font-size:15px}
 .need ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--soft)}
 .need li{display:flex;gap:10px;align-items:baseline}
 .need li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c,var(--mute));transform:translateY(-2px)}
+.need .form{font-size:var(--fs-small);color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
 .need .go{margin-top:auto;padding-top:6px;font-size:var(--fs-small);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2);align-self:flex-start}
 .need .go:hover{border-color:var(--ink)}
 @media(max-width:980px){.needs{grid-template-columns:minmax(0,1fr)}}
@@ -484,7 +485,7 @@ const CHAL=[
  ["03","Large models think on a clock.","Frozen foundation models are re-queried every second. Most calls repeat what they already know, and subgoals switch before the world has changed.","98.8%","of periodic planner calls repeat the subgoal","media/how/3_events.jpg","SEER, our paper"],
  ["04","Every new robot resets the bill.","Each embodiment, task and scene needs its own data. A plan is only worth having if it transfers, and ours ranks new task families far better than data size.","0.79 vs 0.28","forecast against data size, on new task families","media/gallery/4_rby1.jpg","DEMAND, our paper"]];
 const GAINS=[["53%","Fewer training rounds","Starting collection at the forecast reaches the same targets with a similar number of demonstrations."],["100","Demonstrations to plan","A pilot pool of 100 ranks datasets of up to 800 as well as the full data."],["+6.8","Points from the same data","At 200 demonstrations, weighting the frames before contacts: 41.1% against 34.3%."],["5–11×","Fewer planner calls","Frozen models think only on events, and success on LIBERO chains rises from 11.0% to 21.5%."]];
-const ROLES=[["Research layer","var(--g1)","Robot learning labs","Groups working on imitation and reinforcement learning and foundation policies, to test prescriptions on new tasks."],["Runtime layer","var(--a1)","Real-robot teams","Teams running arms and humanoids, to validate on real hardware and real data."],["Refinement layer","var(--a2)","Simulation and data partners","Simulator builders and data collection providers, so data is bought for the capability it delivers."],["Compute layer","var(--g1)","Hardware and chip designers","To bring down the cost of signal processing and inference, from the hardware up."],["Go to market","var(--a1)","Product and ecosystem partners","Platforms and communities that bring prescriptions to the teams who need them."]];
+const ROLES=[["Research layer","var(--g1)","Robot learning labs","Labs working on imitation learning, reinforcement learning and foundation policies, to test prescriptions on new tasks and policy families."],["Runtime layer","var(--a1)","Real-robot teams","Teams operating arms and humanoids, to validate forecasts and the event runtime on real hardware and real data."],["Refinement layer","var(--a2)","Simulation and data partners","Simulator builders and data collection providers, so data is priced by the capability it delivers."],["Compute layer","var(--g1)","Hardware and chip designers","To lower the cost of signal processing and event-driven inference, from the hardware up."],["Go to market","var(--a1)","Product and ecosystem partners","Platforms and communities that bring capability diagnosis to the robot teams who need it."]];
 const LOOP=[["1","State","#E7B0BA"],["2","Events","#D9798B"],["3","Decisions","#B4485D"],["4","Update","#CBC6BC"]];
 const COLS=[["Step 1 · now","Capability intelligence","Step 1"],["Step 2 · next","A new representation","Step 2"],["Step 3 · later","Every learned system","Step 3"]];
 const LANES=[
