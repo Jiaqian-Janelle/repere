@@ -47,6 +47,15 @@ function render(d){
   }
   return true;
 }
+function renderAtlas(d){
+  const box=document.getElementById("matlas");if(!box)return;
+  if(!d||!Array.isArray(d.cards)||!d.cards.length){box.hidden=true;return;}
+  const link=ok(d.link)?d.link:"";
+  box.innerHTML=`<div class="h"><div><span class="k">${esc(d.title)}</span><h3>Where the money and the data are moving</h3></div><p>${esc(d.lead)}</p></div><div class="mcards">${d.cards.slice(0,3).map(card).join("")}</div>${link?`<div class="acts"><a class="btn p" href="${esc(link)}" target="_blank" rel="noopener">${esc(d.link_label||"Open the Atlas")} ↗</a><span class="note">Full analysis, every company and investor, sources on each figure</span></div>`:""}`;
+  box.hidden=false;
+}
 render(SNAP);
+const ASNAP=window.REPERE_ATLAS_SNAPSHOT||null;renderAtlas(ASNAP);
+fetch("data/atlas_market.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.schema===1&&(!ASNAP||d.updated>=ASNAP.updated))renderAtlas(d)}).catch(()=>{});
 fetch("data/market.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.schema===1&&(!SNAP.updated||d.updated>=SNAP.updated))render(d)}).catch(()=>{});
 }

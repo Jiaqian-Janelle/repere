@@ -20,7 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent          # the package folder (or the site itself)
 CSS_LINK = '<link rel="stylesheet" href="market/market.css">'
-JS_TAGS = '<script src="market/snapshot.js"></script>\n<script src="market/market.js" defer></script>'
+JS_TAGS = '<script src="market/snapshot.js"></script>\n<script src="market/atlas_snapshot.js"></script>\n<script src="market/market.js" defer></script>'
 
 
 def build_snapshot(site: Path) -> None:
