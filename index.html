@@ -104,7 +104,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 </style>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#top" aria-label="Repère Robotics home"><img src="brand/RepereRobotics_B_Frame_dark.svg" alt="Repère Robotics" width="122" height="48"></a>
-<nav class="links" aria-label="Sections"><a href="#product">Product</a><a href="#mission">Mission</a><a href="#robots">Robots</a><a href="#roadmap">Roadmap</a><a href="#research">Research</a><a href="#market">Market</a><a href="#team">Team</a></nav>
+<nav class="links" aria-label="Sections"><a href="#product">Product</a><a href="#mission">Mission</a><a href="#robots">Robots</a><a href="#roadmap">Roadmap</a><a href="#research">Research</a><a href="#market">Market</a><a href="#team">Team</a><a href="#needs">We need</a></nav>
 <a class="btn p" href="#contact">Work with us</a>
 </div></header>
 
@@ -408,6 +408,29 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 </div></section>
 
 <style>
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.need{position:relative;padding:28px;display:flex;flex-direction:column;gap:14px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line);overflow:hidden}
+.need::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c,var(--line2))}
+.need .k{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--mute)}
+.need h3{font-size:22px;line-height:1.25}
+.need p{color:var(--mute);font-size:15px}
+.need ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--soft)}
+.need li{display:flex;gap:10px;align-items:baseline}
+.need li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c,var(--mute));transform:translateY(-2px)}
+.need .go{margin-top:auto;padding-top:6px;font-size:var(--fs-small);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2);align-self:flex-start}
+.need .go:hover{border-color:var(--ink)}
+@media(max-width:980px){.needs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="needs" class="band alt"><div class="wrap">
+<div class="sh"><div><span class="label">What we need</span><h2>Three things turn the blueprint into robots that work.</h2></div><p class="lead">Our first results are measured in simulation. The next stage runs on real robots, at a larger scale. That takes people who build hardware, compute to train and simulate, and devices to test on.</p></div>
+<div class="needs">
+<article class="need" style="--c:#c9a46a"><div class="k"><span>01 · People</span></div><h3>Hardware engineers, ideally full stack.</h3><p>Someone who can take a robot from a bench to a working cell, across every layer of the machine.</p><ul><li>Mechanical and electrical design</li><li>Embedded systems and real-time control</li><li>Robot software: drivers, calibration, ROS&nbsp;2</li><li>Sensors, integration and field testing</li></ul><a class="go js-mail" href="#contact">Talk to us about joining</a></article>
+<article class="need" style="--c:#7f9cc9"><div class="k"><span>02 · Compute</span></div><h3>GPU time for models and simulation.</h3><p>Training and evaluating policies, and generating and checking the data they learn from.</p><ul><li>Generative and world models</li><li>Vision-language-action (VLA) training and evaluation</li><li>Data generation and simulation</li><li>Physics simulation at scale</li></ul><a class="go js-mail" href="#contact">Offer credits or a partnership</a></article>
+<article class="need" style="--c:#b0566a"><div class="k"><span>03 · Devices</span></div><h3>Robots and hardware to test on.</h3><p>Every new body tests whether the method transfers. Loans, discounts and joint projects all help.</p><ul><li>Arms and two-arm stations</li><li>Humanoids and mobile manipulators</li><li>Grippers and dexterous hands</li><li>Cameras, force-torque and tactile sensors</li></ul><a class="go js-mail" href="#contact">Lend or partner on hardware</a></article>
+</div>
+</div></section>
+
+<style>
 .contact{padding-block:clamp(80px,10vw,140px);border-top:1px solid var(--line);background:radial-gradient(60% 80% at 80% 0%,rgba(142,44,63,.28),transparent 70%),var(--bg)}
 .contact .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
 .contact .side{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
@@ -425,7 +448,7 @@ footer .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;dis
 </div></section>
 <footer><div class="wrap">
 <div><img src="brand/RepereRobotics_A_Mark_dark.svg" alt="Repère Robotics" style="height:72px;width:auto;margin-bottom:14px"><p>Learning machines that know what they need.</p></div>
-<div><b>Company</b><a href="#mission">Mission</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a></div>
+<div><b>Company</b><a href="#mission">Mission</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#needs">What we need</a></div>
 <div><b>Research</b><a href="#research">Step 1 results</a><a href="#robots">Robots</a><a href="#market">Market</a></div>
 <div><b>Contact</b><a class="js-mail" href="#contact">Email</a></div>
 <div class="c"><span>Repère Robotics · founded by Jiaqian Zhu</span><span>DEMAND (preprint) · SEER (under review) · <span data-simnote="Clips are simulated.">Clips are simulated.</span> Numbers come from the papers.</span></div>
