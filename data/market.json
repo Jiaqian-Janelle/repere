@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "headline": "Capital is running ahead of robot revenue.",
   "lead": "Chip revenue is real and still rising. Robots are funded ahead of their sales. Video generation is becoming a business. Core numbers only, each with its source and date.",
   "cards": [
@@ -151,23 +151,23 @@
     {
       "sector": "Chips",
       "color": "blue",
-      "text": "Taiwan's economy ministry says it is weighing wider export controls on advanced chips, after US licensing changes extended scrutiny to chips designed in five more countries, including Singapore, Malaysia and Brazil.",
-      "source": "Taipei Times · 7 Dec",
-      "url": "https://www.taipeitimes.com/News/front/archives/2026/12/07/2003869007"
+      "text": "US prosecutors in New York unsealed new charges against three executives accused of routing servers built with Nvidia GPUs to China on behalf of the cloud firm Megaspeed and its customers. Nvidia itself is not accused.",
+      "source": "Fortune · 8 Dec",
+      "url": "https://fortune.com/2026/12/08/doj-charges-chinese-tech-executives-in-nvidia-chip-smuggling-scheme-involving-megaspeed/"
     },
     {
-      "sector": "Capital",
-      "color": "amber",
-      "text": "Ljubljana-based Sunrise Robotics raised a €34.5M (about $40M) Series A led by Atomico for standard dual-arm factory cells that are trained in simulation on a copy of each customer's workstation.",
-      "source": "The Recursive · 1 Dec",
-      "url": "https://www.therecursive.com/slovenian-sunrise-robotics-raises-eur34-5m-series-a-led-by-atomico/"
+      "sector": "Robots",
+      "color": "teal",
+      "text": "Asylon Robotics won a multi-million-dollar US Air Force SBIR contract to put Agility's Digit humanoid to work on aircraft inspections at Robins Air Force Base, alongside its drones and robot dogs, over 18 months.",
+      "source": "The Robot Report · 3 Dec",
+      "url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/"
     },
     {
       "sector": "Our segment",
       "color": "acc",
-      "text": "Chinese robot maker Lumos Robotics closed a Series A+ of several hundred million yuan; part of it funds an in-house platform that links data collection, model training, skill evaluation and deployment.",
-      "source": "Gasgoo · 8 Dec",
-      "url": "https://autonews.gasgoo.com/articles/news/seeds-former-dreame-embodied-ai-head-launches-startup-raises-hundreds-of-millions-in-a-round-2130150233195339777"
+      "text": "Robot-data supplier Mecka raised a $126M Series C led by Lightspeed at a $1.4B valuation, two months after its $60M Series B. It records people doing real tasks with its own sensor kits and plans to move into model training and evaluation for customers.",
+      "source": "The AI Insider · 9 Dec",
+      "url": "https://theaiinsider.tech/2026/12/09/mecka-raises-126m-in-series-c-funding-at-1-4b-valuation-to-expand-robotics-data-business/"
     }
   ],
   "method": "Each figure was checked against the original release or filing, or against two independent reports; vendor benchmarks and estimates are labelled, and where trackers disagree we show a range. Every figure carries its own date. Last full check: 6 Dec 2026. Not investment advice.",
@@ -222,15 +222,14 @@
         "tag": "Per GPU-hour",
         "color": "acc",
         "main": {
-          "value": "$2.85",
-          "label": "H100 SXM rental index, 6 Dec 2026",
+          "value": "$2.96",
+          "label": "H100 SXM rental index, 7 Dec 2026",
           "source": "Ornn Compute Price Index",
           "url": "https://dashboard.ornnai.com"
         },
         "viz": {
           "type": "spark",
           "points": [
-            2.78,
             2.85,
             2.65,
             2.67,
@@ -289,7 +288,8 @@
             2.92,
             3.03,
             2.84,
-            2.85
+            2.85,
+            2.96
           ],
           "aria": "H100 rental price, last 60 days, between $2.65 and $3.53 an hour",
           "label": "Last 60 days: $2.65 to $3.53 an hour"
@@ -297,7 +297,7 @@
         "foot": [
           {
             "k": "Versus 30 days ago",
-            "v": "−13.1%",
+            "v": "−4.5%",
             "tone": "down"
           }
         ]
@@ -308,8 +308,8 @@
         "tag": "Last 90 days",
         "color": "acc",
         "main": {
-          "value": "$247M",
-          "label": "Five robot-data rounds since 7 Oct, including $21M of venture debt; not a full count",
+          "value": "$373M",
+          "label": "Six robot-data rounds since 7 Oct, including $21M of venture debt; not a full count",
           "source": "Company announcements, via TechCrunch and others",
           "url": "https://techcrunch.com/2026/11/18/accel-backs-indias-humyn-labs-to-supply-training-data-needed-by-u-s-robotics-ai-developers/"
         },
@@ -336,6 +336,10 @@
             {
               "k": "Humyn Labs · Series A",
               "v": "$47M · 18 Nov"
+            },
+            {
+              "k": "Mecka · Series C",
+              "v": "$126M · 8 Dec"
             }
           ]
         }
