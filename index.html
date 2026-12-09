@@ -113,9 +113,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .hero .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:end}
 .hero .side{display:flex;flex-direction:column;gap:28px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px}
-.hero .film{margin-top:clamp(48px,6vw,72px);aspect-ratio:16/8}
+.hero .film{margin-top:clamp(48px,6vw,72px);aspect-ratio:16/9}
 .hero .cap{display:flex;justify-content:space-between;gap:16px;padding:14px 2px 0;color:var(--mute);font-size:var(--fs-small)}
-@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}.hero .film{aspect-ratio:16/10}}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="top" class="hero"><div class="wrap">
 <div class="top">
@@ -123,8 +123,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <div class="side"><p class="lead">Our first product is Capability Intelligence Infrastructure for Robotics. It tells a robot team what the robot is missing, which data to collect next and where to spend compute. The longer goal is one balanced dynamical system for every learned machine.</p>
 <div class="cta"><a class="btn p" href="#product">See the product</a><a class="btn" href="#robots">Watch the robots</a></div></div>
 </div>
-<div class="media film"><video id="herov" muted loop playsinline preload="metadata" poster="media/gallery/2_aloha.jpg" src="media/gallery/2_aloha.mp4" aria-label="ALOHA, two arms, putting a block in a bowl, in simulation"></video><span class="badge"><i></i>Simulation</span></div>
-<div class="cap"><span>“Put the block in the bowl.” ALOHA, two arms</span><span data-simnote="All clips on this page are simulated">All clips on this page are simulated</span></div>
+<div class="media film"><video id="herov" muted loop playsinline preload="metadata" poster="media/film/repere_vision.jpg" src="media/film/repere_vision.mp4" aria-label="Repère vision film: one learning loop across home, manufacturing, logistics and healthcare robots, in simulation"></video></div>
+<div class="cap"><span>One learning loop, four deployments. Franka Panda, UR5e, ALOHA and Unitree G1</span><span data-simnote="All clips on this page are simulated">All clips on this page are simulated</span></div>
 </div></section>
 
 <style>
@@ -589,7 +589,7 @@ const reveal=els=>{if(!RV)return;els.forEach(el=>{if(el.classList.contains("rv")
 
 /* ---------- hero: follows the G2 slot when it is delivered, without labels ---------- */
 const herov=$("herov");
-const hero=()=>{const md=media("gallery","G2","2_aloha");herov.dataset.attached="";setPoster(herov,md.poster);autoClip(herov,md);herov.parentElement.querySelector(".badge").outerHTML=badgeHTML(md.meta);if(md.meta&&md.meta.real)herov.setAttribute("aria-label","ALOHA, two arms, putting a block in a bowl")};
+const hero=()=>{const md={src:"media/film/repere_vision.mp4",hd:"media/film/repere_vision_1920.mp4",poster:"media/film/repere_vision.jpg",meta:null};herov.dataset.attached="";setPoster(herov,md.poster);autoClip(herov,md)};
 
 /* ---------- gallery: built to hold many scenes; filter by body and by setting ---------- */
 const SETS=[["home","Home"],["factory","Factory"],["logistics","Warehouse and logistics"],["retail","Retail and food service"],["hospital","Hospital and lab"],["agri","Agriculture and outdoor"],["construction","Construction and trades"],["aerial","Aerial and inspection"]];
