@@ -360,18 +360,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <section id="research" class="band"><div class="wrap">
 <div class="sh"><div><span class="label">Research · Step 1</span><h2>Diagnose and refine: first results.</h2></div><p class="lead">Step 1 links data to capability and prescribes what to collect and when to think. Its first two results are our papers, measured in simulation. They are the start of the roadmap, not the whole of it.</p></div>
 <div class="pubs">
-<article class="pub"><div class="media"><img src="media/how/1_segments.jpg" alt="An arm whose path is split into segments at each contact"></div><div class="t">
+<article class="pub"><div class="media"><img src="media/how/r_demand.jpg" alt="A Franka Panda loses a towel in free space, between two contacts, in simulation"></div><div class="t">
 <div class="m"><span class="chip am">Before training</span><span>Preprint</span></div>
 <h3>DEMAND · Most failures happen between contacts, not at them.</h3>
 <p>The robot’s own contacts split each task into segments. Familiarity at each segment onset forecasts success and the data a target needs, before any training.</p>
 <div class="k"><div><b>74–95%</b><span>of failures fall between contacts</span></div><div><b>53%</b><span>fewer training rounds</span></div></div></div></article>
-<article class="pub"><div class="media"><img src="media/how/3_events.jpg" alt="A humanoid pushes a box while a timeline marks planner calls at events"></div><div class="t">
+<article class="pub"><div class="media"><img src="media/how/r_seer.jpg" alt="A Unitree G1 humanoid carries a supply kit while the planner is called only on events, in simulation"></div><div class="t">
 <div class="m"><span class="chip bl">At deployment</span><span>Under review</span></div>
 <h3>SEER · Think when the world changes, not on a clock.</h3>
 <p>A state estimate calls a frozen planner only when a goal predicate changes, writes each confirmed event to text memory and filters every action chunk against constraints added at runtime.</p>
 <div class="k"><div><b>98.8%</b><span>of periodic calls repeat the subgoal</span></div><div><b>5–11×</b><span>fewer planner calls</span></div></div></div></article>
 </div>
-<div class="sub"><div><span class="label">How it works</span><h3>Five components, five robots.</h3></div><p class="small" data-simnote="Each clip is simulated. Overlays show what the component reads.">Each clip is simulated. Overlays show what the component reads.</p></div>
+<div class="sub"><div><span class="label">How it works</span><h3>Five components, four robots.</h3></div><p class="small" data-simnote="Each clip is simulated. Overlays show what the component reads.">Each clip is simulated. Overlays show what the component reads.</p></div>
 <div class="howp">
 <ol class="howlist" id="howlist" role="tablist" aria-label="Components"></ol>
 <div class="media stage" id="stage"><video id="howv" muted playsinline preload="metadata" aria-label="Simulated demonstration of the selected component"></video><span class="badge"><i></i><span id="howtag">Simulation</span></span><button class="play" id="howplay" type="button" aria-label="Pause">&#10074;&#10074;</button></div>
@@ -476,19 +476,15 @@ const CATS=[["arm","Arms"],["bi","Bimanual"],["hum","Humanoids"],["mob","Mobile"
    f is the clip used until that slot is delivered; a line without f appears once its slot is delivered.
    bodies: arm bi hum mob quad drone. settings: home factory logistics retail hospital agri construction aerial */
 const GAL=[
- {slot:"G11",c:"arm",s:"home",f:"",q:"Hover above the fruit bowl, then the cutting board.",r:"Franka Panda arm, home kitchen"},
+ {slot:"N1",c:"arm",s:"home",f:"n_panda",q:"Fold the towel.",r:"Franka Panda arm, home"},
+ {slot:"N2",c:"arm",s:"factory",f:"n_ur5e",q:"Insert the new connector.",r:"UR5e arm, electronics line"},
+ {slot:"N3",c:"bi",s:"logistics",f:"n_aloha",q:"Pick the new SKU into the tote.",r:"ALOHA, two arms, packing station"},
+ {slot:"N4",c:"hum",s:"hospital",f:"n_g1",q:"Deliver the supply kit to the bedside.",r:"Unitree G1 humanoid, hospital ward"},
+ {slot:"N5",c:"mob",s:"retail",f:"n_rby1",q:"Restock the middle shelf.",r:"RB-Y1 wheeled dual-arm, store aisle"},
+ {slot:"N6",c:"quad",s:"agri",f:"n_go2",q:"Walk the crop row.",r:"Unitree Go2 quadruped, farm"},
  {slot:"G9",c:"mob",s:"logistics",f:"",q:"Reach toward a box on the second shelf, then the first.",r:"TIAGo mobile manipulator, warehouse aisle"},
- {slot:"G10",c:"mob",s:"hospital",f:"",q:"Reach toward the medical kit on the bedside cart, then the tape.",r:"TIAGo mobile manipulator, hospital room"},
- {slot:"G13",c:"arm",s:"construction",f:"",q:"Hover above the hammer, then the pliers.",r:"UR5e arm, workshop bench"},
  {slot:"G12",c:"drone",s:"aerial",f:"",q:"Fly a slow inspection pass along the dam wall.",r:"Quadcopter, dam inspection"},
- {slot:"G7",c:"arm",s:"home",f:"",q:"Place the pot on the far left front edge of the table.",r:"WidowX 250 arm, toy kitchen"},
- {slot:"G8",c:"arm",s:"home",f:"",q:"Place the banana inside the drawer.",r:"WidowX 250 arm, tabletop with a drawer"},
- {slot:"G2",c:"bi",s:"",f:"2_aloha",q:"Pick up the cube and hand it to the other arm.",r:"ALOHA, two arms"},
- {slot:"G1",c:"arm",s:"",f:"1_ur5e",q:"Move the part from the cell to the tray.",r:"UR5e arm"},
- {slot:"G3",c:"hum",s:"",f:"3_g1",q:"Push the box onto the mark.",r:"Unitree G1 humanoid"},
- {slot:"G4",c:"mob",s:"",f:"4_rby1",q:"Set the cup down on the tray.",r:"RB-Y1 wheeled dual-arm"},
- {slot:"G5",c:"mob",s:"",f:"5_tidybot",q:"Move the block and keep clear of the vase.",r:"TidyBot mobile arm"},
- {slot:"G6",c:"drone",s:"",f:"6_drone",q:"Fly through both gates, then land.",r:"Skydio X2 drone"}];
+ {slot:"G7",c:"arm",s:"home",f:"",q:"Place the pot on the far left front edge of the table.",r:"WidowX 250 arm, toy kitchen"}];
 const CHAL=[
  ["01","Data is bought blind.","Collection is priced by the hour and by the episode. Nobody can say in advance which data will move a target capability, so teams collect, train, test and repeat.","$118","per hour of collected data, priced by input","media/chal/c1_blind.jpg","Silicon Valley Robotics Center, State of Robotics 2026"],
  ["02","Failures hide between contacts.","Policies fail in the free-space stretches between contacts, where demonstrations are thin. More data spread evenly barely reaches them.","74–95%","of failed rollouts fail between contacts","media/chal/c2_between.jpg","DEMAND, our paper"],
@@ -514,7 +510,7 @@ $("roles").innerHTML=ROLES.map(r=>`<div class="role"><span class="k" style="colo
 const SL={};                      /* delivered slots from media/slots.json (built by tools/build_slots.py) */
 const media=(dir,slot,fb)=>{const m=slot&&SL[slot];
  if(m)return{src:`media/${dir}/${slot}.mp4`,hd:m.hd?`media/${dir}/${slot}_1920.mp4`:"",poster:`media/${dir}/${slot}.jpg`,meta:m};
- return fb?{src:`media/${dir}/${fb}.mp4`,hd:"",poster:`media/${dir}/${fb}.jpg`,meta:null}:null};
+ return fb?{src:`media/${dir}/${fb}.mp4`,hd:/^(h\d|n_)/.test(fb)?`media/${dir}/${fb}_hd.mp4`:"",poster:`media/${dir}/${fb}.jpg`,meta:null}:null};
 /* the 1920 file goes to wide or high-density screens, decided from the element's real size */
 const pick=(v,md)=>md.hd&&(v.clientWidth||v.parentElement.clientWidth)*(window.devicePixelRatio||1)>1300?md.hd:md.src;
 const setPoster=(v,url)=>{v.parentElement.style.setProperty("--pst",`url("${url}")`);v.poster=url};
@@ -529,7 +525,7 @@ document.querySelectorAll("#items .item .im img").forEach(img=>{
  const base=img.getAttribute("src").replace(/\.jpg$/,"");
  const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");
  img.parentElement.style.setProperty("--pst",`url("${base}.jpg")`);img.replaceWith(v);
- autoClip(v,{src:base+".mp4",hd:"",poster:base+".jpg",meta:null});
+ autoClip(v,{src:base+".mp4",hd:base.includes("/chal/")?base+"_hd.mp4":"",poster:base+".jpg",meta:null});
 });
 
 /* ---------- one animation loop for overlays and progress bars, running only while something plays ---------- */
@@ -620,11 +616,11 @@ galbtn.addEventListener("click",()=>{open=true;galApply(true)});
 let howSel=()=>{};
 {
 const HOW=[
- {k:"DEMAND",b:"Split at contacts",p:"The robot’s own contacts cut each task into segments.",r:"UR5e arm",slot:"H1",f:"1_segments"},
- {k:"DEMAND",b:"Forecast the data",p:"Familiarity at each segment onset predicts success and the data a target needs.",r:"ALOHA, two arms",slot:"H2",f:"2_familiarity"},
- {k:"SEER",b:"Think on events",p:"A state estimate calls the planner when a goal predicate changes, not every second.",r:"Unitree G1 humanoid",slot:"H3",f:"3_events"},
- {k:"SEER",b:"Remember as text",p:"Each confirmed event becomes one line of memory the planner reads.",r:"RB-Y1 wheeled dual-arm",slot:"H4",f:"4_memory"},
- {k:"SEER",b:"Check every action",p:"Constraints added at runtime filter each action chunk, with a calibrated margin.",r:"TidyBot mobile arm",slot:"H5",f:"5_safety"}];
+ {k:"DEMAND",b:"Split at contacts",p:"The robot’s own contacts cut each task into segments.",r:"UR5e arm",slot:"H1",f:"h1_segments"},
+ {k:"DEMAND",b:"Forecast the data",p:"Familiarity at each segment onset predicts success and the data a target needs.",r:"ALOHA, two arms",slot:"H2",f:"h2_forecast"},
+ {k:"SEER",b:"Think on events",p:"A state estimate calls the planner when a goal predicate changes, not every second.",r:"Unitree G1 humanoid",slot:"H3",f:"h3_events"},
+ {k:"SEER",b:"Remember as text",p:"Each confirmed event becomes one line of memory the planner reads.",r:"Franka Panda arm",slot:"H4",f:"h4_memory"},
+ {k:"SEER",b:"Check every action",p:"Constraints added at runtime filter each action chunk, with a calibrated margin.",r:"UR5e arm",slot:"H5",f:"h5_safety"}];
 const list=$("howlist"),v=$("howv"),stage=$("stage"),tag=$("howtag"),pb=$("howplay"),hcap=$("howcap");
 list.innerHTML=HOW.map((h,i)=>`<li><button type="button" role="tab" aria-selected="false" data-i="${i}"><span class="n">${i+1}</span><span class="k" style="color:${h.k==="DEMAND"?"var(--a2)":"var(--a1)"}">${h.k}<small>${esc(h.r)}</small></span><b>${esc(h.b)}</b><p>${esc(h.p)}</p><span class="bar"><i></i></span></button></li>`).join("");
 const btns=[...list.querySelectorAll("button")];
