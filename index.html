@@ -360,12 +360,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <section id="research" class="band"><div class="wrap">
 <div class="sh"><div><span class="label">Research · Step 1</span><h2>Diagnose and refine: first results.</h2></div><p class="lead">Step 1 links data to capability and prescribes what to collect and when to think. Its first two results are our papers, measured in simulation. They are the start of the roadmap, not the whole of it.</p></div>
 <div class="pubs">
-<article class="pub"><div class="media"><img src="media/how/r_demand.jpg" alt="A Franka Panda loses a towel in free space, between two contacts, in simulation"></div><div class="t">
+<article class="pub"><div class="media"><img src="media/how/r_demand.jpg" alt="A Franka Panda loses a mug in free space, between two contacts, in simulation"></div><div class="t">
 <div class="m"><span class="chip am">Before training</span><span>Preprint</span></div>
 <h3>DEMAND · Most failures happen between contacts, not at them.</h3>
 <p>The robot’s own contacts split each task into segments. Familiarity at each segment onset forecasts success and the data a target needs, before any training.</p>
 <div class="k"><div><b>74–95%</b><span>of failures fall between contacts</span></div><div><b>53%</b><span>fewer training rounds</span></div></div></div></article>
-<article class="pub"><div class="media"><img src="media/how/r_seer.jpg" alt="A Unitree G1 humanoid carries a supply kit while the planner is called only on events, in simulation"></div><div class="t">
+<article class="pub"><div class="media"><img src="media/how/r_seer.jpg" alt="A Unitree Go2 stops at an off-range gauge and the planner is called on that event, in simulation"></div><div class="t">
 <div class="m"><span class="chip bl">At deployment</span><span>Under review</span></div>
 <h3>SEER · Think when the world changes, not on a clock.</h3>
 <p>A state estimate calls a frozen planner only when a goal predicate changes, writes each confirmed event to text memory and filters every action chunk against constraints added at runtime.</p>
@@ -619,7 +619,7 @@ const HOW=[
  {k:"DEMAND",b:"Split at contacts",p:"The robot’s own contacts cut each task into segments.",r:"UR5e arm",slot:"H1",f:"h1_segments"},
  {k:"DEMAND",b:"Forecast the data",p:"Familiarity at each segment onset predicts success and the data a target needs.",r:"ALOHA, two arms",slot:"H2",f:"h2_forecast"},
  {k:"SEER",b:"Think on events",p:"A state estimate calls the planner when a goal predicate changes, not every second.",r:"Unitree G1 humanoid",slot:"H3",f:"h3_events"},
- {k:"SEER",b:"Remember as text",p:"Each confirmed event becomes one line of memory the planner reads.",r:"Franka Panda arm",slot:"H4",f:"h4_memory"},
+ {k:"SEER",b:"Remember as text",p:"Each confirmed event becomes one line of memory the planner reads.",r:"RB-Y1 wheeled dual-arm",slot:"H4",f:"h4_memory"},
  {k:"SEER",b:"Check every action",p:"Constraints added at runtime filter each action chunk, with a calibrated margin.",r:"UR5e arm",slot:"H5",f:"h5_safety"}];
 const list=$("howlist"),v=$("howv"),stage=$("stage"),tag=$("howtag"),pb=$("howplay"),hcap=$("howcap");
 list.innerHTML=HOW.map((h,i)=>`<li><button type="button" role="tab" aria-selected="false" data-i="${i}"><span class="n">${i+1}</span><span class="k" style="color:${h.k==="DEMAND"?"var(--a2)":"var(--a1)"}">${h.k}<small>${esc(h.r)}</small></span><b>${esc(h.b)}</b><p>${esc(h.p)}</p><span class="bar"><i></i></span></button></li>`).join("");
