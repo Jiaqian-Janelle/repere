@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "headline": "Capital is running ahead of robot revenue.",
   "lead": "Chip revenue is real and still rising. Robots are funded ahead of their sales. Video generation is becoming a business. Core numbers only, each with its source and date.",
   "cards": [
@@ -27,18 +27,19 @@
           468,
           515,
           512,
-          587
+          587,
+          562
         ],
-        "aria": "TSMC monthly revenue, January to October 2026, rising to a record in October",
-        "label": "TSMC revenue, Oct 2026: NT$586.9B, a record, +59.7% YoY",
-        "source": "TSMC revenue report · 10 Nov 2026",
-        "url": "https://pr.tsmc.com/english/news/3349"
+        "aria": "TSMC monthly revenue, January to November 2026; November eased from October's record",
+        "label": "TSMC revenue, Nov 2026: NT$561.9B, +63.5% YoY, 4.3% below October's record",
+        "source": "TSMC revenue report · 10 Dec 2026",
+        "url": "https://pr.tsmc.com/system/files/newspdf/attachment/cb363a5a49f87b4a8f2c40fc1f2848b6c2271651/November%202026%20(E)_final_wmn.pdf"
       },
       "foot": [
         {
-          "k": "TSMC revenue, Jan–Oct, YoY",
-          "v": "+43.3%",
-          "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000796/tsm-revenue20261110.htm"
+          "k": "TSMC revenue, Jan–Nov, YoY",
+          "v": "+45.3%",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm"
         }
       ]
     },
@@ -151,23 +152,23 @@
     {
       "sector": "Chips",
       "color": "blue",
-      "text": "US prosecutors in New York unsealed new charges against three executives accused of routing servers built with Nvidia GPUs to China on behalf of the cloud firm Megaspeed and its customers. Nvidia itself is not accused.",
-      "source": "Fortune · 8 Dec",
-      "url": "https://fortune.com/2026/12/08/doj-charges-chinese-tech-executives-in-nvidia-chip-smuggling-scheme-involving-megaspeed/"
+      "text": "TSMC booked NT$561.9B of revenue in November, 63.5% more than a year earlier and its best November yet, though 4.3% below October's record. Sales for January to November are up 45.3%.",
+      "source": "TSMC 6-K filing · 10 Dec",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm"
     },
     {
       "sector": "Robots",
       "color": "teal",
-      "text": "Asylon Robotics won a multi-million-dollar US Air Force SBIR contract to put Agility's Digit humanoid to work on aircraft inspections at Robins Air Force Base, alongside its drones and robot dogs, over 18 months.",
-      "source": "The Robot Report · 3 Dec",
-      "url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/"
+      "text": "Seattle start-up Reflection Robotics came out of stealth with RM-1, a model meant to teach standard robot arms precision electronics assembly from one hand-guided demonstration plus a short automated data run. It reports about 99% success in its own assembly tests and a $12M seed round co-led by Cota Capital and Fusion Fund.",
+      "source": "AI.info, citing the company · 10 Dec",
+      "url": "https://ai.info/news/reflection-robotics-rm-1-factory-robots"
     },
     {
       "sector": "Our segment",
       "color": "acc",
-      "text": "Robot-data supplier Mecka raised a $126M Series C led by Lightspeed at a $1.4B valuation, two months after its $60M Series B. It records people doing real tasks with its own sensor kits and plans to move into model training and evaluation for customers.",
-      "source": "The AI Insider · 9 Dec",
-      "url": "https://theaiinsider.tech/2026/12/09/mecka-raises-126m-in-series-c-funding-at-1-4b-valuation-to-expand-robotics-data-business/"
+      "text": "Vound AI, a new start-up that sells first-person video of skilled work, with labels and quality checks, as training data for general-purpose robots, filed an SEC Form D showing about $15M raised from 38 investors. No lead investor was named.",
+      "source": "SEC Form D, via AI Brief · 10 Dec",
+      "url": "https://dailyaibrief.com/news/vound-ai-raises-15-million-robot-training-data-ENoszKQ8"
     }
   ],
   "method": "Each figure was checked against the original release or filing, or against two independent reports; vendor benchmarks and estimates are labelled, and where trackers disagree we show a range. Every figure carries its own date. Last full check: 6 Dec 2026. Not investment advice.",
@@ -222,15 +223,14 @@
         "tag": "Per GPU-hour",
         "color": "acc",
         "main": {
-          "value": "$2.96",
-          "label": "H100 SXM rental index, 7 Dec 2026",
+          "value": "$2.98",
+          "label": "H100 SXM rental index, 8 Dec 2026",
           "source": "Ornn Compute Price Index",
           "url": "https://dashboard.ornnai.com"
         },
         "viz": {
           "type": "spark",
           "points": [
-            2.85,
             2.65,
             2.67,
             3.0,
@@ -289,7 +289,8 @@
             3.03,
             2.84,
             2.85,
-            2.96
+            2.96,
+            2.98
           ],
           "aria": "H100 rental price, last 60 days, between $2.65 and $3.53 an hour",
           "label": "Last 60 days: $2.65 to $3.53 an hour"
@@ -297,7 +298,7 @@
         "foot": [
           {
             "k": "Versus 30 days ago",
-            "v": "−4.5%",
+            "v": "−11.6%",
             "tone": "down"
           }
         ]
@@ -308,8 +309,8 @@
         "tag": "Last 90 days",
         "color": "acc",
         "main": {
-          "value": "$373M",
-          "label": "Six robot-data rounds since 7 Oct, including $21M of venture debt; not a full count",
+          "value": "$388M",
+          "label": "Seven robot-data rounds since 7 Oct, including $21M of venture debt; not a full count",
           "source": "Company announcements, via TechCrunch and others",
           "url": "https://techcrunch.com/2026/11/18/accel-backs-indias-humyn-labs-to-supply-training-data-needed-by-u-s-robotics-ai-developers/"
         },
@@ -340,6 +341,10 @@
             {
               "k": "Mecka · Series C",
               "v": "$126M · 8 Dec"
+            },
+            {
+              "k": "Vound AI · Form D",
+              "v": "$15M · 9 Dec"
             }
           ]
         }
