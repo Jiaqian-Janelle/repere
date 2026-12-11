@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "headline": "Capital is running ahead of robot revenue.",
   "lead": "Chip revenue is real and still rising. Robots are funded ahead of their sales. Video generation is becoming a business. Core numbers only, each with its source and date.",
   "cards": [
@@ -152,23 +152,23 @@
     {
       "sector": "Chips",
       "color": "blue",
-      "text": "TSMC booked NT$561.9B of revenue in November, 63.5% more than a year earlier and its best November yet, though 4.3% below October's record. Sales for January to November are up 45.3%.",
-      "source": "TSMC 6-K filing · 10 Dec",
-      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm"
+      "text": "Nvidia told a closed House Intelligence Committee hearing that it plans to lease, not sell, its newest complete AI systems to regional cloud providers abroad and keep ownership for their whole working life. It would verify where each system sits through inspections and fleet data, and require providers to name end users and hold any needed US export licences.",
+      "source": "Axios · 10 Dec",
+      "url": "https://www.axios.com/2026/12/10/nvidia-jensen-huang-congress-chip-diversion"
     },
     {
       "sector": "Robots",
       "color": "teal",
-      "text": "Seattle start-up Reflection Robotics came out of stealth with RM-1, a model meant to teach standard robot arms precision electronics assembly from one hand-guided demonstration plus a short automated data run. It reports about 99% success in its own assembly tests and a $12M seed round co-led by Cota Capital and Fusion Fund.",
-      "source": "AI.info, citing the company · 10 Dec",
-      "url": "https://ai.info/news/reflection-robotics-rm-1-factory-robots"
+      "text": "Slip Robotics, an Atlanta-area maker of robots that load and unload truck trailers, has raised a $60M Series C, its chief executive said. The company rents its robots as a service; its previous round was $28M in December 2024.",
+      "source": "Axios Pro, citing the CEO · 9 Dec",
+      "url": "https://www.axios.com/pro/supply-chain-deals/2026/12/09/slip-robotics-60m-fundraise-truck-loading-robots"
     },
     {
       "sector": "Our segment",
       "color": "acc",
-      "text": "Vound AI, a new start-up that sells first-person video of skilled work, with labels and quality checks, as training data for general-purpose robots, filed an SEC Form D showing about $15M raised from 38 investors. No lead investor was named.",
-      "source": "SEC Form D, via AI Brief · 10 Dec",
-      "url": "https://dailyaibrief.com/news/vound-ai-raises-15-million-robot-training-data-ENoszKQ8"
+      "text": "LatentWorlds, based in Delft and Zurich, raised a $31M seed round led by Northzone for a data platform that collects robot and sensor data, turns it into training sets, and supports model training and evaluation. It names no customers yet.",
+      "source": "LatentWorlds release, Business Wire · 9 Dec",
+      "url": "https://www.businesswire.com/news/home/20261209071256/en/"
     }
   ],
   "method": "Each figure was checked against the original release or filing, or against two independent reports; vendor benchmarks and estimates are labelled, and where trackers disagree we show a range. Every figure carries its own date. Last full check: 6 Dec 2026. Not investment advice.",
@@ -223,15 +223,14 @@
         "tag": "Per GPU-hour",
         "color": "acc",
         "main": {
-          "value": "$2.98",
-          "label": "H100 SXM rental index, 8 Dec 2026",
+          "value": "$2.90",
+          "label": "H100 SXM rental index, 9 Dec 2026",
           "source": "Ornn Compute Price Index",
           "url": "https://dashboard.ornnai.com"
         },
         "viz": {
           "type": "spark",
           "points": [
-            2.65,
             2.67,
             3.0,
             3.19,
@@ -290,15 +289,16 @@
             2.84,
             2.85,
             2.96,
-            2.98
+            2.98,
+            2.9
           ],
-          "aria": "H100 rental price, last 60 days, between $2.65 and $3.53 an hour",
-          "label": "Last 60 days: $2.65 to $3.53 an hour"
+          "aria": "H100 rental price, last 60 days, between $2.67 and $3.53 an hour",
+          "label": "Last 60 days: $2.67 to $3.53 an hour"
         },
         "foot": [
           {
             "k": "Versus 30 days ago",
-            "v": "−11.6%",
+            "v": "−12.1%",
             "tone": "down"
           }
         ]
@@ -309,8 +309,8 @@
         "tag": "Last 90 days",
         "color": "acc",
         "main": {
-          "value": "$388M",
-          "label": "Seven robot-data rounds since 7 Oct, including $21M of venture debt; not a full count",
+          "value": "$419M",
+          "label": "Eight robot-data and tooling rounds since 7 Oct, including $21M of venture debt; not a full count",
           "source": "Company announcements, via TechCrunch and others",
           "url": "https://techcrunch.com/2026/11/18/accel-backs-indias-humyn-labs-to-supply-training-data-needed-by-u-s-robotics-ai-developers/"
         },
@@ -345,6 +345,10 @@
             {
               "k": "Vound AI · Form D",
               "v": "$15M · 9 Dec"
+            },
+            {
+              "k": "LatentWorlds · Seed",
+              "v": "$31M · 9 Dec"
             }
           ]
         }
