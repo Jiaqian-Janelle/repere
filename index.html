@@ -116,12 +116,37 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 .hero .film{margin-top:clamp(48px,6vw,72px);aspect-ratio:16/9}
 .hero .cap{display:flex;justify-content:space-between;gap:16px;padding:14px 2px 0;color:var(--mute);font-size:var(--fs-small)}
 @media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+.xp{margin-top:clamp(36px,4.5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1.05fr);gap:14px;align-items:stretch}
+.xp .xc{position:relative;padding:24px 24px 22px;border-radius:var(--rl);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.xp .xk{font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
+.xp .xk i{width:22px;height:2px;border-radius:2px;background:var(--xc)}
+.xp h3{font-size:21px;line-height:1.25}
+.xp p{color:var(--mute);font-size:15px}
+.xp .plus{align-self:center;font-size:26px;color:var(--mute);font-weight:300}
+.xp .xo{background:transparent;border-color:var(--line2)}
+.xp .xo h3{font-size:22px}
+.xp .xo p{color:var(--soft)}
+.xp svg{width:100%;height:auto;max-width:260px;display:block;margin-top:auto}
+.xp .base{fill:var(--g-base,#7f9cc9);opacity:.85;transform-origin:left;transform:scaleX(0);animation:xpGrow 1.2s var(--ease) .2s forwards}
+.xp .peak{fill:var(--g-peak,#c9a46a);transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:xpRise .9s var(--ease) 1s forwards}
+.xp .peak:nth-of-type(2){animation-delay:1.3s}.xp .peak:nth-of-type(3){animation-delay:1.6s}
+.xp .tl{font-size:10px;fill:var(--mute);letter-spacing:.04em;opacity:0;animation:xpFade .6s var(--ease) 2.2s forwards}
+@keyframes xpGrow{to{transform:scaleX(1)}}@keyframes xpRise{to{transform:scaleY(1)}}@keyframes xpFade{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.xp .base,.xp .peak,.xp .tl{animation:none;transform:none;opacity:1}}
+@media(max-width:980px){.xp{grid-template-columns:minmax(0,1fr)}.xp .plus{justify-self:center;padding:0}}
 </style>
 <section id="top" class="hero"><div class="wrap">
 <div class="top">
 <div><span class="label">Repère Robotics</span><h1>Learning machines that know what they need.</h1></div>
-<div class="side"><p class="lead">Our first product is Capability Intelligence Infrastructure for Robotics. It tells a robot team what the robot is missing, which data to collect next and where to spend compute. The longer goal is a new end-to-end intelligent robotics system, built from the hardware up.</p>
+<div class="side"><p class="lead">A Repère machine learns the way an expert does: general capability that carries across robots, tasks and scenes, and expertise in the job in front of it. Our first product, Capability Intelligence Infrastructure for Robotics, tells a robot team which of the two is missing, which data to collect next and where to spend compute.</p>
 <div class="cta"><a class="btn p" href="#product">See the product</a><a class="btn" href="#robots">Watch the robots</a></div></div>
+</div>
+<div class="xp" aria-label="How a learning machine becomes an expert">
+<div class="xc" style="--xc:#7f9cc9"><span class="xk"><i></i>General capability</span><h3>Learns what every robot shares.</h3><p>Seeing objects, reaching, grasping, handling contact and recovering from a slip. Learned from broad data, open datasets, human video and simulation, it carries across bodies, tasks and scenes.</p></div>
+<div class="plus" aria-hidden="true">+</div>
+<div class="xc" style="--xc:#c9a46a"><span class="xk"><i></i>Task expertise</span><h3>Masters the job at hand.</h3><p>The exact sequence, tolerance, timing and fixes of one job, such as inserting a connector or restocking a shelf. Learned from targeted data at the segments where the robot fails, it is measured by success and cycle time on that job.</p></div>
+<div class="xc xo"><span class="xk">The learning machine</span><h3>Like an expert, it knows which one it is missing.</h3><p>Capability intelligence tags every gap as general or task-specific, then spends data and compute on that gap first.</p>
+<svg viewBox="0 0 260 92" role="img" aria-label="A broad base of general capability with task expertise rising from it"><rect class="peak" x="34" y="14" width="26" height="52" rx="4"/><rect class="peak" x="114" y="26" width="26" height="40" rx="4"/><rect class="peak" x="194" y="8" width="26" height="58" rx="4"/><rect class="base" x="4" y="68" width="252" height="14" rx="4"/><text class="tl" x="4" y="90">general capability</text><text class="tl" x="256" y="90" text-anchor="end">task expertise on top</text></svg></div>
 </div>
 <div class="media film"><video id="herov" muted loop playsinline preload="metadata" poster="media/film/repere_vision.jpg" src="media/film/repere_vision.mp4" aria-label="Repère vision film: one learning loop across home, manufacturing, logistics and healthcare robots, in simulation"></video></div>
 <div class="cap"><span>One learning loop, four deployments. Franka Panda, UR5e, ALOHA and Unitree G1</span><span data-simnote="All clips on this page are simulated">All clips on this page are simulated</span></div>
@@ -144,7 +169,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offse
 <p class="lead">A layer that sits beside a robot team’s training stack and answers three questions before the next dollar is spent.</p>
 <p class="note">The larger system vision stays. This is where it starts, with something a robot team can use this quarter.</p></div>
 <div class="qs">
-<article class="q"><span class="n">Q1</span><div><h3>What is my robot missing?</h3><p>A diagnosis of which capabilities fail, at which stage of a task, and why, read from the robot’s own rollouts.</p></div></article>
+<article class="q"><span class="n">Q1</span><div><h3>What is my robot missing?</h3><p>A diagnosis of which capabilities fail, at which stage of a task, and why, read from the robot’s own rollouts, and whether each gap is general or specific to the task.</p></div></article>
 <article class="q"><span class="n">Q2</span><div><h3>What data should I collect next?</h3><p>A ranked recipe of the demonstrations and conditions most likely to close each gap, instead of collecting more of everything.</p></div></article>
 <article class="q"><span class="n">Q3</span><div><h3>Where should I spend my compute budget?</h3><p>A plan for training and inference compute that goes to the moments and models where it moves capability most.</p></div></article>
 </div>
@@ -684,7 +709,7 @@ new ResizeObserver(()=>requestAnimationFrame(draw)).observe(rmap);
 new IntersectionObserver(es=>es.forEach(e=>rmap.classList.toggle("on",e.isIntersecting))).observe(rmap);   /* the arrows only move on screen */
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
-reveal(document.querySelectorAll(".hero .top>*,.hero .film,.hero .cap,.sh,.prod .intro,.q,.s3,.chal .lead-col>*,.item,.cats,.st3,.rmap,.pub,.sub,.howp,.gain,#mcards,.msig,.mfoot,.founder,.role,.contact .row>*"));
+reveal(document.querySelectorAll(".hero .top>*,.xp .xc,.hero .film,.hero .cap,.sh,.prod .intro,.q,.s3,.chal .lead-col>*,.item,.cats,.st3,.rmap,.pub,.sub,.howp,.gain,#mcards,.msig,.mfoot,.founder,.role,.contact .row>*"));
 }
 </script>
 <script src="market/snapshot.js"></script>
