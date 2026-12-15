@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "headline": "Capital is running ahead of robot revenue.",
   "lead": "Chip revenue is real and still rising. Robots are funded ahead of their sales. Video generation is becoming a business. Core numbers only, each with its source and date.",
   "cards": [
@@ -152,23 +152,23 @@
     {
       "sector": "Chips",
       "color": "blue",
-      "text": "Chip shares won back part of Thursday's losses on 11 December. Broadcom closed 8.7% higher after quarterly revenue of $35.4B, up 97% on a year earlier, and a $38.7B forecast for the next quarter; Nvidia added 1.6% and the Nasdaq Composite 1.1%.",
-      "source": "Motley Fool market close · 11 Dec",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-on-better-than-expected-fiscal-q4-results-and-raised-ai-guidance/"
+      "text": "Chip stocks led US shares lower again on 14 December, after a brief Friday rebound. The S&P 500 and Nasdaq Composite each fell about 1.2%, and Nvidia dropped between 1.8% and 3.1% depending on the report, ending close to its 52-week low, as probes into its export-control compliance set out in its delayed quarterly filing stayed in focus.",
+      "source": "ETF.net and The Bay Area Brief market closes · 14 Dec",
+      "url": "https://etf.net/news/stocks-fall-on-ai-bank-worries-2026-12-14"
     },
     {
       "sector": "Robots",
       "color": "teal",
-      "text": "Overland AI, which makes self-driving ground vehicles for the US Army and Marine Corps, closed a $360M Series B ($300M equity led by Benchmark plus $60M of venture debt) at a $1.5B valuation. It plans a high-volume factory to more than double output.",
-      "source": "GeekWire and SiliconANGLE, citing the company · 8 Dec",
-      "url": "https://geekwire.com/2026/overland-ai-raises-360m-to-hit-1-5b-valuation-as-it-plans-new-factory-for-autonomous-military-vehicles"
+      "text": "Black Forest Labs, the German maker of the FLUX image and video models, bought Zurich's mimic robotics, which builds dexterous robot hands and the video-action models that drive them, in a deal tech.eu describes as nine figures. More than 60 staff join a new robotics unit; mimic's systems have been tested and deployed at Audi.",
+      "source": "tech.eu and The Robot Report · 10 Dec",
+      "url": "https://tech.eu/2026/12/10/black-forest-labs-buys-mimic-robotics-in-a-nine-figure-deal/"
     },
     {
       "sector": "Our segment",
       "color": "acc",
-      "text": "Robotics Center's first annual Index counts 62,365 new public robot datasets in LeRobot format from January to 5 December, against 25,363 in all of 2025. Four of the five largest disclosed pretraining sets were recorded from people rather than robots, and the report drops its earlier per-hour data-cost estimate because it could not be rebuilt from transaction records.",
-      "source": "Robotics Center Index 2026 · 7 Dec",
-      "url": "https://www.roboticscenter.ai/rc-index/2026/summary"
+      "text": "Shenzhen's Daimeng Robotics, which sells visual-tactile sensors and a force-feedback teleoperation rig for collecting robot training data, closed a strategic round of several hundred million yuan (exact amount not disclosed). It says the money goes to a tactile foundation model and to physical-AI data infrastructure.",
+      "source": "NetEase Tech; Jiemian agrees · 14 Dec",
+      "url": "https://www.163.com/tech/article/LE3T5VV400098IEO.html"
     }
   ],
   "method": "Each figure was checked against the original release or filing, or against two independent reports; vendor benchmarks and estimates are labelled, and where trackers disagree we show a range. Every figure carries its own date. Last full check: 14 Dec 2026. Not investment advice.",
@@ -211,15 +211,14 @@
         "tag": "Per GPU-hour",
         "color": "acc",
         "main": {
-          "value": "$3.02",
-          "label": "H100 SXM rental index, 12 Dec 2026",
+          "value": "$2.85",
+          "label": "H100 SXM rental index, 13 Dec 2026",
           "source": "Ornn Compute Price Index",
           "url": "https://dashboard.ornnai.com"
         },
         "viz": {
           "type": "spark",
           "points": [
-            3.27,
             2.93,
             2.8,
             2.8,
@@ -278,7 +277,8 @@
             2.9,
             2.93,
             2.8,
-            3.02
+            3.02,
+            2.85
           ],
           "aria": "H100 rental price, last 60 days, between $2.78 and $3.53 an hour",
           "label": "Last 60 days: $2.78 to $3.53 an hour"
@@ -286,7 +286,7 @@
         "foot": [
           {
             "k": "Versus 30 days ago",
-            "v": "−10.9%",
+            "v": "−13.4%",
             "tone": "down"
           }
         ]
