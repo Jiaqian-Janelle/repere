@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "headline": "Capital is running ahead of robot revenue.",
   "lead": "Chip revenue is real and still rising. Robots are funded ahead of their sales. Video generation is becoming a business. Core numbers only, each with its source and date.",
   "cards": [
@@ -152,23 +152,23 @@
     {
       "sector": "Chips",
       "color": "blue",
-      "text": "Chip stocks led US shares lower again on 14 December, after a brief Friday rebound. The S&P 500 and Nasdaq Composite each fell about 1.2%, and Nvidia dropped between 1.8% and 3.1% depending on the report, ending close to its 52-week low, as probes into its export-control compliance set out in its delayed quarterly filing stayed in focus.",
-      "source": "ETF.net and The Bay Area Brief market closes · 14 Dec",
-      "url": "https://etf.net/news/stocks-fall-on-ai-bank-worries-2026-12-14"
+      "text": "Nvidia fell about 3.6% on 15 December and closed just above $119, its lowest close since May 2025, after Reuters reported that it had told Chinese customers it was pausing shipments of several AI chips that are allowed under US export rules. Nvidia had not commented. AMD and Broadcom rose against the trend, while the S&P 500 slipped 1.3% and the Dow erased its gains for the year.",
+      "source": "Motley Fool market close, citing Reuters · 15 Dec",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-why-nvidia-stock-plunged-today-as-amd-and-broadcom-bucked-the-semiconductor-sell-off/"
     },
     {
       "sector": "Robots",
       "color": "teal",
-      "text": "Black Forest Labs, the German maker of the FLUX image and video models, bought Zurich's mimic robotics, which builds dexterous robot hands and the video-action models that drive them, in a deal tech.eu describes as nine figures. More than 60 staff join a new robotics unit; mimic's systems have been tested and deployed at Audi.",
-      "source": "tech.eu and The Robot Report · 10 Dec",
-      "url": "https://tech.eu/2026/12/10/black-forest-labs-buys-mimic-robotics-in-a-nine-figure-deal/"
+      "text": "Agility Robotics will show a prototype of its next humanoid, Digit 5, at CES in January, with early access planned for the first half of 2027 and general availability by year end. The company says it already holds more than $300 million in multiyear orders for the model, tied to contract milestones, from customers including GXO, Schaeffler and Toyota's Canadian plant.",
+      "source": "Agility Robotics release · 15 Dec",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3421416/0/en/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027.html"
     },
     {
       "sector": "Our segment",
       "color": "acc",
-      "text": "Shenzhen's Daimeng Robotics, which sells visual-tactile sensors and a force-feedback teleoperation rig for collecting robot training data, closed a strategic round of several hundred million yuan (exact amount not disclosed). It says the money goes to a tactile foundation model and to physical-AI data infrastructure.",
-      "source": "NetEase Tech; Jiemian agrees · 14 Dec",
-      "url": "https://www.163.com/tech/article/LE3T5VV400098IEO.html"
+      "text": "Aktoria Robotics, a San Francisco company with an operations site in India, raised a $6 million seed round led by Accel. Its operators remotely run arms, mobile manipulators and humanoids through live shifts in working facilities, and it sells the recordings, including the moments a person has to step in when the robot fails, as training data.",
+      "source": "Business Standard; Dealroom agrees · 15 Dec",
+      "url": "https://www.business-standard.com/companies/start-ups/aktoria-raises-6-million-to-scale-real-world-data-collection-for-robots-126121501330_1.html"
     }
   ],
   "method": "Each figure was checked against the original release or filing, or against two independent reports; vendor benchmarks and estimates are labelled, and where trackers disagree we show a range. Every figure carries its own date. Last full check: 14 Dec 2026. Not investment advice.",
@@ -211,15 +211,14 @@
         "tag": "Per GPU-hour",
         "color": "acc",
         "main": {
-          "value": "$2.85",
-          "label": "H100 SXM rental index, 13 Dec 2026",
+          "value": "$2.71",
+          "label": "H100 SXM rental index, 14 Dec 2026",
           "source": "Ornn Compute Price Index",
           "url": "https://dashboard.ornnai.com"
         },
         "viz": {
           "type": "spark",
           "points": [
-            2.93,
             2.8,
             2.8,
             2.81,
@@ -278,15 +277,16 @@
             2.93,
             2.8,
             3.02,
-            2.85
+            2.85,
+            2.71
           ],
-          "aria": "H100 rental price, last 60 days, between $2.78 and $3.53 an hour",
-          "label": "Last 60 days: $2.78 to $3.53 an hour"
+          "aria": "H100 rental price, last 60 days, between $2.71 and $3.53 an hour",
+          "label": "Last 60 days: $2.71 to $3.53 an hour"
         },
         "foot": [
           {
             "k": "Versus 30 days ago",
-            "v": "−13.4%",
+            "v": "−15.0%",
             "tone": "down"
           }
         ]
@@ -297,8 +297,8 @@
         "tag": "Last 90 days",
         "color": "acc",
         "main": {
-          "value": "$419M",
-          "label": "Eight robot-data and tooling rounds since 7 Oct, including $21M of venture debt; not a full count",
+          "value": "$425M",
+          "label": "Nine robot-data and tooling rounds since 7 Oct, including $21M of venture debt; not a full count",
           "source": "Company announcements, via TechCrunch and others",
           "url": "https://techcrunch.com/2026/11/18/accel-backs-indias-humyn-labs-to-supply-training-data-needed-by-u-s-robotics-ai-developers/"
         },
@@ -337,6 +337,10 @@
             {
               "k": "LatentWorlds · Seed",
               "v": "$31M · 9 Dec"
+            },
+            {
+              "k": "Aktoria · Seed",
+              "v": "$6M · 15 Dec"
             }
           ]
         }
