@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "headline": "Capital is running ahead of robot revenue.",
   "lead": "Chip revenue is real and still rising. Robots are funded ahead of their sales. Video generation is becoming a business. Core numbers only, each with its source and date.",
   "cards": [
@@ -130,8 +130,12 @@
       },
       "list": {
         "title": "Largest recent rounds",
-        "url": "https://www.therobotreport.com/agile-robots-raises-500m-to-increase-production-capacity/",
+        "url": "https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/",
         "rows": [
+          {
+            "k": "Physical Intelligence",
+            "v": "$1.5B · 16 Dec"
+          },
           {
             "k": "Zipline",
             "v": "$1.5B · 5 Nov"
@@ -139,10 +143,6 @@
           {
             "k": "UFORCE",
             "v": "$700M · 12 Nov"
-          },
-          {
-            "k": "Agile Robots",
-            "v": "$500M · 12 Nov"
           }
         ]
       }
@@ -152,23 +152,23 @@
     {
       "sector": "Chips",
       "color": "blue",
-      "text": "Nvidia fell about 3.6% on 15 December and closed just above $119, its lowest close since May 2025, after Reuters reported that it had told Chinese customers it was pausing shipments of several AI chips that are allowed under US export rules. Nvidia had not commented. AMD and Broadcom rose against the trend, while the S&P 500 slipped 1.3% and the Dow erased its gains for the year.",
-      "source": "Motley Fool market close, citing Reuters · 15 Dec",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-why-nvidia-stock-plunged-today-as-amd-and-broadcom-bucked-the-semiconductor-sell-off/"
+      "text": "Chip stocks bounced back on 16 December. Nvidia gained 3.4% to close at $123.28, while AMD rose 9.3% and Broadcom 3.1%. The lift came after Chinese state media said Washington and Beijing had agreed to work together on semiconductors following a Trump–Xi dinner; the readout named no specific chips, and the White House had not published its own account.",
+      "source": "Motley Fool market close; Yahoo Finance agrees · 16 Dec",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-on-expanded-chip-exports/"
     },
     {
       "sector": "Robots",
       "color": "teal",
-      "text": "Agility Robotics will show a prototype of its next humanoid, Digit 5, at CES in January, with early access planned for the first half of 2027 and general availability by year end. The company says it already holds more than $300 million in multiyear orders for the model, tied to contract milestones, from customers including GXO, Schaeffler and Toyota's Canadian plant.",
-      "source": "Agility Robotics release · 15 Dec",
-      "url": "https://www.globenewswire.com/news-release/2026/12/15/3421416/0/en/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027.html"
+      "text": "In its first business update as a listed company, Agility Robotics said the customers and prospects in its early-access programme grew from 30 to 40 since October and that it signed eight new facility deployments this year. On the call it said it expects about $183 million of 2026 expenses with negligible revenue, and put the first Digit 5 units at about $150,000 each to build, falling toward $30,000 at 10,000 units a year, according to The Robot Report.",
+      "source": "Agility Robotics release; call figures via The Robot Report · 16 Dec",
+      "url": "https://www.globenewswire.com/news-release/2026/12/16/3423124/0/en/agility-robotics-highlights-growing-commercial-momentum-and-advances-in-physical-ai.html"
     },
     {
       "sector": "Our segment",
       "color": "acc",
-      "text": "Aktoria Robotics, a San Francisco company with an operations site in India, raised a $6 million seed round led by Accel. Its operators remotely run arms, mobile manipulators and humanoids through live shifts in working facilities, and it sells the recordings, including the moments a person has to step in when the robot fails, as training data.",
-      "source": "Business Standard; Dealroom agrees · 15 Dec",
-      "url": "https://www.business-standard.com/companies/start-ups/aktoria-raises-6-million-to-scale-real-world-data-collection-for-robots-126121501330_1.html"
+      "text": "Physical Intelligence closed a $1.5 billion round at a $20.6 billion valuation, led by existing backers Avenir and Lux Capital, bringing its total raised to about $3.5 billion. The same day it showed π1, an 8-billion-parameter robot model trained on text, images and video together with data from people teleoperating real robots. Both reports say the company uses its hardware partnerships mainly to gather more of that data.",
+      "source": "SiliconANGLE; Forbes agrees · 16 Dec",
+      "url": "https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/"
     }
   ],
   "method": "Each figure was checked against the original release or filing, or against two independent reports; vendor benchmarks and estimates are labelled, and where trackers disagree we show a range. Every figure carries its own date. Last full check: 14 Dec 2026. Not investment advice.",
@@ -211,15 +211,14 @@
         "tag": "Per GPU-hour",
         "color": "acc",
         "main": {
-          "value": "$2.71",
-          "label": "H100 SXM rental index, 14 Dec 2026",
+          "value": "$2.73",
+          "label": "H100 SXM rental index, 15 Dec 2026",
           "source": "Ornn Compute Price Index",
           "url": "https://dashboard.ornnai.com"
         },
         "viz": {
           "type": "spark",
           "points": [
-            2.8,
             2.8,
             2.81,
             2.99,
@@ -278,7 +277,8 @@
             2.8,
             3.02,
             2.85,
-            2.71
+            2.71,
+            2.73
           ],
           "aria": "H100 rental price, last 60 days, between $2.71 and $3.53 an hour",
           "label": "Last 60 days: $2.71 to $3.53 an hour"
@@ -286,7 +286,7 @@
         "foot": [
           {
             "k": "Versus 30 days ago",
-            "v": "−15.0%",
+            "v": "−10.8%",
             "tone": "down"
           }
         ]
