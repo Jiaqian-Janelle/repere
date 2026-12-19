@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "headline": "Capital is running ahead of robot revenue.",
   "lead": "Chip revenue is real and still rising. Robots are funded ahead of their sales. Video generation is becoming a business. Core numbers only, each with its source and date.",
   "cards": [
@@ -152,23 +152,23 @@
     {
       "sector": "Chips",
       "color": "blue",
-      "text": "Micron reported record revenue of $63.6 billion for the quarter that ended on 3 December, up from $13.6 billion a year earlier, and guided to about $68 billion for the next one. It said its high-bandwidth memory is sold out for all of 2027. Chip stocks had already jumped before the report: Nvidia closed up 11.8% at $137.77 on 17 December.",
-      "source": "Micron SEC filing and call remarks; Nvidia close via Motley Fool · 17 Dec",
-      "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm"
+      "text": "The US Commerce Department put 47 more companies and people on its export blacklist on 18 December, most of them over AI chips and servers it says were, or could be, diverted to China. Suppliers now need a licence, which will normally be refused. Chip stocks held steady that day: the Philadelphia chip index closed up 0.1%, Nvidia rose 2.5% to $141.22, and Micron fell 6.2%.",
+      "source": "US Commerce Department rule; closes via Reuters and Motley Fool · 18 Dec",
+      "url": "https://public-inspection.federalregister.gov/2026-26009.pdf"
     },
     {
       "sector": "Robots",
       "color": "teal",
-      "text": "LionsBot, a Singapore maker of cleaning robots, raised $84.4 million in a Series B2 round from Germany's Freudenberg Group. The company counts more than 8,000 robots across over 40 countries. The money goes to a wider cleaning range, while its Griffin Labs unit develops humanoids on an AI model built in-house.",
-      "source": "LionsBot release; Dealroom agrees · 17–18 Dec",
-      "url": "https://www.lionsbot.com/news/series-b2-freudenberg-2026"
+      "text": "China published a plan for national humanoid robot standards, aiming for at least 100 key standards by 2028 across areas from computing and limbs to safety and ethics. The industry ministry and eight other departments issued it. The ministry also counts more than 40,000 humanoids built in China in the first half of 2026. That is production, not sales, and independent trackers count fewer units shipped.",
+      "source": "China government website, via Xinhua · 18 Dec",
+      "url": "https://english.www.gov.cn/news/202612/18/content_WS6b252929c6d00ca5f9a0f0af.html"
     },
     {
       "sector": "Our segment",
       "color": "acc",
-      "text": "Persim Labs came out of stealth with a $12 million seed round from Spark Capital and others. It rebuilds ordinary videos of people as simulations and trains robot hands there, and says the first stage of training needs no teleoperation. It showed piano playing, pipetting and fitting a light bulb, but has published no success rates.",
-      "source": "Compsmag; Shattered agrees · 16–17 Dec",
-      "url": "https://www.compsmag.com/news/persim-labs-12-million-human-video-robot-dexterity-human2sim/"
+      "text": "Midcentury, a robot data company, tested 20 AI models on five factory tasks chosen by industrial partners. The best, a general-purpose model from OpenAI, succeeded in 48% of real-robot attempts. None of the six vision-language-action models, a type built for robots, completed a task. The company has not said how many trials were finished, so treat the scores as early.",
+      "source": "Midcentury RoboDeploy-0 report of 14 Dec, as reported by Pebblous · 17 Dec",
+      "url": "https://blog.pebblous.ai/blog/robodeploy-0-factory-robot-benchmark/en/"
     }
   ],
   "method": "Each figure was checked against the original release or filing, or against two independent reports; vendor benchmarks and estimates are labelled, and where trackers disagree we show a range. Every figure carries its own date. Last full check: 14 Dec 2026. Not investment advice.",
@@ -211,15 +211,14 @@
         "tag": "Per GPU-hour",
         "color": "acc",
         "main": {
-          "value": "$2.64",
-          "label": "H100 SXM rental index, 16 Dec 2026",
+          "value": "$2.52",
+          "label": "H100 SXM rental index, 17 Dec 2026",
           "source": "Ornn Compute Price Index",
           "url": "https://dashboard.ornnai.com"
         },
         "viz": {
           "type": "spark",
           "points": [
-            2.81,
             2.99,
             3.23,
             3.1,
@@ -278,15 +277,16 @@
             2.85,
             2.71,
             2.73,
-            2.64
+            2.64,
+            2.52
           ],
-          "aria": "H100 rental price, last 60 days, between $2.64 and $3.53 an hour",
-          "label": "Last 60 days: $2.64 to $3.53 an hour"
+          "aria": "H100 rental price, last 60 days, between $2.52 and $3.53 an hour",
+          "label": "Last 60 days: $2.52 to $3.53 an hour"
         },
         "foot": [
           {
             "k": "Versus 30 days ago",
-            "v": "−16.5%",
+            "v": "−13.7%",
             "tone": "down"
           }
         ]
@@ -297,8 +297,8 @@
         "tag": "Last 90 days",
         "color": "acc",
         "main": {
-          "value": "$433M",
-          "label": "Ten robot-data and tooling rounds since 7 Oct, including some venture debt; not a full count",
+          "value": "$445M",
+          "label": "Eleven robot-data and tooling rounds since 5 Oct, including some venture debt; not a full count",
           "source": "Company announcements, via TechCrunch and others",
           "url": "https://techcrunch.com/2026/11/18/accel-backs-indias-humyn-labs-to-supply-training-data-needed-by-u-s-robotics-ai-developers/"
         },
@@ -306,6 +306,10 @@
           "title": "Rounds",
           "url": "https://roboticsandautomationnews.com/2026/11/10/genrobot-ai-raises-100-million-to-expand-robot-training-data-infrastructure/106905/",
           "rows": [
+            {
+              "k": "Safeworld · Seed",
+              "v": "$12M · 5 Oct"
+            },
             {
               "k": "Mecka · Series B",
               "v": "$60M · 7 Oct"
